@@ -760,7 +760,7 @@ OC.L10N.register(
 	"Security" : "Sikkerhet",
 	"Security-relevant changes" : "Sikkerhetsrelevante endringer",
 	"Select at least one person." : "Velg minst én person.",
-	"Send" : "Sende",
+	"Send" : "Send",
 	"Send at hour (0–23)" : "Send på time (0–23)",
 	"Send the morning digest" : "Send morgenoppsummeringen",
 	"Send to customer" : "Send til kunde",

@@ -803,7 +803,7 @@ OC.L10N.register(
 	"Something went wrong. Please try again." : "Algo deu errado. Tente novamente.",
 	"SOS" : "SOS",
 	"Sponsor" : "Patrocinador",
-	"Start" : "Início",
+	"Start" : "Iniciar",
 	"Start time" : "Horário de início",
 	"Starting…" : "Iniciando…",
 	"Starts at" : "Começa às",

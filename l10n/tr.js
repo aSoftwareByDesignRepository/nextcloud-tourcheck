@@ -803,7 +803,7 @@ OC.L10N.register(
 	"Something went wrong. Please try again." : "Bir sorun çıktı. Lütfen yeniden deneyin.",
 	"SOS" : "SOS",
 	"Sponsor" : "Sponsor",
-	"Start" : "Başlangıç",
+	"Start" : "Başlat",
 	"Start time" : "Başlangıç saati",
 	"Starting…" : "Başlatılıyor…",
 	"Starts at" : "Başlangıç",

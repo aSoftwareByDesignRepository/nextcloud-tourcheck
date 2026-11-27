@@ -577,7 +577,7 @@ OC.L10N.register(
 	"On-time SLA" : "準時率 SLA",
 	"One summary per site and day listing everything staff flagged as important." : "每個站點每天一份摘要，列出員工標記為重要的全部內容。",
 	"One-off round" : "一次性巡更",
-	"Open" : "開啟",
+	"Open" : "開放",
 	"Open alerts" : "未處理告警",
 	"Open for all users" : "對所有使用者開放",
 	"Open GitHub Issues" : "開啟 GitHub Issues",
