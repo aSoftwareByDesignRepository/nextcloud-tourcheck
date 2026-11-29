@@ -411,29 +411,16 @@ class UpgradeBackupService
 	private function deleteSnapshotFolderIfExists(string $snapshotId): void
 	{
 		try {
-			$node = $this->getSnapshotFolder($snapshotId);
-		} catch (NotFoundException) {
-			return; // snapshot already gone — cleanup is idempotent
-		} catch (\Throwable $e) {
-			// Cleanup must not throw (rollback path) — log the residue so a
-			// locked/unreadable folder stays visible instead of leaking silently.
-			$this->logger->warning('TourCheck: could not resolve upgrade backup snapshot folder for deletion', [
-				'app' => UpgradeBackupCatalog::APP_ID,
-				'snapshot' => $snapshotId,
-				'exception' => $e,
-			]);
+			$folder = $this->getSnapshotFolder($snapshotId);
+		} catch (\Throwable) {
 			return;
 		}
-
 		try {
-			$node->delete();
+			$folder->delete();
 		} catch (\Throwable $e) {
-			// best-effort cleanup — a locked folder must not abort rollback/rotation
-			$this->logger->warning('TourCheck: could not delete upgrade backup snapshot folder', [
-				'app' => UpgradeBackupCatalog::APP_ID,
-				'snapshot' => $snapshotId,
-				'exception' => $e,
-			]);
+			// best-effort: called from rollback paths — a leaked partial
+			// snapshot folder is preferable to masking the original failure.
+			$this->logger->warning('Failed to delete leftover upgrade backup snapshot folder.', ['exception' => $e]);
 		}
 	}
 
@@ -636,11 +623,11 @@ class UpgradeBackupService
 
 		$destPath = $this->getAppDataPath($folderName);
 		try {
-			$destNode = $this->rootFolder->get($destPath);
+			$existing = $this->rootFolder->get($destPath);
 		} catch (NotFoundException) {
-			$destNode = null; // destination absent — nothing to remove
+			$existing = null;
 		}
-		$destNode?->delete();
+		$existing?->delete();
 
 		try {
 			$source = $snapshotFolder->get($folderName);
@@ -684,9 +671,9 @@ class UpgradeBackupService
 			$qb = $this->db->getQueryBuilder();
 			$qb->insert($table);
 			foreach ($row as $column => $value) {
-				// Generated columns (e.g. at_entries.live_user_id) are recomputed
-				// by the engine on insert — writing them explicitly is an SQL
-				// error (MySQL/MariaDB 1906, Postgres 42602-class).
+				// Generated columns are recomputed by the engine on insert —
+				// writing them explicitly is an SQL error (MySQL/MariaDB 1906,
+				// Postgres 42602-class).
 				if (isset($generatedColumns[(string)$column])) {
 					continue;
 				}
