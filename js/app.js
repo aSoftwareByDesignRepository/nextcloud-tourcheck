@@ -53,12 +53,12 @@
 			toastBox.id = 'tck-toasts';
 			document.body.appendChild(toastBox);
 		}
-		var ttl = kind === 'error' ? 7000 : 4000;
+		var ttl = kind === 'error' ? 0 : 4000;
 		var key = kind + '|' + text;
 		var existing = toastBox.querySelector('[data-tck-toast-key="' + CSS.escape(key) + '"]');
 		if (existing && toastTimers[key]) {
 			clearTimeout(toastTimers[key]);
-			toastTimers[key] = setTimeout(function () { existing.remove(); delete toastTimers[key]; }, ttl);
+			if (ttl) { toastTimers[key] = setTimeout(function () { existing.remove(); delete toastTimers[key]; }, ttl); }
 			return;
 		}
 		var el = document.createElement('div');
@@ -83,7 +83,7 @@
 		el.appendChild(content);
 		el.appendChild(close);
 		toastBox.appendChild(el);
-		toastTimers[key] = setTimeout(function () { el.remove(); delete toastTimers[key]; }, ttl);
+		if (ttl) { toastTimers[key] = setTimeout(function () { el.remove(); delete toastTimers[key]; }, ttl); }
 	}
 
 	function announce(text) {

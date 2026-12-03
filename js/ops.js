@@ -51,9 +51,9 @@
 	var toastBox = null, toastTimers = {};
 	function toast(kind, text) {
 		if (!toastBox) { toastBox = document.createElement('div'); toastBox.className = 'tck-toasts'; document.body.appendChild(toastBox); }
-		var ttl = kind === 'error' ? 7000 : 4000, key = kind + '|' + text;
+		var ttl = kind === 'error' ? 0 : 4000, key = kind + '|' + text;
 		var existing = toastBox.querySelector('[data-tck-toast-key="' + CSS.escape(key) + '"]');
-		if (existing && toastTimers[key]) { clearTimeout(toastTimers[key]); toastTimers[key] = setTimeout(function () { existing.remove(); delete toastTimers[key]; }, ttl); return; }
+		if (existing && toastTimers[key]) { clearTimeout(toastTimers[key]); if (ttl) { toastTimers[key] = setTimeout(function () { existing.remove(); delete toastTimers[key]; }, ttl); } return; }
 		var el = document.createElement('div');
 		el.className = 'tck-toast' + (kind === 'error' ? ' tck-toast--error' : '');
 		el.setAttribute('role', kind === 'error' ? 'alert' : 'status');
@@ -66,7 +66,7 @@
 		var close = document.createElement('button'); close.type = 'button'; close.className = 'tck-toast__close'; close.setAttribute('aria-label', t('Dismiss')); close.textContent = '✕';
 		close.addEventListener('click', function () { clearTimeout(toastTimers[key]); delete toastTimers[key]; el.remove(); });
 		el.appendChild(content); el.appendChild(close); toastBox.appendChild(el);
-		toastTimers[key] = setTimeout(function () { el.remove(); delete toastTimers[key]; }, ttl);
+		if (ttl) { toastTimers[key] = setTimeout(function () { el.remove(); delete toastTimers[key]; }, ttl); }
 	}
 	/* Failed load must offer a way forward (same convention as app.js
 	   corrLoadError): inline error + retry when the surface is empty; a
