@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace OCA\TourCheck\Tests\Unit\Service;
 
 use OCA\TourCheck\Exception\UpgradeBackupException;
-use OCA\TourCheck\Migration\TourCheckTableCatalog;
 use OCA\TourCheck\Service\UpgradeBackupCatalog;
 use OCA\TourCheck\Service\UpgradeBackupIntegrity;
 use PHPUnit\Framework\TestCase;
