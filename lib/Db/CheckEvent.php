@@ -29,6 +29,7 @@ class CheckEvent extends Entity
 	protected $geoLon;
 	protected $geoAcc;
 	protected $lateSync;
+	protected $offlineResolved;
 	protected $flaggedEarly;
 	protected $orphan;
 	protected $tombstoned;
@@ -51,6 +52,7 @@ class CheckEvent extends Entity
 		$this->addType('geoLon', 'float');
 		$this->addType('geoAcc', 'integer');
 		$this->addType('lateSync', 'integer');
+		$this->addType('offlineResolved', 'integer');
 		$this->addType('flaggedEarly', 'integer');
 		$this->addType('orphan', 'integer');
 		$this->addType('tombstoned', 'integer');
@@ -82,6 +84,7 @@ class CheckEvent extends Entity
 			'geoLon' => $this->geoLon,
 			'geoAcc' => $this->geoAcc,
 			'lateSync' => (int)$this->lateSync,
+			'offlineResolved' => (int)($this->offlineResolved ?? 0),
 			'flaggedEarly' => (int)$this->flaggedEarly,
 			'orphan' => (int)$this->orphan,
 			'tombstoned' => (int)$this->tombstoned,

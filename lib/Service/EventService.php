@@ -286,6 +286,11 @@ class EventService
 		$event->setGeoAcc($geoAcc);
 		$event->setNote(isset($in['note']) && trim((string)$in['note']) !== '' ? mb_substr((string)$in['note'], 0, 2000) : null);
 		$event->setLateSync($lateSync);
+		// Offline-resolve provenance: guard-supplied advisory flag, stored
+		// verbatim for reviewers — it must never influence grading or
+		// validation outcomes (trust lies in token/server binding, not the
+		// client's self-report).
+		$event->setOfflineResolved(!empty($in['offline_resolved']) ? 1 : 0);
 		$event->setOrphan($round === null ? 1 : 0);
 		$event->setTombstoned(0);
 		$event->setCreatedAt($now);

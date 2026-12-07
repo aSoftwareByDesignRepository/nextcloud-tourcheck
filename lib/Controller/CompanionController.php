@@ -355,6 +355,7 @@ class CompanionController extends Controller
 						'actor_uid' => $uid,
 						'ip' => (string)$this->request->getRemoteAddress(),
 						'tag_uid' => isset($ev['tag_uid']) ? (string)$ev['tag_uid'] : null,
+						'offline_resolved' => !empty($ev['offline_resolved']),
 					]);
 					$results[] = [
 						'index' => $i,
