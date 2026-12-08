@@ -51,6 +51,9 @@ $mobileUsed = (int)($_['mobileSeatsUsed'] ?? 0);
 $mobileLimit = (int)($_['mobileSeatsLimit'] ?? 0);
 $mobileSeats = is_array($_['mobileSeats'] ?? null) ? $_['mobileSeats'] : [];
 $showMobile = !empty($_['showMobileSeats']);
+$mobileSeatsReadonly = !empty($_['mobileSeatsReadonly']);
+$mobileSeatsUnlimited = !empty($_['mobileSeatsUnlimited']);
+$showMobileManager = $showMobile && !$mobileSeatsReadonly;
 
 $terminalUsed = (int)($_['terminalDevicesUsed'] ?? 0);
 $terminalLimit = (int)($_['terminalDevicesLimit'] ?? 0);
@@ -159,6 +162,10 @@ $trashIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="
 $i18nMsgids = [
 	'saveSuccess' => 'License saved successfully.',
 	'saveFailed' => 'Could not save license.',
+	'saveInvalidSignature' => 'License signature could not be verified. Please check that you copied the complete, unchanged key.',
+	'saveInvalidFormat' => 'The license key format is invalid. Please paste the complete key as a single line.',
+	'saveInvalid' => 'The license key is invalid. Please check the key and try again.',
+	'saveExpired' => 'License saved, but it has expired. Please renew your license.',
 	'emptyKey' => 'Please paste a license key.',
 	'networkError' => 'Network error. Please try again.',
 	'seatAssigned' => 'Seat assigned.',
@@ -345,11 +352,11 @@ if (!is_string($i18nJson)) {
 				<p class="tck-license-stat-tile__value">
 					<span id="tck-license-mobile-used"><?php p((string)$mobileUsed); ?></span>
 					<span class="tck-license-stat-tile__sep" aria-hidden="true">/</span>
-					<span id="tck-license-mobile-limit"><?php p((string)$mobileLimit); ?></span>
+					<span id="tck-license-mobile-limit"><?php p($mobileSeatsUnlimited ? '∞' : (string)$mobileLimit); ?></span>
 				</p>
 				<div class="tck-license-meter" role="meter"
 					aria-valuemin="0"
-					aria-valuemax="<?php p((string)max(1, $mobileLimit)); ?>"
+					aria-valuemax="<?php p((string)($mobileSeatsUnlimited ? max(1, $mobileUsed) : max(1, $mobileLimit))); ?>"
 					aria-valuenow="<?php p((string)$mobileUsed); ?>"
 					aria-label="<?php p($l->t('Mobile seats used')); ?>">
 					<div class="tck-license-meter__fill <?php echo $mobileFull ? 'tck-license-meter__fill--full' : ''; ?>"
@@ -448,7 +455,7 @@ if (!is_string($i18nJson)) {
 		</div><!-- /.tck-license-card__body -->
 	</section>
 
-	<?php if ($showMobile): ?>
+	<?php if ($showMobileManager): ?>
 	<section class="tck-license-card tck-license-section" id="tck-mobile-seats-section" aria-labelledby="tck-mobile-seats-heading">
 		<header class="tck-license-card__header">
 			<div class="tck-license-card__header-text">
@@ -472,7 +479,7 @@ if (!is_string($i18nJson)) {
 					aria-autocomplete="list"
 					role="combobox"
 					<?php echo $mobileFull ? 'disabled aria-disabled="true"' : ''; ?>>
-				<ul id="tck-seat-search-results" class="tck-seat-search-results" role="listbox" hidden></ul>
+				<ul id="tck-seat-search-results" class="tck-seat-search-results" role="listbox" aria-multiselectable="true" hidden></ul>
 			</div>
 			<p id="tck-seat-picker-hint" class="tck-license-field__hint"><?php p($l->t('Type at least two characters, tick several people, then assign them together.')); ?></p>
 			<p id="tck-seat-count" class="tck-license-seat-count" aria-live="polite">
