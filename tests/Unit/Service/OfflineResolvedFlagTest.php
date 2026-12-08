@@ -150,4 +150,30 @@ final class OfflineResolvedFlagTest extends TestCase
 		$this->expectException(ValidationException::class);
 		$this->svc->ingest($this->input(['client_event_id' => 'bad id!', 'offline_resolved' => true]));
 	}
+
+	public function testClientTsWithFractionalSecondsAccepted(): void
+	{
+		// JS Date#toISOString() emits millis ('…T19:00:30.123Z') — a strict
+		// ATOM-only parse rejected every real companion event. Regression:
+		// live E2E showed queued events dropped as terminal rejects.
+		$this->happyPath();
+		$inserted = null;
+		$this->events->expects($this->once())->method('insert')
+			->willReturnCallback(static function (CheckEvent $e) use (&$inserted) {
+				$inserted = $e;
+				return $e;
+			});
+
+		$r = $this->svc->ingest($this->input(['client_ts' => '2026-10-20T11:00:00.123Z']));
+
+		self::assertFalse($r['replayed']);
+		self::assertSame('2026-10-20 11:00:00', $inserted->getClientTs()?->format('Y-m-d H:i:s'));
+	}
+
+	public function testClientTsStillRejectsGarbage(): void
+	{
+		$this->happyPath();
+		$this->expectException(ValidationException::class);
+		$this->svc->ingest($this->input(['client_ts' => 'yesterday-ish']));
+	}
 }

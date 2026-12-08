@@ -579,8 +579,13 @@ class EventService
 	private function parseClientTs(string $raw): \DateTimeInterface
 	{
 		$dt = \DateTimeImmutable::createFromFormat(\DateTimeInterface::ATOM, $raw);
-		if ($dt === false) {
-			$dt = \DateTimeImmutable::createFromFormat('Y-m-d\TH:i:s', $raw);
+		// Companions send JS Date#toISOString() — fractional seconds are
+		// standard ISO-8601 and must not be rejected as evidence-invalid.
+		foreach (['Y-m-d\TH:i:s.vP', 'Y-m-d\TH:i:s.uP', 'Y-m-d\TH:i:s'] as $fmt) {
+			if ($dt !== false) {
+				break;
+			}
+			$dt = \DateTimeImmutable::createFromFormat($fmt, $raw);
 		}
 		if ($dt === false) {
 			throw new ValidationException(Constants::ERR_VALIDATION, 'client_ts must be ISO-8601.', ['client_ts' => 'invalid']);

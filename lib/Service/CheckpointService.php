@@ -74,7 +74,7 @@ class CheckpointService
 
 		// Checkpoint kind: tag (QR/NFC/manual — default), geo (tagless GPS
 		// radius), beacon (BLE uuid claim). Geo/beacon mint NO token.
-		$cpKind = in_array($data['cp_kind'] ?? 'tag', ['tag', 'geo', 'beacon'], true) ? (string)$data['cp_kind'] : 'tag';
+		$cpKind = in_array($data['cp_kind'] ?? 'tag', ['tag', 'geo', 'beacon'], true) ? (string)($data['cp_kind'] ?? 'tag') : 'tag';
 		if ($cpKind === 'geo' && ($geoLat === null || $geoLon === null)) {
 			throw new ValidationException(Constants::ERR_VALIDATION, 'A GPS checkpoint needs coordinates.', ['geo' => 'required']);
 		}
