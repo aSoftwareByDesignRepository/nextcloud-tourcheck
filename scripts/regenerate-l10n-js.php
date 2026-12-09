@@ -22,10 +22,6 @@ foreach ($files as $jsonPath) {
 	$jsPath = $base . '/' . $lang . '.js';
 	$cat = json_decode((string)file_get_contents($jsonPath), true, 512, JSON_THROW_ON_ERROR);
 	$translations = $cat['translations'] ?? [];
-	$pluralForm = $cat['pluralForm'] ?? null;
-	if (!is_string($pluralForm) || $pluralForm === '') {
-		$pluralForm = null; // sibling format: no third arg when absent
-	}
 
 	$lines = ["OC.L10N.register(\n", "\t\"tourcheck\",\n", "\t{\n"];
 	foreach ($translations as $key => $val) {
@@ -35,11 +31,7 @@ foreach ($files as $jsonPath) {
 	// trim trailing comma on last entry
 	$last = count($lines) - 1;
 	$lines[$last] = rtrim($lines[$last], ",\n") . "\n";
-	if ($pluralForm !== null) {
-		$lines[] = "\t},\n\t" . json_encode($pluralForm) . "\n);\n";
-	} else {
-		$lines[] = "\t}\n);\n";
-	}
+	$lines[] = "\t}\n);\n";
 	file_put_contents($jsPath, implode('', $lines));
 	echo "wrote $jsPath\n";
 }
