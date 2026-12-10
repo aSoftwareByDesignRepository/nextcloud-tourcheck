@@ -156,56 +156,59 @@
 @media (forced-colors: active) {
 	.tck-choice-card { border-color: ButtonBorder; }
 	.tck-choice-card:has(> input[type="radio"]:checked) { outline: 2px solid Highlight; }
+	.tck-transfer-dropzone { border-color: ButtonBorder; }
+	.tck-transfer-dropzone:hover, .tck-transfer-dropzone.is-dragover { border-color: Highlight; }
 }
-/* NC core pins input[type=file] to width:auto (inputs.css, 0-1-1) — the
-   intrinsic ~320px min-size overflows narrow sheets. check-shell
-   form-controls.css re-pins it at #content.app-* #app-content level (2-2-1)
-   which loads AFTER this file, so the extra .tck-form-row class hop (2-3-1)
-   is needed for the 100% column width to land regardless of sheet order. */
-#content #app-content .tck-form-row input[type="file"].tck-file-input {
-	display: inline-flex;
+/* Upload affordance: the native file picker chrome reads as an unfinished
+   widget (native_file_input_unstyled), so the visible control is a
+   click/drop zone per the family upload recipe (ticketcheck
+   helpdesk-upload-dropzone). The real input stays in the DOM
+   visually-hidden — label-for and .click() still open the picker and
+   the API layer reads input.files unchanged. */
+#content #app-content .tck-form-row .tck-transfer-dropzone {
+	display: flex;
+	flex-direction: column;
 	align-items: center;
-	min-height: var(--tck-touch, 44px);
-	max-width: 100%;
-	padding: var(--tck-space-1, 4px) var(--tck-space-2, 8px);
-	border: 1px dashed var(--tck-form-border, var(--color-border-maxcontrast, var(--color-border, #c8c8c8)));
+	justify-content: center;
+	gap: var(--tck-space-1, 4px);
+	min-height: 96px;
+	padding: var(--tck-space-3, 12px) var(--tck-space-4, 16px);
+	border: 2px dashed var(--tck-form-border, var(--color-border-maxcontrast, var(--color-border, #c8c8c8)));
 	border-radius: var(--tck-radius-md, 8px);
-	width: 100%;
-	box-sizing: border-box;
+	background: var(--color-main-background);
 	color: var(--color-main-text);
-	font: inherit;
-	line-height: normal;
-}
-
-/* Native picker chrome is user-facing chrome too: size and align it with
-   the family button recipe instead of leaving the browser default floating
-   mid-row (native_file_input_unstyled). */
-#content #app-content .tck-form-row input[type="file"].tck-file-input::file-selector-button {
-	min-height: var(--tck-touch, 44px);
-	padding: 0 var(--tck-space-3, 12px);
-	margin-inline-end: var(--tck-space-2, 8px);
-	border: 1px solid var(--tck-form-border, var(--color-border-maxcontrast, var(--color-border)));
-	border-radius: var(--tck-radius-sm, 6px);
-	background-color: var(--color-main-background);
-	color: var(--color-main-text);
-	font: inherit;
-	font-weight: 600;
+	text-align: center;
 	cursor: pointer;
 	transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
 }
 
-#content #app-content .tck-form-row input[type="file"].tck-file-input::file-selector-button:hover {
-	background-color: var(--color-background-hover);
+#content #app-content .tck-form-row .tck-transfer-dropzone:hover,
+#content #app-content .tck-form-row .tck-transfer-dropzone.is-dragover {
 	border-color: var(--color-primary-element);
+	background-color: var(--color-background-hover);
 }
 
-#content #app-content .tck-form-row input[type="file"].tck-file-input::file-selector-button:active {
-	background-color: var(--color-background-dark, var(--color-background-hover));
-}
-
-#content #app-content .tck-form-row input[type="file"].tck-file-input:focus-visible {
+#content #app-content .tck-form-row .tck-transfer-dropzone:focus-visible {
 	outline: var(--tck-focus, 3px solid var(--color-primary-element));
 	outline-offset: var(--tck-focus-offset, 2px);
+}
+
+.tck-transfer-dropzone__icon {
+	color: var(--color-primary-element);
+}
+
+.tck-transfer-dropzone__title {
+	font-weight: 600;
+}
+
+.tck-transfer-dropzone__subtitle {
+	font-size: var(--tck-fs-sm, 0.875rem);
+	color: var(--color-text-maxcontrast);
+}
+
+.tck-transfer-dropzone__subtitle--has-file {
+	color: var(--color-main-text);
+	font-weight: 600;
 }
 .tck-dialog {
 	border: 1px solid var(--color-border, #c8c8c8);
