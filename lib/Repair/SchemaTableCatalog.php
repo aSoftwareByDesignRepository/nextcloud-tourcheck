@@ -58,6 +58,7 @@ final class SchemaTableCatalog
 		'tck_webhook',
 		'tck_webhook_delivery',
 		'tck_worker_qual',
+		'tck_push_outbox',
 	];
 
 	/** @var list<string> tables dropped intentionally by later migrations */

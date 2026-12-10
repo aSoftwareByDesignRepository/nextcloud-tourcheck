@@ -82,6 +82,7 @@ final class UninstallDropTables implements IRepairStep
 		'tck_webhook',
 		'tck_webhook_delivery',
 		'tck_worker_qual',
+		'tck_push_outbox',
 	];
 
 	// The set of tables that must exist after current migrations —

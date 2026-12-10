@@ -111,6 +111,7 @@ Etwas hakt oder fehlt? Öffnen Sie ein GitHub Issue (https://github.com/aSoftwar
 		<job>OCA\TourCheck\Cron\EscalationSweepJob</job>
 		<job>OCA\TourCheck\Cron\ManDownSweepJob</job>
 		<job>OCA\TourCheck\Cron\WebhookDeliveryJob</job>
+		<job>OCA\TourCheck\Cron\PushOutboxRetryJob</job>
 		<job>OCA\TourCheck\Cron\ImportantDigestJob</job>
 	</background-jobs>
 	<repair-steps>
@@ -120,6 +121,7 @@ Etwas hakt oder fehlt? Öffnen Sie ein GitHub Issue (https://github.com/aSoftwar
 			<step>OCA\TourCheck\Repair\EnsureTemplates</step>
 		</install>
 		<pre-migration>
+			<step>OCA\TourCheck\Repair\VerifyDeployedTree</step>
 			<step>OCA\TourCheck\Repair\BackupBeforeUpdate</step>
 		</pre-migration>
 

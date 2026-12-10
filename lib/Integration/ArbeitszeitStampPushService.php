@@ -6,22 +6,19 @@ namespace OCA\TourCheck\Integration;
 
 use OCA\ArbeitszeitCheck\Public\ExternalStampDraftFacade;
 use OCA\TourCheck\Db\CheckEvent;
+use OCA\TourCheck\Service\PushOutboxService;
 use OCP\App\IAppManager;
 use Psr\Log\LoggerInterface;
 
 /**
  * F16: TourCheck → ArbeitszeitCheck first-scan stamp proposal.
  *
- * A round's first attached evidence is the worker's shift-start signal —
- * we propose it as a PENDING draft stamp in AZC, where only the affected
- * worker confirms or dismisses it. Evidence is never counted time by
- * itself; no proposal auto-mints a ledger entry.
- *
  * Fail-closed by construction: AZC absent/disabled, facade missing/too
- * old, or any error → the push is dropped and logged, never an error
- * surfaced to the scan path. Idempotent on the 'round:{id}:start'
- * sourceRef — a post-commit double-fire or ingest lock race converges
- * to the one stored draft.
+ * old, or any error → the push is staged in the durable outbox and logged,
+ * never an error surfaced to the scan path. The evidence row is already
+ * committed before this is called (FM-05: commit-first, post-commit push).
+ * Idempotent on the 'round:{id}:start' sourceRef — owner-side dedupe in
+ * AZC and outbox unique (src_app,src_ref) converge replays.
  *
  * Data minimization: only actor uid + timestamp + a stable source ref
  * cross the seam — no site, checkpoint, or client metadata.
@@ -34,6 +31,7 @@ class ArbeitszeitStampPushService
 	public function __construct(
 		private readonly IAppManager $appManager,
 		private readonly LoggerInterface $logger,
+		private readonly PushOutboxService $outbox,
 	) {
 	}
 
@@ -58,23 +56,21 @@ class ArbeitszeitStampPushService
 	{
 		$actorUid = (string)($event->getActorUid() ?? '');
 		$roundId = (int)($event->getRoundId() ?? 0);
-		if ($actorUid === '' || $roundId <= 0 || !$this->isAvailable()) {
+		if ($actorUid === '' || $roundId <= 0) {
 			return false;
 		}
 		// The scan's own timestamp is the evidence claim; server_received_at
-		// is the fallback for scans without a client_ts. The facade rejects
-		// impossible timestamps (pre-2000, future beyond skew grace).
+		// is the fallback for scans without a client_ts.
 		$ts = $event->getClientTs() ?? $event->getServerReceivedAt();
+		$payload = [
+			'actorUid' => $actorUid,
+			'startTs' => (int)$ts->format('U'),
+			'endTs' => null,
+			'sourceApp' => self::SOURCE_APP,
+			'sourceRef' => 'round:' . $roundId . ':start',
+		];
 		try {
-			$facade = \OCP\Server::get(ExternalStampDraftFacade::class);
-			$result = $facade->propose(
-				$actorUid,
-				(int)$ts->format('U'),
-				null,
-				self::SOURCE_APP,
-				'round:' . $roundId . ':start',
-			);
-			return $result !== null;
+			return $this->outbox->stageAndPush($payload) === 'ok';
 		} catch (\Throwable $e) {
 			$this->logger->info('tourcheck → arbeitszeitcheck stamp proposal failed', ['exception' => $e->getMessage()]);
 			return false;

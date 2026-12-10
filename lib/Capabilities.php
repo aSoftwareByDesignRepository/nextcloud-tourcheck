@@ -27,6 +27,9 @@ class Capabilities implements IPublicCapability
 					// linkToRoute keeps webroot + /index.php correct for consumers.
 					'endpoint' => $this->urlGenerator->linkToRoute('tourcheck.api.driveSegments'),
 				],
+				'attention' => [
+					'facadeVersion' => 1,
+				],
 			],
 		];
 	}

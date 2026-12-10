@@ -19,6 +19,7 @@ use OCP\AppFramework\App;
 use OCP\AppFramework\Bootstrap\IBootContext;
 use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
+use OCA\TourCheck\Repair\VerifyDeployedTree;
 
 // Bundled splitbrain/phpQRCode lives under lib/Vendor. Nextcloud only autoloads
 // OCA\* classes, so map the vendored prefix here (appended — never shadows
@@ -45,6 +46,9 @@ class Application extends App implements IBootstrap
 
 	public function register(IRegistrationContext $context): void
 	{
+		$context->registerService(VerifyDeployedTree::class, function ($c): VerifyDeployedTree {
+			return new VerifyDeployedTree();
+		});
 		// Repair steps — explicit factories. Every FQCN named in info.xml
 		// MUST be registered with ALL constructor deps (occ upgrade resolves
 		// them via the container; a missing arg stalls the upgrade).
@@ -173,6 +177,7 @@ class Application extends App implements IBootstrap
 				$c->query(\OCP\Security\Bruteforce\IThrottler::class),
 				$c->query(\OCP\IGroupManager::class),
 				$c->query(\OCP\IUserSession::class),
+				$c->query(\OCP\L10N\IFactory::class),
 			);
 		});
 
