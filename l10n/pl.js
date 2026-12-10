@@ -174,7 +174,7 @@ OC.L10N.register(
 	"Checkpoints may be scanned any time inside this window." : "Punkty kontrolne można skanować w dowolnym momencie w tym oknie.",
 	"Checkpoints: %d on-time, %d late, %d attested, %d late-sync, %d unassigned" : "Punkty kontrolne: %d na czas, %d spóźnionych, %d potwierdzonych, %d zsynchronizowanych późno, %d nieprzypisanych",
 	"Choose a passphrase of at least 12 characters." : "Wybierz frazę o długości co najmniej 12 znaków.",
-	"Choose which people may use %1$s. Only assigned users can sign in from their companion device." : "Wybierz, kto może używać %1$s. Tylko przypisani użytkownicy mogą logować się ze urządzenia towarzyszącego.",
+	"Choose which people may use %1$s. Only assigned users can sign in from their companion device." : "Wybierz, kto może używać %1$s. Tylko przypisani użytkownicy mogą logować się ze swojego urządzenia towarzyszącego.",
 	"Clear" : "Wyczyść",
 	"Clear the filter to see all entries again." : "Wyczyść filtr, aby ponownie zobaczyć wszystkie wpisy.",
 	"Clear the search to see all reports again." : "Wyczyść wyszukiwanie, aby ponownie zobaczyć wszystkie raporty.",
