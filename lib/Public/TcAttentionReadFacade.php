@@ -40,7 +40,7 @@ class TcAttentionReadFacade
 		$items = [];
 		$pending = $this->countSafely('outbox-pending', fn (): int => $this->outbox->countByStatus('pending'));
 		if ($pending > 0) {
-			$items[] = $this->item('push_failed', $pending, 'attention.push_pending', 'tourcheck.page.index');
+			$items[] = $this->item('push_pending', $pending, 'attention.push_pending', 'tourcheck.page.index');
 		}
 		$failed = $this->countSafely('outbox-failed', fn (): int => $this->outbox->countByStatus('failed'));
 		if ($failed > 0) {

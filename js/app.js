@@ -1704,4 +1704,20 @@
 			section.classList.remove('tck-hidden');
 		}).catch(function () { /* sibling unreachable — stay hidden */ });
 	})();
+
+	/* FM-02 one-teacher: dismiss persists server-side (own user value) so the
+	   line never repeats for this user; rollback + error toast on failure. */
+	document.addEventListener('click', function (ev) {
+		var btn = ev.target && ev.target.closest ? ev.target.closest('[data-attention-teacher-dismiss]') : null;
+		if (!btn) return;
+		var teacher = btn.closest('p');
+		if (teacher) { teacher.hidden = true; }
+		var rollback = function () {
+			if (teacher) { teacher.hidden = false; }
+			toast('error', t('Something went wrong. Please try again.'));
+		};
+		api('POST', '/attention-teacher/dismiss', {})
+			.then(function (j) { if (!j || j.success === false || (j._status || 200) >= 400) { rollback(); } })
+			.catch(rollback);
+	});
 })();

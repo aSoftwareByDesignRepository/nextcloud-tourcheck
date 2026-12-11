@@ -22,7 +22,7 @@ class ArbeitszeitStampPushTest extends TestCase
 	{
 		$apps = $this->createMock(IAppManager::class);
 		$apps->method('isEnabledForUser')->willReturn($azcEnabled);
-		return new ArbeitszeitStampPushService($apps, $this->createMock(LoggerInterface::class));
+		return new ArbeitszeitStampPushService($apps, $this->createMock(LoggerInterface::class), $this->createMock(\OCA\TourCheck\Service\PushOutboxService::class));
 	}
 
 	private function event(?string $actorUid, ?int $roundId): CheckEvent
@@ -39,7 +39,7 @@ class ArbeitszeitStampPushTest extends TestCase
 		// Station-member scans carry no uid — no personal data crosses the seam.
 		$apps = $this->createMock(IAppManager::class);
 		$apps->expects($this->never())->method('isEnabledForUser');
-		$svc = new ArbeitszeitStampPushService($apps, $this->createMock(LoggerInterface::class));
+		$svc = new ArbeitszeitStampPushService($apps, $this->createMock(LoggerInterface::class), $this->createMock(\OCA\TourCheck\Service\PushOutboxService::class));
 		$this->assertFalse($svc->proposeFirstScan($this->event(null, 7)));
 	}
 
@@ -47,7 +47,7 @@ class ArbeitszeitStampPushTest extends TestCase
 	{
 		$apps = $this->createMock(IAppManager::class);
 		$apps->expects($this->never())->method('isEnabledForUser');
-		$svc = new ArbeitszeitStampPushService($apps, $this->createMock(LoggerInterface::class));
+		$svc = new ArbeitszeitStampPushService($apps, $this->createMock(LoggerInterface::class), $this->createMock(\OCA\TourCheck\Service\PushOutboxService::class));
 		$this->assertFalse($svc->proposeFirstScan($this->event('worker', null)));
 	}
 

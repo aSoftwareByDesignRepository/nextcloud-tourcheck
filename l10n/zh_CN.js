@@ -967,6 +967,22 @@ OC.L10N.register(
 	"★ Important — included in the morning digest" : "★ 重要——包含在晨报中",
 	"★ Important — remove flag" : "★ 重要——移除标记",
 	"★ Mark as important — included in the morning digest" : "★ 标记为重要——包含在晨报中",
-	"☆ Mark as important" : "☆ 标记为重要"
+	"☆ Mark as important" : "☆ 标记为重要",
+	"Connected apps" : "已连接的应用",
+	"Which other Check apps are installed and whether the connection is live." : "Which other Check apps are installed and whether the connection is live.",
+	"This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own." : "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.",
+	"No other Check apps installed. When you add more, they show up here automatically." : "No other Check apps installed. When you add more, they show up here automatically.",
+	"App" : "应用",
+	"Live" : "已启用",
+	"Not installed / integration not available" : "未安装 / 集成不可用",
+	"Items that need your decision. Nothing counts until you confirm." : "Items that need your decision. Nothing counts until you confirm.",
+	"Retry now" : "立即重试",
+	"ArbeitszeitCheck (working time)" : "ArbeitszeitCheck（工作时间）",
+	"MaintenanceCheck (maintenance)" : "MaintenanceCheck（维护）",
+	"InvoiceCheck (invoices)" : "InvoiceCheck（发票）",
+	"DutyCheck (duty roster)" : "DutyCheck（排班）",
+	"Stamp proposals waiting to be sent" : "Stamp proposals waiting to be sent",
+	"Stamp proposals that failed" : "Stamp proposals that failed",
+	"The stamp proposal did not go through — retrying sends it again." : "The stamp proposal did not go through — retrying sends it again."
 	}
 );

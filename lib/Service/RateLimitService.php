@@ -67,6 +67,12 @@ class RateLimitService
 		$this->cache->set($key, $hits, $windowSeconds + 60);
 	}
 
+	/** Manual outbox retry (FM-02): per-user cap so an admin cannot hammer a down sibling by clicking. */
+	public function hitPushOutboxRetry(string $uid): void
+	{
+		$this->check('pobretry', $uid, 10, 60);
+	}
+
 	/** Invalid checkpoint-token attempts: per-IP global (invalid tokens name no site). */
 	public function hitTokenResolve(string $ip): void
 	{

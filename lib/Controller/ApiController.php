@@ -1124,6 +1124,44 @@ class ApiController extends Controller
 		}
 	}
 
+	/**
+	 * FM-05/FM-02: manual retry of a terminally failed F16 push.
+	 * Enqueue-only — flips the outbox row failed → pending; the next drain
+	 * tick pushes. App-admin only (mirrors the FM-01 act gate), CSRF-guarded
+	 * (AppFramework POST + SessionCsrfMiddleware), user-rate-limited.
+	 */
+	#[NoAdminRequired]
+	public function retryPushOutbox(): JSONResponse|\OCP\AppFramework\Http\RedirectResponse
+	{
+		try {
+			$uid = $this->acl->assertAppAdmin();
+			$this->rateLimit->hitPushOutboxRetry($uid);
+			$b = $this->body();
+			$srcApp = trim((string)($b['sourceApp'] ?? 'tourcheck'));
+			$srcRef = trim((string)($b['sourceRef'] ?? ''));
+			if ($srcApp === '' || mb_strlen($srcApp) > 64) {
+				throw new ValidationException(Constants::ERR_VALIDATION, 'sourceApp is required.', ['sourceApp' => 'required']);
+			}
+			if (mb_strlen($srcRef) > 190) {
+				throw new ValidationException(Constants::ERR_VALIDATION, 'sourceRef is invalid.', ['sourceRef' => 'invalid']);
+			}
+			$outbox = \OCP\Server::get(\OCA\TourCheck\Service\PushOutboxService::class);
+			if ($srcRef === '') {
+				// Aggregate banner retry: requeue every failed push of this app.
+				$data = ['sourceApp' => $srcApp, 'requeuedAll' => $outbox->retryAllFailed($srcApp)];
+			} else {
+				$data = ['sourceApp' => $srcApp, 'sourceRef' => $srcRef, 'requeued' => $outbox->retryFailed($srcApp, $srcRef)];
+			}
+			$redirectTo = trim((string)($b['redirectTo'] ?? ''));
+			if ($redirectTo !== '' && preg_match('#^/apps/[a-z0-9_]+/[A-Za-z0-9_./-]*$#', $redirectTo) === 1 && !str_contains($redirectTo, '..')) {
+				return new \OCP\AppFramework\Http\RedirectResponse($redirectTo);
+			}
+			return $this->ok($data);
+		} catch (\Throwable $e) {
+			return $this->fromThrowable($e);
+		}
+	}
+
 	#[NoAdminRequired]
 	public function searchGroups(): JSONResponse
 	{

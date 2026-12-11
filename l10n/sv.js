@@ -967,6 +967,22 @@ OC.L10N.register(
 	"★ Important — included in the morning digest" : "★ Viktig — ingår i morgonsammanfattningen",
 	"★ Important — remove flag" : "★ Viktig — ta bort flagga",
 	"★ Mark as important — included in the morning digest" : "★ Markera som viktig — ingår i morgonsammanfattningen",
-	"☆ Mark as important" : "☆ Markera som viktig"
+	"☆ Mark as important" : "☆ Markera som viktig",
+	"Connected apps" : "Anslutna appar",
+	"Which other Check apps are installed and whether the connection is live." : "Which other Check apps are installed and whether the connection is live.",
+	"This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own." : "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.",
+	"No other Check apps installed. When you add more, they show up here automatically." : "No other Check apps installed. When you add more, they show up here automatically.",
+	"App" : "App",
+	"Live" : "Aktiv",
+	"Not installed / integration not available" : "Inte installerad / integrationen är inte tillgänglig",
+	"Items that need your decision. Nothing counts until you confirm." : "Items that need your decision. Nothing counts until you confirm.",
+	"Retry now" : "Försök igen nu",
+	"ArbeitszeitCheck (working time)" : "ArbeitszeitCheck (arbetstid)",
+	"MaintenanceCheck (maintenance)" : "MaintenanceCheck (underhåll)",
+	"InvoiceCheck (invoices)" : "InvoiceCheck (fakturor)",
+	"DutyCheck (duty roster)" : "DutyCheck (scheman)",
+	"Stamp proposals waiting to be sent" : "Stamp proposals waiting to be sent",
+	"Stamp proposals that failed" : "Stamp proposals that failed",
+	"The stamp proposal did not go through — retrying sends it again." : "The stamp proposal did not go through — retrying sends it again."
 	}
 );

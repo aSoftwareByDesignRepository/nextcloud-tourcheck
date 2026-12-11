@@ -64,11 +64,12 @@ class PushOutboxService
 	public function pushRow(PushOutbox $row): string
 	{
 		$now = $this->timeFactory->getTime();
-		if (!$this->outbox->claimForDrain($row, $now) && $row->getStatus() !== PushOutbox::STATUS_PENDING) {
-			// lost race or already handled; refresh status
+		if (!$this->outbox->claimForDrain($row, $now)) {
+			// Lost race or already handled; refresh status (FM-05 AC-2).
 			$fresh = $this->outbox->findBySrc($row->getSrcApp(), $row->getSrcRef());
 			return $fresh?->getStatus() === PushOutbox::STATUS_DONE ? 'ok' : 'skipped';
 		}
+		$row->setStatus(PushOutbox::STATUS_PROCESSING);
 		if (!$this->facadeAvailable()) {
 			$this->outbox->markFailed($row, 'sibling_unavailable', $now, $row->getAttempts() + 1 >= self::MAX_ATTEMPTS);
 			return 'failed';
@@ -98,6 +99,28 @@ class PushOutboxService
 		}
 		$this->outbox->markDone($row, $now);
 		return 'ok';
+	}
+
+	/**
+	 * Manual retry (FM-02 AC-3): enqueue-only flip failed → pending. The
+	 * next drain tick attempts the push; never pushes inline, so a down
+	 * sibling cannot be hammered by clicking.
+	 */
+	public function retryFailed(string $srcApp, string $srcRef): bool
+	{
+		if ($srcApp === '' || $srcRef === '') {
+			return false;
+		}
+		return $this->outbox->requeueFailed($srcApp, $srcRef, $this->timeFactory->getTime());
+	}
+
+	/** Retry-all variant for the aggregate FM-02 banner (enqueue-only). */
+	public function retryAllFailed(string $srcApp = 'tourcheck'): int
+	{
+		if ($srcApp === '') {
+			return 0;
+		}
+		return $this->outbox->requeueAllFailed($srcApp, $this->timeFactory->getTime());
 	}
 
 	public function drain(int $limit = 100): int

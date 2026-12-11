@@ -1011,6 +1011,22 @@
 		"★ Important — included in the morning digest": "★ Viktig — med i morgenoppsummeringen",
 		"★ Important — remove flag": "★ Viktig — fjern merking",
 		"★ Mark as important — included in the morning digest": "★ Merk som viktig — med i morgenoppsummeringen",
-		"☆ Mark as important": "☆ Merk som viktig"
+		"☆ Mark as important": "☆ Merk som viktig",
+		"Connected apps": "Tilkoblede apper",
+		"Which other Check apps are installed and whether the connection is live.": "Which other Check apps are installed and whether the connection is live.",
+		"This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.": "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.",
+		"No other Check apps installed. When you add more, they show up here automatically.": "No other Check apps installed. When you add more, they show up here automatically.",
+		"App": "App",
+		"Live": "Aktiv",
+		"Not installed / integration not available": "Ikke installert / integrasjon ikke tilgjengelig",
+		"Items that need your decision. Nothing counts until you confirm.": "Items that need your decision. Nothing counts until you confirm.",
+		"Retry now": "Prøv igjen nå",
+		"ArbeitszeitCheck (working time)": "ArbeitszeitCheck (arbeidstid)",
+		"MaintenanceCheck (maintenance)": "MaintenanceCheck (vedlikehold)",
+		"InvoiceCheck (invoices)": "InvoiceCheck (fakturaer)",
+		"DutyCheck (duty roster)": "DutyCheck (vaktplan)",
+		"Stamp proposals waiting to be sent": "Stamp proposals waiting to be sent",
+		"Stamp proposals that failed": "Stamp proposals that failed",
+		"The stamp proposal did not go through — retrying sends it again.": "The stamp proposal did not go through — retrying sends it again."
 	}
 }

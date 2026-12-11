@@ -307,6 +307,11 @@ class PageController extends Controller
 				'cronStale' => !empty($home['cron_stale']) && !empty($home['can_admin']),
 			],
 			'coach' => $coach,
+			// Suite conveyor FM-02: act-only attention items (hidden at zero).
+			'attentionItems' => $this->loadAttentionItems($uid),
+			'attentionTeacherDismissed' => $this->attentionTeacherDismissed($uid),
+			'attentionRetryUrl' => $this->urlGenerator->linkToRoute('tourcheck.api.retryPushOutbox'),
+			'attentionRetryRedirect' => $this->urlGenerator->linkToRoute('tourcheck.page.dashboard'),
 		]);
 	}
 
@@ -635,6 +640,56 @@ class PageController extends Controller
 
 	#[NoAdminRequired]
 	#[NoCSRFRequired]
+	/**
+	 * Suite conveyor FM-02: attention items for this actor, deep links
+	 * resolved server-side via linkToRoute (NN-I: never a raw href).
+	 *
+	 * @return list<array{kind:string,count:int,labelKey:string,severity:string,url:string,viewCount:int}>
+	 */
+	private function loadAttentionItems(string $userId): array
+	{
+		try {
+			$facade = \OCP\Server::get(\OCA\TourCheck\Public\TcAttentionReadFacade::class);
+			$items = $facade->itemsForActor($userId);
+		} catch (\Throwable) {
+			return [];
+		}
+		$out = [];
+		foreach ($items as $item) {
+			if (!is_array($item)) {
+				continue;
+			}
+			$url = $this->resolveAttentionDeepLink((string)($item['deepLink'] ?? ''));
+			if ($url === null) {
+				continue;
+			}
+			$out[] = [
+				'kind' => (string)($item['kind'] ?? ''),
+				'count' => max(0, (int)($item['count'] ?? 0)),
+				'labelKey' => (string)($item['labelKey'] ?? ''),
+				'severity' => (string)($item['severity'] ?? 'info'),
+				'url' => $url,
+				'viewCount' => max(0, (int)($item['viewCount'] ?? 0)),
+			];
+		}
+		return $out;
+	}
+
+	private function resolveAttentionDeepLink(string $deepLink): ?string
+	{
+		if (!preg_match('/^([a-z0-9_]+)\.([A-Za-z0-9_.-]+)(#[A-Za-z0-9_-]+)?$/', $deepLink, $m)) {
+			return null;
+		}
+		$app = $m[1];
+		$route = $m[2];
+		$fragment = $m[3] ?? '';
+		try {
+			return $this->urlGenerator->linkToRoute($app . '.' . $route) . $fragment;
+		} catch (\Throwable) {
+			return null;
+		}
+	}
+
 	public function settingsIndex(): Response
 	{
 		return new RedirectResponse($this->urlGenerator->linkToRoute('tourcheck.page.settings', ['section' => 'site-defaults']));
@@ -661,6 +716,7 @@ class PageController extends Controller
 			'license' => $this->l->t('License'),
 			'transfer' => $this->l->t('Transfer'),
 			'feedback' => $this->l->t('Feedback'),
+			'connected-apps' => $this->l->t('Connected apps'),
 		];
 		if (!isset($labels[$section])) {
 			$r = new TemplateResponse('core', '404', [], 'guest');
@@ -745,5 +801,45 @@ class PageController extends Controller
 				$this->urlGenerator->linkToRouteAbsolute('tourcheck.page.settings', ['section' => 'license']),
 			),
 		]);
+	}
+
+	/** FM-02 one-teacher flag (per-user app value; shown once, then never). */
+	private function attentionTeacherDismissed(string $userId): bool
+	{
+		if ($userId === '') {
+			return false;
+		}
+		try {
+			return \OCP\Server::get(\OCP\IConfig::class)
+				->getUserValue($userId, Constants::APP_ID, 'attention_teacher_dismissed', '0') === '1';
+		} catch (\Throwable) {
+			return false;
+		}
+	}
+
+	/**
+	 * FM-02: dismiss the attention one-teacher line for the session user.
+	 * CSRF-protected by framework default; writes only the caller's own
+	 * user value - no cross-user surface.
+	 */
+	#[NoAdminRequired]
+	public function dismissAttentionTeacher(): \OCP\AppFramework\Http\JSONResponse
+	{
+		// uid accessor throws when unauthenticated - map that to a clean 401.
+		try {
+			$userId = $this->acl->requireUid();
+		} catch (\Throwable) {
+			return new \OCP\AppFramework\Http\JSONResponse(['success' => false], 401);
+		}
+		if ($userId === '') {
+			return new \OCP\AppFramework\Http\JSONResponse(['success' => false], 401);
+		}
+		try {
+			\OCP\Server::get(\OCP\IConfig::class)
+				->setUserValue($userId, Constants::APP_ID, 'attention_teacher_dismissed', '1');
+		} catch (\Throwable) {
+			return new \OCP\AppFramework\Http\JSONResponse(['success' => false], 500);
+		}
+		return new \OCP\AppFramework\Http\JSONResponse(['success' => true]);
 	}
 }

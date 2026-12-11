@@ -21,6 +21,51 @@ $tiles = [
 $nextRounds = (array)($dash['nextRounds'] ?? []);
 $openIncidents = (array)($dash['openIncidents'] ?? []);
 ?>
+<?php
+// Suite conveyor FM-02: act-only attention items, hidden at zero.
+$tckAttentionItems = is_array($_['attentionItems'] ?? null) ? $_['attentionItems'] : [];
+$tckAttentionLabels = [
+	'attention.push_pending' => $l->t('Stamp proposals waiting to be sent'),
+	'attention.push_failed' => $l->t('Stamp proposals that failed'),
+];
+?>
+<?php if ($tckAttentionItems !== []): ?>
+<section class="tck-callout tck-callout--warning" id="tck-attention" aria-labelledby="tck-attention-title">
+	<h2 id="tck-attention-title" class="tck-callout__title"><?php p($l->t('Needs attention')); ?></h2>
+	<?php if (empty($_['attentionTeacherDismissed'])): ?>
+	<p class="tck-attention__teacher" id="tck-attention-teacher">
+		<?php p($l->t('Items that need your decision. Nothing counts until you confirm.')); ?>
+		<button type="button" class="button tck-attention__teacher-dismiss" data-attention-teacher-dismiss aria-label="<?php p($l->t('Dismiss')); ?>"><?php p($l->t('Dismiss')); ?></button>
+	</p>
+	<?php endif; ?>
+	<ul class="tck-attention__list" role="status">
+		<?php foreach ($tckAttentionItems as $tckAtt): ?>
+			<?php
+			$tckAttKind = (string)($tckAtt['kind'] ?? '');
+			$tckAttCount = max(0, (int)($tckAtt['count'] ?? 0));
+			$tckAttLabelKey = (string)($tckAtt['labelKey'] ?? '');
+			$tckAttLabel = $tckAttentionLabels[$tckAttLabelKey] ?? $tckAttLabelKey;
+			$tckAttUrl = (string)($tckAtt['url'] ?? '');
+			?>
+			<li class="tck-attention__item">
+				<a class="tck-attention__link" href="<?php p($tckAttUrl); ?>">
+					<span class="tck-attention__count" aria-hidden="true"><?php p((string)$tckAttCount); ?></span>
+					<span class="tck-attention__label"><?php p($tckAttLabel); ?></span>
+				</a>
+				<?php if ($tckAttLabelKey === 'attention.push_failed'): ?>
+					<span class="tck-attention__error"><?php p($l->t('The stamp proposal did not go through — retrying sends it again.')); ?></span>
+					<form class="tck-attention__retry" method="post" action="<?php p((string)($_['attentionRetryUrl'] ?? '')); ?>">
+						<input type="hidden" name="requesttoken" value="<?php p((string)($_['requesttoken'] ?? '')); ?>">
+						<input type="hidden" name="redirectTo" value="<?php p((string)($_['attentionRetryRedirect'] ?? '')); ?>">
+						<input type="hidden" name="sourceApp" value="tourcheck">
+						<button type="submit" class="tck-btn"><?php p($l->t('Retry now')); ?></button>
+					</form>
+				<?php endif; ?>
+			</li>
+		<?php endforeach; ?>
+	</ul>
+</section>
+<?php endif; ?>
 <?php if (!empty($dash['cronStale'])): ?>
 	<div class="tck-callout tck-callout--warning" role="alert" data-tck-cron-stale>
 		<p class="tck-callout__title"><?php p($l->t('Background jobs are not running')); ?></p>

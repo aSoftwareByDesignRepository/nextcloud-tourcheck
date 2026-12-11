@@ -6,6 +6,7 @@ return [
 	'routes' => [
 		// ── Pages (session) ───────────────────────────────────────────────
 		['name' => 'page#index', 'url' => '/', 'verb' => 'GET'],
+		['name' => 'page#dismissAttentionTeacher', 'url' => '/attention-teacher/dismiss', 'verb' => 'POST'],
 		['name' => 'page#dashboard', 'url' => '/dashboard', 'verb' => 'GET'],
 		['name' => 'page#sites', 'url' => '/sites', 'verb' => 'GET'],
 		['name' => 'page#site', 'url' => '/sites/{siteId}', 'verb' => 'GET', 'requirements' => ['siteId' => '\d+']],
@@ -115,6 +116,7 @@ return [
 		['name' => 'kiosk#confirm', 'url' => '/api/kiosk/confirm', 'verb' => 'POST'],
 		['name' => 'api#searchUsers', 'url' => '/api/admin/users/search', 'verb' => 'GET'],
 		['name' => 'api#searchGroups', 'url' => '/api/admin/groups/search', 'verb' => 'GET'],
+		['name' => 'api#retryPushOutbox', 'url' => '/api/admin/push-outbox/retry', 'verb' => 'POST'],
 		['name' => 'api#saveSettings', 'url' => '/api/admin/settings', 'verb' => 'POST'],
 		['name' => 'api#getSettings', 'url' => '/api/admin/settings', 'verb' => 'GET'],
 		['name' => 'api#applyLicense', 'url' => '/api/admin/license', 'verb' => 'POST'],

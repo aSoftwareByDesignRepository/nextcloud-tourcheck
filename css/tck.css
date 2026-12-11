@@ -1040,3 +1040,16 @@ dialog.tck-dialog::backdrop { background: var(--tck-scrim); }
 }
 .tck-dialog__label textarea[aria-invalid='true'] { border-color: var(--tck-danger-ink); }
 .tck-dialog .tck-field-error { margin: var(--tck-space-1) 0 0; }
+
+/* Suite conveyor FM-02: needs-attention banner (hidden at zero). */
+.tck-attention__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tck-attention__teacher { color: var(--color-text-maxcontrast); margin: 0 0 8px; }
+.tck-attention__teacher-dismiss { margin-inline-start: 8px; }
+.tck-attention__label { flex: 1; }
+.tck-attention__error { color: var(--color-text-maxcontrast); font-size: 0.9em; }
+.tck-attention__retry { margin-top: 4px; }
+.tck-attention__item { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.tck-attention__link { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; }
+.tck-attention__link:focus-visible { outline: 2px solid var(--color-primary-element, Highlight); outline-offset: 2px; }
+.tck-attention__count { font-weight: 700; }
+.tck-attention__retry-btn, .tck-attention__retry .tck-btn { min-height: 44px; min-width: 44px; }

@@ -61,28 +61,79 @@ class PushOutboxMapper extends QBMapper
 		}
 	}
 
+	/** Seconds after which a claimed ('processing') row may be reclaimed. */
+	public const CLAIM_STALE_SECONDS = 900;
+
 	/** @return list<PushOutbox> */
 	public function findRetryable(int $limit = 100): array
 	{
 		$qb = $this->db->getQueryBuilder();
 		$qb->select('*')->from(self::TABLE)
-			->where($qb->expr()->eq('status', $qb->createNamedParameter(PushOutbox::STATUS_PENDING)))
+			->where($qb->expr()->orX(
+				$qb->expr()->eq('status', $qb->createNamedParameter(PushOutbox::STATUS_PENDING)),
+				$qb->expr()->andX(
+					$qb->expr()->eq('status', $qb->createNamedParameter(PushOutbox::STATUS_PROCESSING)),
+					$qb->expr()->lt('updated_at', $qb->createNamedParameter(time() - self::CLAIM_STALE_SECONDS, IQueryBuilder::PARAM_INT)),
+				),
+			))
 			->orderBy('updated_at', 'ASC')
 			->setMaxResults($limit);
 		return $this->findEntities($qb);
 	}
 
 	/**
-	 * Claim a pending row for a drain attempt (CAS). Returns false if lost race.
+	 * CAS-claim a row for one drain attempt: pending → processing (or reclaim
+	 * a stale processing row). Returns false on a lost race so the caller
+	 * skips instead of double-pushing (FM-05 AC-2).
 	 */
 	public function claimForDrain(PushOutbox $row, int $now): bool
 	{
 		$qb = $this->db->getQueryBuilder();
 		$qb->update(self::TABLE)
+			->set('status', $qb->createNamedParameter(PushOutbox::STATUS_PROCESSING))
 			->set('updated_at', $qb->createNamedParameter($now, IQueryBuilder::PARAM_INT))
 			->where($qb->expr()->eq('id', $qb->createNamedParameter($row->getId(), IQueryBuilder::PARAM_INT)))
-			->andWhere($qb->expr()->eq('status', $qb->createNamedParameter(PushOutbox::STATUS_PENDING)));
+			->andWhere($qb->expr()->orX(
+				$qb->expr()->eq('status', $qb->createNamedParameter(PushOutbox::STATUS_PENDING)),
+				$qb->expr()->andX(
+					$qb->expr()->eq('status', $qb->createNamedParameter(PushOutbox::STATUS_PROCESSING)),
+					$qb->expr()->lt('updated_at', $qb->createNamedParameter($now - self::CLAIM_STALE_SECONDS, IQueryBuilder::PARAM_INT)),
+				),
+			));
 		return $qb->executeStatement() > 0;
+	}
+
+	/**
+	 * Manual retry (FM-02): flip a terminally failed row back to pending so
+	 * the next drain attempts it again. Enqueue-only — never pushes inline.
+	 * CAS on status='failed' keeps concurrent retries idempotent.
+	 */
+	public function requeueFailed(string $srcApp, string $srcRef, int $now): bool
+	{
+		$qb = $this->db->getQueryBuilder();
+		$qb->update(self::TABLE)
+			->set('status', $qb->createNamedParameter(PushOutbox::STATUS_PENDING))
+			->set('attempts', $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT))
+			->set('last_error', $qb->createNamedParameter(null))
+			->set('updated_at', $qb->createNamedParameter($now, IQueryBuilder::PARAM_INT))
+			->where($qb->expr()->eq('src_app', $qb->createNamedParameter($srcApp)))
+			->andWhere($qb->expr()->eq('src_ref', $qb->createNamedParameter($srcRef)))
+			->andWhere($qb->expr()->eq('status', $qb->createNamedParameter(PushOutbox::STATUS_FAILED)));
+		return $qb->executeStatement() > 0;
+	}
+
+	/** Requeue every failed row of one producer app. Returns rows flipped. */
+	public function requeueAllFailed(string $srcApp, int $now): int
+	{
+		$qb = $this->db->getQueryBuilder();
+		$qb->update(self::TABLE)
+			->set('status', $qb->createNamedParameter(PushOutbox::STATUS_PENDING))
+			->set('attempts', $qb->createNamedParameter(0, IQueryBuilder::PARAM_INT))
+			->set('last_error', $qb->createNamedParameter(null))
+			->set('updated_at', $qb->createNamedParameter($now, IQueryBuilder::PARAM_INT))
+			->where($qb->expr()->eq('src_app', $qb->createNamedParameter($srcApp)))
+			->andWhere($qb->expr()->eq('status', $qb->createNamedParameter(PushOutbox::STATUS_FAILED)));
+		return $qb->executeStatement();
 	}
 
 	public function markDone(PushOutbox $row, int $now): void

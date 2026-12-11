@@ -21,6 +21,7 @@ final class SettingsSectionCatalog
 	public const SECTION_LICENSE = 'license';
 	public const SECTION_TRANSFER = 'transfer';
 	public const SECTION_FEEDBACK = 'feedback';
+	public const SECTION_CONNECTED_APPS = 'connected-apps';
 
 	/** @return list<string> */
 	public static function keys(): array
@@ -35,6 +36,7 @@ final class SettingsSectionCatalog
 			self::SECTION_LICENSE,
 			self::SECTION_TRANSFER,
 			self::SECTION_FEEDBACK,
+			self::SECTION_CONNECTED_APPS,
 		];
 	}
 
@@ -56,6 +58,7 @@ final class SettingsSectionCatalog
 			['key' => self::SECTION_LICENSE, 'label' => $l->t('License'), 'lead' => $l->t('Companion-app license key (web app stays free).')],
 			['key' => self::SECTION_TRANSFER, 'label' => $l->t('Transfer'), 'lead' => $l->t('Copy settings, catalogues and tour data to a production instance — one encrypted file, dry-run before anything is written.')],
 			['key' => self::SECTION_FEEDBACK, 'label' => $l->t('Feedback'), 'lead' => $l->t('Report a problem or suggest an improvement.')],
+			['key' => self::SECTION_CONNECTED_APPS, 'label' => $l->t('Connected apps'), 'lead' => $l->t('Which other Check apps are installed and whether the connection is live.')],
 		];
 	}
 }

@@ -967,6 +967,22 @@ OC.L10N.register(
 	"★ Important — included in the morning digest" : "★ Importante — incluído no resumo matinal",
 	"★ Important — remove flag" : "★ Importante — remover marcação",
 	"★ Mark as important — included in the morning digest" : "★ Sinalizar como importante — incluído no resumo matinal",
-	"☆ Mark as important" : "☆ Sinalizar como importante"
+	"☆ Mark as important" : "☆ Sinalizar como importante",
+	"Connected apps" : "Aplicações ligadas",
+	"Which other Check apps are installed and whether the connection is live." : "Which other Check apps are installed and whether the connection is live.",
+	"This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own." : "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.",
+	"No other Check apps installed. When you add more, they show up here automatically." : "No other Check apps installed. When you add more, they show up here automatically.",
+	"App" : "App",
+	"Live" : "Ativo",
+	"Not installed / integration not available" : "Não instalada / integração indisponível",
+	"Items that need your decision. Nothing counts until you confirm." : "Items that need your decision. Nothing counts until you confirm.",
+	"Retry now" : "Tentar agora",
+	"ArbeitszeitCheck (working time)" : "ArbeitszeitCheck (tempo de trabalho)",
+	"MaintenanceCheck (maintenance)" : "MaintenanceCheck (manutenção)",
+	"InvoiceCheck (invoices)" : "InvoiceCheck (faturas)",
+	"DutyCheck (duty roster)" : "DutyCheck (escala)",
+	"Stamp proposals waiting to be sent" : "Stamp proposals waiting to be sent",
+	"Stamp proposals that failed" : "Stamp proposals that failed",
+	"The stamp proposal did not go through — retrying sends it again." : "The stamp proposal did not go through — retrying sends it again."
 	}
 );

@@ -137,7 +137,9 @@ class Application extends App implements IBootstrap
 				$c->query(\Psr\Log\LoggerInterface::class),
 			);
 		});
-		$context->registerService(\OCA\TourCheck\ConfigTransfer\TransferPendingStore::class, fn ($c) => new \OCA\TourCheck\ConfigTransfer\TransferPendingStore($c->query(IRootFolder::class), $c->query(\OCP\IConfig::class), self::APP_ID));
+		$context->registerService(\OCA\TourCheck\ConfigTransfer\TransferPendingStore::class, fn ($c) => new \OCA\TourCheck\ConfigTransfer\TransferPendingStore($c->query(IRootFolder::class), $c->query(\OCP\IConfig::class), self::APP_ID,
+			$c->query(\Psr\Log\LoggerInterface::class),
+		));
 		$context->registerService(\OCA\TourCheck\ConfigTransfer\TransferReceiptStore::class, fn ($c) => new \OCA\TourCheck\ConfigTransfer\TransferReceiptStore($c->query(\OCP\IConfig::class), self::APP_ID));
 		$context->registerService(\OCA\TourCheck\ConfigTransfer\TransferService::class, function ($c): \OCA\TourCheck\ConfigTransfer\TransferService {
 			return new \OCA\TourCheck\ConfigTransfer\TransferService(
