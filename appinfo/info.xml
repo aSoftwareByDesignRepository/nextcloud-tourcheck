@@ -20,7 +20,7 @@
 	<summary lang="tr">Belgeleyin güvenlik devriyelerinizi ve denetimlerinizi Nextcloud'unuzda; QR/NFC ve kiosk kontrol noktaları, yalnızca eklenen Wachbuch ve kanıt değerinde raporlarla birlikte kullanın.</summary>
 	<summary lang="ru">Документируйте охранные обходы и проверки в вашем Nextcloud с контрольными точками QR/NFC и киоска, журналом Wachbuch, доступным только для добавления, и отчётами с доказательной силой.</summary>
 	<summary lang="zh-hans">在您的 Nextcloud 中记录安保巡逻和检查，并通过 QR/NFC 与自助终端检查点、仅追加的 Wachbuch 和可作证据的报告进行管理</summary>
-	<summary lang="zh-hant">巡檢與檢查點記錄：QR/NFC/自助終端採集、僅附加式執勤日誌、可舉證報告</summary>
+	<summary lang="zh-hant">以 QR/NFC 與自助終端檢查點、僅附加 Wachbuch 以及具證據等級的報告，在您的 Nextcloud 中記錄巡檢與檢查</summary>
 	<description><![CDATA[
 # Document rounds, checkpoints and proof of service on your own Nextcloud
 
@@ -83,29 +83,29 @@ Etwas hakt oder fehlt? Öffnen Sie ein GitHub Issue (https://github.com/aSoftwar
 - MySQL oder PostgreSQL
 	]]></description>
 	<description lang="zh-hant"><![CDATA[
-# TourCheck: 巡檢、檢查點、服務憑證
+# 在您自己的 Nextcloud 上記錄巡檢、檢查點與服務證明
 
-在您自己的 Nextcloud 上記錄保安巡邏、設施巡檢和檢查：QR/NFC 檢查點、共享站點的自助終端簽核、主管確認、帶外部 RFC 3161 時間戳錨定的雜湊鏈式僅附加執勤日誌、SLA 報告和一鍵證據包。
+在您自己的 Nextcloud 上記錄安全巡邏、設施巡檢與檢查，具 QR/NFC 檢查點、共用站點的自助終端簽核、主管確認、具外部 RFC 3161 時間戳錨定的僅附加、雜湊鏈串接 Wachbuch、SLA 報告，以及一鍵理賠套件。
 
 ## 亮點
 
-- **無法造假的檢查點**：QR/NFC 掃描和自助終端簽核固定地點與時間
-- **有計畫的巡檢**：每個站點按行走順序排列檢查點；應到、進行中、漏檢和已完成一目瞭然
-- **站得住腳的執勤日誌**：帶 RFC 3161 時間戳錨定的雜湊鏈式僅附加日誌
-- **主管確認**：合約要求處的雙人複核簽核
-- **報告與證據包**：SLA 報告加一鍵交付給客戶的證據文件
-- **設計上保護隱私**：GPS 按站點 opt-in、可見且自動清除；沒有隱蔽追蹤
+- **記錄無法造假的檢查點**：QR/NFC 掃描與自助終端簽核會固定地點與時間
+- **規劃巡檢**：依現場步行順序排列檢查點；到期、進行中、漏檢與已完成一目了然
+- **保存站得住腳的 Wachbuch**：維護具 RFC 3161 時間戳錨定的僅附加、雜湊鏈串接日誌
+- **與主管共同確認工作**：在合約要求處取得雙人複核簽核
+- **報告服務並打包理賠**：產生 SLA 報告，加上供客戶使用的一鍵證據套件
+- **設計上保護隱私**：GPS 僅依站點主動開啟、會公開顯示，並自動清除，無隱密追蹤
 
 ## 明確邊界
 
-- 不是排班工具：是巡檢，不是班次。
-- 不是考勤套件：只在檢查點提供在場憑證。
+- 不是排程或班表工具：是巡檢，不是班次。
+- 不是時間追蹤套件：僅在檢查點提供在場證據。
 
-**免費的 AGPL 網頁應用。** 原生 companion（員工與站點模式）單獨授權；網頁版永不設限。
+使用網頁應用程式免費 — 無授權費（AGPL）。原生移動與終端應用（工作人員與站點模式）另行授權；網頁版永不設限。
 
 ## 歡迎回饋
 
-有卡頓之處或缺少功能？請在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues）或致信 info@software-by-design.de。
+有粗糙之處，或缺少功能？請在 GitHub 開啟 Issue（https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues），或寫信給 info@software-by-design.de。
 
 ## 環境需求
 
