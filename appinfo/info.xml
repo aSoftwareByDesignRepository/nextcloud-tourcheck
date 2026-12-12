@@ -8,7 +8,7 @@
 	<name>TourCheck</name>
 	<summary>Document security rounds and inspections in your Nextcloud with QR/NFC and kiosk checkpoints, an append-only Wachbuch, and evidence-grade reports</summary>
 	<summary lang="de">Dokumentieren Sie Rundgänge und Kontrollpunkte mit QR-, NFC- und Kiosk-Erfassung und erstellen Sie ein revisionssicheres Wachbuch mit prüffesten Berichten</summary>
-	<summary lang="fr">Rondes et points de contrôle documentés : QR/NFC/kiosque, journal horodaté infalsifiable, rapports probants</summary>
+	<summary lang="fr">Documentez rondes de sécurité et inspections dans votre Nextcloud avec des points de contrôle QR/NFC et kiosque, un Wachbuch en ajout seulement et des rapports à valeur probante</summary>
 	<summary lang="es">Rondas y puntos de control documentados: QR/NFC/quiosco, registro inmutable con sello de tiempo, informes probatorios</summary>
 	<summary lang="da">Runder og kontrolpunkter dokumenteret: QR/NFC/kiosk-registrering, append-only vagtbog, revisionsstærke rapporter</summary>
 	<summary lang="nl">Rondes en checkpoints gedocumenteerd: QR/NFC/kiosk-registratie, append-only wachtboek, audit-waardige rapporten</summary>
@@ -455,29 +455,29 @@ Documente rondas de seguridad, inspecciones de instalaciones y controles en su p
 - MySQL o PostgreSQL
 	]]></description>
 	<description lang="fr"><![CDATA[
-# TourCheck : rondes, points de contrôle, preuve de service
+# Documentez rondes, points de contrôle et preuve de service sur votre propre Nextcloud.
 
-Documentez rondes de sécurité, inspections de sites et contrôles sur votre propre Nextcloud : points de contrôle QR/NFC, validation en mode kiosque sur les postes partagés, attestation du superviseur, journal infalsifiable à chaînage de hachages avec ancrage d'horodatage externe RFC 3161, rapports SLA et dossiers de preuve en un clic.
+Documentez rondes de sécurité, visites d’installations et inspections sur votre propre Nextcloud avec des points de contrôle QR/NFC, une validation en mode kiosque pour les postes partagés, une attestation du superviseur, un Wachbuch en ajout seulement chaîné par hachage avec un ancrage d’horodatage externe RFC 3161, des rapports SLA et des dossiers de preuve en un clic.
 
 ## Points forts
 
-- **Des checkpoints incontestables** : scans QR/NFC et validation kiosque fixent lieu et heure
-- **Des rondes planifiées** : checkpoints ordonnés par site ; dus, en cours, manqués et faits d'un coup d'œil
-- **Un journal qui tient** : registre append-only à chaînage de hachages avec ancrage d'horodatage RFC 3161
-- **Attestation superviseur** : validation à quatre yeux là où le contrat l'exige
-- **Rapports et dossiers de preuve** : reporting SLA plus packs de justificatifs en un clic pour les clients
-- **Confidentialité by design** : GPS opt-in par site, visible et purgé automatiquement ; pas de tracking caché
+- **Enregistrez des points de contrôle impossibles à truquer** : les scans QR/NFC et la validation en mode kiosque fixent le lieu et l’heure
+- **Planifiez les rondes** : parcourez les points de contrôle par site dans l’ordre ; voyez d’un coup d’œil ce qui est dû, en cours, manqué et terminé
+- **Gardez un Wachbuch qui tient** : maintenez un journal en ajout seulement chaîné par hachage avec un ancrage d’horodatage RFC 3161
+- **Faites attester le travail par un superviseur** : obtenez une validation à quatre yeux là où les contrats l’exigent
+- **Rapports de service et dossiers de réclamation** : produisez un reporting SLA plus des packs de preuve en un clic pour les clients
+- **Protégez la vie privée dès la conception** : utilisez le GPS uniquement en opt-in par site, de manière visible, avec purge automatique et sans suivi caché
 
 ## Limites claires
 
-- Pas un outil de planification : des rondes, pas des shifts.
-- Pas une suite de pointage : preuve de présence aux checkpoints uniquement.
+- Pas un outil de planification ou de roster : des rondes, pas des postes.
+- Pas une suite de suivi du temps : preuve de présence uniquement aux points de contrôle.
 
-**App web AGPL gratuite.** Le companion natif (modes agent et station) est licencié séparément ; le web n'est jamais bloqué.
+Utilisez l’application web gratuitement — sans frais de licence (AGPL). Licenciez séparément les applications mobiles/terminal natives (modes employé et station) ; le web n’est jamais verrouillé.
 
 ## Vos retours sont les bienvenus
 
-Un détail qui coince, une fonction qui manque ? Ouvrez un ticket GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) ou écrivez à info@software-by-design.de.
+Quelque chose coince, quelque chose manque ? Ouvrez une GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) ou écrivez à info@software-by-design.de.
 
 ## Prérequis
 
