@@ -13,7 +13,7 @@
 	<summary lang="da">Runder og kontrolpunkter dokumenteret: QR/NFC/kiosk-registrering, append-only vagtbog, revisionsstærke rapporter</summary>
 	<summary lang="nl">Documenteer beveiligingsrondes en inspecties in uw Nextcloud met QR/NFC- en kioskcheckpoints, een append-only Wachbuch en rapporten met bewijswaarde</summary>
 	<summary lang="it">Documenti ronde di sicurezza e ispezioni nella Sua Nextcloud con checkpoint QR/NFC e chiosco, un Wachbuch in sola aggiunta e rapporti con valore probatorio.</summary>
-	<summary lang="pl">Obchody i punkty kontrolne udokumentowane: QR/NFC/kiosk, dziennik append-only z kotwicą czasową, raporty dowodowe</summary>
+	<summary lang="pl">Proszę dokumentować obchody ochrony i inspekcje w Państwa Nextcloud dzięki punktom kontrolnym QR/NFC i kioskowym, tylko dopisywalnemu Wachbuch oraz raportom o wadze dowodowej.</summary>
 	<summary lang="sv">Ronder och kontrollpunkter dokumenterade: QR/NFC/kiosk-registrering, append-only vaktdagbok, bevissäkra rapporter</summary>
 	<summary lang="nb">Runder og kontrollpunkter dokumentert: QR/NFC/kiosk-registrering, append-only vaktbok, bevissikre rapporter</summary>
 	<summary lang="pt">Rondas e pontos de controlo documentados: QR/NFC/quiosque, registo append-only com carimbo temporal, relatórios probatórios</summary>
@@ -300,29 +300,29 @@ Något som hackar, något som saknas? Öppna ett GitHub-ärende (https://github.
 - MySQL eller PostgreSQL
 	]]></description>
 	<description lang="pl"><![CDATA[
-# TourCheck: obchody, punkty kontrolne, dowód wykonania usługi
+# Dokumentowanie obchodów, punktów kontrolnych i dowodu wykonania usługi w Państwa własnej Nextcloud
 
-Dokumentujcie patrole ochrony, obchody obiektów i inspekcje na własnym Nextcloud: punkty kontrolne QR/NFC, potwierdzenie kioskowe na współdzielonych stanowiskach, atestacja przełożonego, dziennik append-only z łańcuchem hashy i zewnętrzną kotwicą czasową RFC 3161, raporty SLA i pakiety dowodowe jednym kliknięciem.
+Proszę dokumentować patrole ochrony, obchody obiektów i inspekcje w Państwa własnej Nextcloud dzięki punktom kontrolnym QR/NFC, potwierdzeniom kioskowym dla współdzielonych stanowisk, atestacji przełożonego, tylko dopisywalnemu Wachbuch połączonemu łańcuchem hashy z zewnętrznym zakotwiczeniem czasu RFC 3161, raportom SLA i pakietom dowodowym jednym kliknięciem.
 
-## Mocne strony
+## Najważniejsze funkcje
 
-- **Punkty kontrolne, których nie da się sfałszować**: skany QR/NFC i potwierdzenie kioskowe utrwalają miejsce i czas
-- **Obchody z planem**: punkty w kolejności obchodu na obiekt; należne, aktywne, pominięte i zrobione na jeden rzut oka
-- **Dziennik, który wytrzymuje**: rejestr append-only z łańcuchem hashy i kotwicą czasową RFC 3161
-- **Atestacja przełożonego**: potwierdzenie na cztery oczy, tam gdzie wymaga tego umowa
-- **Raporty i pakiety dowodowe**: raportowanie SLA plus paczki dowodów jednym kliknięciem dla zleceniodawców
-- **Prywatność by design**: GPS jest opt-in na obiekt, widoczny i auto-usuwany; żadnego ukrytego śledzenia
+- **Rejestrowanie punktów kontrolnych, których nie da się sfałszować**: skany QR/NFC i potwierdzenia kioskowe utrwalają miejsce i czas
+- **Planowanie obchodów**: przechodzenie punktów kontrolnych dla każdego obiektu w kolejności; widzenie należnych, aktywnych, pominiętych i wykonanych na pierwszy rzut oka
+- **Prowadzenie Wachbuch, które wytrzymuje próbę**: utrzymywanie dziennika tylko dopisywalnego, połączonego łańcuchem hashy, z zakotwiczeniem czasu RFC 3161
+- **Atestowanie pracy przez przełożonego**: uzyskiwanie dodatkowego potwierdzenia przez drugą osobę tam, gdzie wymagają tego umowy
+- **Raportowanie usługi i kompletowanie roszczeń**: sporządzanie raportów SLA wraz z pakietami dowodowymi jednym kliknięciem dla klientów
+- **Ochrona prywatności od projektu**: używanie GPS wyłącznie na zasadzie opt-in dla każdego obiektu, w sposób widoczny, z automatycznym czyszczeniem i bez ukrytego śledzenia
 
-## Jasne granice
+## Jasne ograniczenia
 
-- Nie jest to narzędzie do grafików: obchody, nie zmiany.
-- Nie jest to suite ewidencji czasu: dowód obecności tylko przy punktach kontrolnych.
+- Nie jest to narzędzie do planowania grafików ani dyżurów: obchody, nie zmiany.
+- Nie jest to zestaw ewidencji czasu pracy: dowód obecności wyłącznie przy punktach kontrolnych.
 
-**Darmowa aplikacja webowa AGPL.** Natywny companion (tryby pracownika i stanowiska) licencjonowany osobno; web nigdy nie jest blokowany.
+Proszę korzystać z aplikacji webowej bezpłatnie — bez opłaty licencyjnej (AGPL). Natywne aplikacje mobilne i terminalowe (tryby pracownika i stanowiska) proszę licencjonować oddzielnie; aplikacja webowa nigdy nie jest blokowana.
 
-## Chętnie usłyszymy opinię
+## Zapraszamy do przesyłania opinii
 
-Coś haczy, czegoś brakuje? Otwórzcie issue na GitHubie (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) lub napiszcie na info@software-by-design.de.
+Coś jest niedogodne albo czegoś brakuje? Proszę otworzyć GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) lub napisać na adres info@software-by-design.de.
 
 ## Wymagania
 
