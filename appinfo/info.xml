@@ -19,7 +19,7 @@
 	<summary lang="pt">Documentem rondas de segurança e inspeções no vosso Nextcloud com pontos de controlo QR/NFC e de quiosque, um Wachbuch apenas de adição e relatórios com valor probatório.</summary>
 	<summary lang="tr">Belgeleyin güvenlik devriyelerinizi ve denetimlerinizi Nextcloud'unuzda; QR/NFC ve kiosk kontrol noktaları, yalnızca eklenen Wachbuch ve kanıt değerinde raporlarla birlikte kullanın.</summary>
 	<summary lang="ru">Документируйте охранные обходы и проверки в вашем Nextcloud с контрольными точками QR/NFC и киоска, журналом Wachbuch, доступным только для добавления, и отчётами с доказательной силой.</summary>
-	<summary lang="zh-hans">巡检与检查点记录：QR/NFC/自助终端采集、仅追加式执勤日志、可举证报告</summary>
+	<summary lang="zh-hans">在您的 Nextcloud 中记录安保巡逻和检查，并通过 QR/NFC 与自助终端检查点、仅追加的 Wachbuch 和可作证据的报告进行管理</summary>
 	<summary lang="zh-hant">巡檢與檢查點記錄：QR/NFC/自助終端採集、僅附加式執勤日誌、可舉證報告</summary>
 	<description><![CDATA[
 # Document rounds, checkpoints and proof of service on your own Nextcloud
@@ -114,29 +114,29 @@ Etwas hakt oder fehlt? Öffnen Sie ein GitHub Issue (https://github.com/aSoftwar
 - MySQL 或 PostgreSQL
 	]]></description>
 	<description lang="zh-hans"><![CDATA[
-# TourCheck: 巡检、检查点、服务凭证
+# 在您自己的 Nextcloud 中记录巡逻、检查点和服务凭证
 
-在您自己的 Nextcloud 上记录安保巡逻、设施巡检和检查：QR/NFC 检查点、共享站点的自助终端签核、主管确认、带外部 RFC 3161 时间戳锚定的哈希链式仅追加执勤日志、SLA 报告和一键证据包。
+在您自己的 Nextcloud 中记录安保巡逻、设施巡逻和检查，使用 QR/NFC 检查点、供共享站点签核的自助终端、主管确认、带外部 RFC 3161 时间戳锚定的仅追加哈希链式 Wachbuch、SLA 报告和一键生成的理赔证据包。
 
 ## 亮点
 
-- **无法造假的检查点**：QR/NFC 扫描和自助终端签核固定地点与时间
-- **有计划的巡检**：每个站点按行走顺序排列检查点；应到、进行中、漏检和已完成一目了然
-- **站得住脚的执勤日志**：带 RFC 3161 时间戳锚定的哈希链式仅追加日志
-- **主管确认**：合同要求处的双人复核签核
-- **报告与证据包**：SLA 报告加一键交付给客户的证据文件
-- **设计上保护隐私**：GPS 按站点 opt-in、可见且自动清除；没有隐蔽跟踪
+- **记录无法伪造的检查点**：通过 QR/NFC 扫描和自助终端签核固定地点和时间
+- **按计划巡逻**：按行走顺序在每个站点排列检查点，并一览应到、进行中、漏检和已完成的巡逻
+- **保存经得起检验的 Wachbuch**：维护带 RFC 3161 时间戳锚定的仅追加哈希链式日志
+- **请主管确认工作**：在合同要求时取得第二人复核签核
+- **报告服务质量并打包理赔证据**：生成 SLA 报告，并一键生成供客户使用的证据包
+- **按设计保护隐私**：GPS 仅按站点选择启用、明确可见、自动清除，不进行隐蔽跟踪
 
 ## 明确边界
 
-- 不是排班工具：是巡检，不是班次。
-- 不是考勤套件：只在检查点提供在场凭证。
+- 本应用不是排班或值班表工具：它记录的是巡逻，而不是班次。
+- 本应用不是工时跟踪套件：仅在检查点提供在场凭证。
 
-**免费的 AGPL 网页应用。** 原生 companion（员工与站点模式）单独授权；网页版永不设限。
+免费使用网页应用 — 无许可证费（AGPL）。原生移动和终端应用（员工模式与站点模式）须单独授权；网页应用从不设置使用门槛。
 
 ## 欢迎反馈
 
-有卡顿之处或缺少功能？请在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues）或致信 info@software-by-design.de。
+遇到未完善之处或缺少功能？请在 GitHub 提交 Issue（https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues），或致信 info@software-by-design.de。
 
 ## 环境要求
 
