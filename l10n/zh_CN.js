@@ -969,20 +969,20 @@ OC.L10N.register(
 	"★ Mark as important — included in the morning digest" : "★ 标记为重要——包含在晨报中",
 	"☆ Mark as important" : "☆ 标记为重要",
 	"Connected apps" : "已连接的应用",
-	"Which other Check apps are installed and whether the connection is live." : "Which other Check apps are installed and whether the connection is live.",
-	"This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own." : "This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own.",
-	"No other Check apps installed. When you add more, they show up here automatically." : "No other Check apps installed. When you add more, they show up here automatically.",
+	"Which other Check apps are installed and whether the connection is live." : "哪些其他 Check 应用已安装，以及连接是否已启用。",
+	"This app can connect to other Check apps when they are installed. Nothing here is required — it works on its own." : "安装其他 Check 应用后，此应用可与其连接。此处无任何必选项——它可独立运行。",
+	"No other Check apps installed. When you add more, they show up here automatically." : "未安装其他 Check 应用。您添加更多应用后，它们会自动显示在此处。",
 	"App" : "应用",
 	"Live" : "已启用",
 	"Not installed / integration not available" : "未安装 / 集成不可用",
-	"Items that need your decision. Nothing counts until you confirm." : "Items that need your decision. Nothing counts until you confirm.",
+	"Items that need your decision. Nothing counts until you confirm." : "需要您决定的项目。在您确认之前，任何内容都不计入。",
 	"Retry now" : "立即重试",
 	"ArbeitszeitCheck (working time)" : "ArbeitszeitCheck（工作时间）",
 	"MaintenanceCheck (maintenance)" : "MaintenanceCheck（维护）",
 	"InvoiceCheck (invoices)" : "InvoiceCheck（发票）",
 	"DutyCheck (duty roster)" : "DutyCheck（排班）",
-	"Stamp proposals waiting to be sent" : "Stamp proposals waiting to be sent",
-	"Stamp proposals that failed" : "Stamp proposals that failed",
-	"The stamp proposal did not go through — retrying sends it again." : "The stamp proposal did not go through — retrying sends it again."
+	"Stamp proposals waiting to be sent" : "等待发送的打卡提议",
+	"Stamp proposals that failed" : "发送失败的打卡提议",
+	"The stamp proposal did not go through — retrying sends it again." : "打卡提议发送失败——重试后将再次发送。"
 	}
 );
