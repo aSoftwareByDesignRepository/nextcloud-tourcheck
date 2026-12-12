@@ -17,7 +17,7 @@
 	<summary lang="sv">Dokumentera säkerhetsronder och inspektioner i er Nextcloud med QR/NFC- och kiosk-kontrollpunkter, en append-only Wachbuch och bevissäkra rapporter.</summary>
 	<summary lang="nb">Dokumenter sikkerhetsrunder og inspeksjoner i deres Nextcloud med QR/NFC- og kioskkontrollpunkter, en Wachbuch som bare kan tilføyes, og bevisverdige rapporter</summary>
 	<summary lang="pt">Documentem rondas de segurança e inspeções no vosso Nextcloud com pontos de controlo QR/NFC e de quiosque, um Wachbuch apenas de adição e relatórios com valor probatório.</summary>
-	<summary lang="tr">Devriyeler ve kontrol noktaları belgeli: QR/NFC/kiosk kaydı, zaman damgalı eklemeli nöbet defteri, kanıt değerli raporlar</summary>
+	<summary lang="tr">Belgeleyin güvenlik devriyelerinizi ve denetimlerinizi Nextcloud'unuzda; QR/NFC ve kiosk kontrol noktaları, yalnızca eklenen Wachbuch ve kanıt değerinde raporlarla birlikte kullanın.</summary>
 	<summary lang="ru">Обходы и контрольные точки: QR/NFC/киоск, append-only журнал с привязкой RFC 3161, отчёты с доказательной силой</summary>
 	<summary lang="zh-hans">巡检与检查点记录：QR/NFC/自助终端采集、仅追加式执勤日志、可举证报告</summary>
 	<summary lang="zh-hant">巡檢與檢查點記錄：QR/NFC/自助終端採集、僅附加式執勤日誌、可舉證報告</summary>
@@ -176,36 +176,36 @@ Etwas hakt oder fehlt? Öffnen Sie ein GitHub Issue (https://github.com/aSoftwar
 - MySQL или PostgreSQL
 	]]></description>
 	<description lang="tr"><![CDATA[
-# TourCheck: devriyeler, kontrol noktaları, hizmet kanıtı
+# Belgeleyin devriyelerinizi, kontrol noktalarınızı ve hizmet kanıtınızı kendi Nextcloud'unuzda
 
-Güvenlik devriyelerini, tesis turlarını ve denetimleri kendi Nextcloud'unuzda belgeleyin: QR/NFC kontrol noktaları, paylaşılan istasyonlarda kiosk onayı, amir tasdiki, harici RFC 3161 zaman damgası bağlantılı hash zincirli eklemeli nöbet defteri, SLA raporları ve tek tıkla delil paketleri.
+Güvenlik devriyelerini, tesis turlarını ve denetimleri kendi Nextcloud'unuzda belgeleyin; QR/NFC kontrol noktaları, paylaşılan istasyonlar için kiosk onayı, amir tasdiki, dış RFC 3161 zaman damgası çapasına sahip yalnızca eklenen, hash zincirli Wachbuch, SLA raporları ve tek tıklamayla talep paketleri kullanın.
 
 ## Öne çıkanlar
 
-- **Sahtelenemeyen kontrol noktaları**: QR/NFC taramaları ve kiosk onayı yeri ve zamanı sabitler
-- **Planlı devriyeler**: tesis başına yürüyüş sırasıyla kontrol noktaları; vadesi gelen, aktif, kaçırılan ve yapılan bir bakışta
-- **Dayanan bir nöbet defteri**: RFC 3161 zaman damgası bağlantılı, eklemeli hash zincirli günlük
-- **Amir tasdiki**: sözleşmenin gerektirdiği yerde dört göz onayı
-- **Raporlar ve delil paketleri**: SLA raporlaması artı müşteriler için tek tıkla kanıt dosyaları
-- **Tasarımla gizlilik**: GPS tesis başına opt-in, görünür ve otomatik silinir; gizli takip yok
+- **Sahtelenemeyen kontrol noktalarını kaydedin**: QR/NFC taramaları ve kiosk onayı yeri ve zamanı sabitler
+- **Devriyeleri planlayın**: kontrol noktalarını tesis başına sırayla yürüyün; vadesi gelen, aktif, kaçırılan ve tamamlananları tek bakışta görün
+- **Dayanan bir Wachbuch tutun**: RFC 3161 zaman damgası çapasıyla yalnızca eklenen, hash zincirli günlüğü koruyun
+- **İşinizi amirle tasdikleyin**: sözleşmelerin istediği yerde ikinci göz onayını alın
+- **Hizmeti raporlayın ve talepleri paketleyin**: SLA raporlaması ve müşteriler için tek tıklamayla kanıt paketleri oluşturun
+- **Gizliliği tasarımla koruyun**: GPS'i yalnızca tesis başına isteğe bağlı, görünür, otomatik temizlemeyle ve gizli takip olmadan kullanın
 
 ## Net sınırlar
 
-- Vardiya planlama aracı değil: devriyeler, vardiyalar değil.
-- Puantaj paketi değil: yalnızca kontrol noktalarında bulunma kanıtı.
+- Planlama veya çizelge aracı değildir: vardiyalar değil, devriyeler.
+- Zaman takibi paketi değildir: yalnızca kontrol noktalarında bulunma kanıtı.
 
-**Ücretsiz AGPL web uygulaması.** Yerli companion (işçi ve istasyon modları) ayrıca lisanslanır; web asla kilitlenmez.
+Web uygulamasını ücretsiz kullanın — lisans ücreti yok (AGPL). Yerli mobil ve terminal uygulamalarını (çalışan ve istasyon modlarıyla) ayrıca lisanslayın; web asla engellenmez.
 
-## Geri bildirim bekliyoruz
+## Geri bildiriminizi bekleriz
 
-Bir şey mi takılıyor, bir şey mi eksik? GitHub'da sorun açın (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) veya info@software-by-design.de adresine yazın.
+Bir şey mi pürüzlü, bir şey mi eksik? Bir GitHub Issue açın (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) veya info@software-by-design.de adresine yazın.
 
 ## Gereksinimler
 
 - Nextcloud 32–35
 - PHP 8.2–8.5
 - MySQL veya PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="pt"><![CDATA[
 # Documentem rondas, pontos de controlo e prova de serviço no vosso próprio Nextcloud
 
