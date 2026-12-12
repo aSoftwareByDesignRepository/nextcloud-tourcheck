@@ -11,7 +11,7 @@
 	<summary lang="fr">Documentez rondes de sécurité et inspections dans votre Nextcloud avec des points de contrôle QR/NFC et kiosque, un Wachbuch en ajout seulement et des rapports à valeur probante</summary>
 	<summary lang="es">Documente rondas de seguridad e inspecciones en su Nextcloud con puntos de control QR/NFC y de quiosco, un Wachbuch de solo adición y informes con valor probatorio.</summary>
 	<summary lang="da">Runder og kontrolpunkter dokumenteret: QR/NFC/kiosk-registrering, append-only vagtbog, revisionsstærke rapporter</summary>
-	<summary lang="nl">Rondes en checkpoints gedocumenteerd: QR/NFC/kiosk-registratie, append-only wachtboek, audit-waardige rapporten</summary>
+	<summary lang="nl">Documenteer beveiligingsrondes en inspecties in uw Nextcloud met QR/NFC- en kioskcheckpoints, een append-only Wachbuch en rapporten met bewijswaarde</summary>
 	<summary lang="it">Ronde e checkpoint documentati: QR/NFC/chiosco, registro append-only con timestamp, rapporti a prova di reclamo</summary>
 	<summary lang="pl">Obchody i punkty kontrolne udokumentowane: QR/NFC/kiosk, dziennik append-only z kotwicą czasową, raporty dowodowe</summary>
 	<summary lang="sv">Ronder och kontrollpunkter dokumenterade: QR/NFC/kiosk-registrering, append-only vaktdagbok, bevissäkra rapporter</summary>
@@ -362,29 +362,29 @@ Qualcosa che stona, qualcosa che manca? Aprite una issue su GitHub (https://gith
 - MySQL o PostgreSQL
 	]]></description>
 	<description lang="nl"><![CDATA[
-# TourCheck: rondes, checkpoints, bewijs van dienstverlening
+# Documenteer rondes, checkpoints en bewijs van dienstverlening op uw eigen Nextcloud
 
-Documenteer beveiligingsrondes, objectcontroles en inspecties op uw eigen Nextcloud: QR/NFC-checkpoints, kiosk-afmelding op gedeelde stations, toezichthoudersattest, een append-only hash-geketend wachtboek met externe RFC 3161-tijdstempelverankering, SLA-rapporten en claimbundels met één klik.
+Documenteer beveiligingspatrouilles, objectrondes en inspecties op uw eigen Nextcloud met QR/NFC-checkpoints, aftekenen aan een kiosk voor gedeelde stations, attestatie door een toezichthouder, een append-only, hash-geketend Wachbuch met verankering via een externe RFC 3161-tijdstempel, SLA-rapporten en claimbundels met één klik.
 
-## Highlights
+## Hoogtepunten
 
-- **Checkpoints die niet te faken zijn**: QR/NFC-scans en kiosk-afmelding fixeren plaats en tijd
-- **Rondes met een plan**: checkpoints in loopvolgorde per object; verschuldigd, actief, gemist en gedaan in één oogopslag
-- **Een wachtboek dat standhoudt**: append-only, hash-geketend journaal met RFC 3161-tijdstempelverankering
-- **Toezichthoudersattest**: vier-ogen-goedkeuring waar het contract dat eist
-- **Rapporten en claimbundels**: SLA-reporting plus bewijspakketten met één klik voor opdrachtgevers
-- **Privacy by design**: GPS is opt-in per object, zichtbaar en wordt automatisch gewist; geen verdekte tracking
+- **Leg checkpoints vast die niet te vervalsen zijn**: QR/NFC-scans en aftekenen aan een kiosk leggen plaats en tijd vast
+- **Plan rondes**: loop checkpoints per object in volgorde af; zie in één oogopslag wat vervalt, actief is, is gemist en is voltooid
+- **Bewaar een Wachbuch dat standhoudt**: onderhoud een append-only journaal met hashketen en verankering via een RFC 3161-tijdstempel
+- **Laat werk attesteren door een toezichthouder**: verkrijg goedkeuring met vier ogen waar contracten dat eisen
+- **Rapporteer over dienstverlening en bundel claims**: stel SLA-rapportage op plus bewijspakketten met één klik voor opdrachtgevers
+- **Bescherm privacy vanaf het ontwerp**: gebruik GPS alleen opt-in per object, zichtbaar, met automatische verwijdering en geen verdekte tracking
 
 ## Duidelijke grenzen
 
-- Geen roostertool: rondes, geen diensten.
-- Geen tijdregistratie-suite: aanwezigheidsbewijs alleen bij checkpoints.
+- Geen plannings- of roostertool: rondes, geen diensten.
+- Geen tijdregistratiesuite: alleen aanwezigheidsbewijs bij checkpoints.
 
-**Gratis AGPL-webapp.** De native companion (worker- en station-modi) is apart gelicenseerd; de webapp is nooit vergrendeld.
+Gebruik de webapp gratis — geen licentiekosten (AGPL). Licentieer de native mobiele en terminal-apps (modi voor medewerkers en stations) apart; de webapp is nooit geblokkeerd.
 
 ## Feedback welkom
 
-Iets dat hapert, iets dat ontbreekt? Open een GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) of schrijf naar info@software-by-design.de.
+Hapert er iets of ontbreekt er iets? Open een GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) of schrijf naar info@software-by-design.de.
 
 ## Vereisten
 
