@@ -8,6 +8,19 @@
 	<name>TourCheck</name>
 	<summary>Rounds &amp; checkpoint documentation: QR/NFC/kiosk capture, append-only Wachbuch, evidence-grade reports</summary>
 	<summary lang="de">Rundgänge &amp; Kontrollpunkte dokumentieren: QR/NFC/Kiosk-Erfassung, revisionssicheres Wachbuch, prüffeste Berichte</summary>
+	<summary lang="fr">Rondes et points de contrôle documentés : QR/NFC/kiosque, journal horodaté infalsifiable, rapports probants</summary>
+	<summary lang="es">Rondas y puntos de control documentados: QR/NFC/quiosco, registro inmutable con sello de tiempo, informes probatorios</summary>
+	<summary lang="da">Runder og kontrolpunkter dokumenteret: QR/NFC/kiosk-registrering, append-only vagtbog, revisionsstærke rapporter</summary>
+	<summary lang="nl">Rondes en checkpoints gedocumenteerd: QR/NFC/kiosk-registratie, append-only wachtboek, audit-waardige rapporten</summary>
+	<summary lang="it">Ronde e checkpoint documentati: QR/NFC/chiosco, registro append-only con timestamp, rapporti a prova di reclamo</summary>
+	<summary lang="pl">Obchody i punkty kontrolne udokumentowane: QR/NFC/kiosk, dziennik append-only z kotwicą czasową, raporty dowodowe</summary>
+	<summary lang="sv">Ronder och kontrollpunkter dokumenterade: QR/NFC/kiosk-registrering, append-only vaktdagbok, bevissäkra rapporter</summary>
+	<summary lang="nb">Runder og kontrollpunkter dokumentert: QR/NFC/kiosk-registrering, append-only vaktbok, bevissikre rapporter</summary>
+	<summary lang="pt">Rondas e pontos de controlo documentados: QR/NFC/quiosque, registo append-only com carimbo temporal, relatórios probatórios</summary>
+	<summary lang="tr">Devriyeler ve kontrol noktaları belgeli: QR/NFC/kiosk kaydı, zaman damgalı eklemeli nöbet defteri, kanıt değerli raporlar</summary>
+	<summary lang="ru">Обходы и контрольные точки: QR/NFC/киоск, append-only журнал с привязкой RFC 3161, отчёты с доказательной силой</summary>
+	<summary lang="zh-hans">巡检与检查点记录：QR/NFC/自助终端采集、仅追加式执勤日志、可举证报告</summary>
+	<summary lang="zh-hant">巡檢與檢查點記錄：QR/NFC/自助終端採集、僅附加式執勤日誌、可舉證報告</summary>
 	<description><![CDATA[
 # TourCheck: rounds, checkpoints, proof of service
 
@@ -69,6 +82,409 @@ Etwas hakt oder fehlt? Öffnen Sie ein GitHub Issue (https://github.com/aSoftwar
 - Nextcloud 32–35
 - PHP 8.2–8.5
 - MySQL oder PostgreSQL
+	]]></description>
+	<description lang="zh-hant"><![CDATA[
+# TourCheck: 巡檢、檢查點、服務憑證
+
+在您自己的 Nextcloud 上記錄保安巡邏、設施巡檢和檢查：QR/NFC 檢查點、共享站點的自助終端簽核、主管確認、帶外部 RFC 3161 時間戳錨定的雜湊鏈式僅附加執勤日誌、SLA 報告和一鍵證據包。
+
+## 亮點
+
+- **無法造假的檢查點**：QR/NFC 掃描和自助終端簽核固定地點與時間
+- **有計畫的巡檢**：每個站點按行走順序排列檢查點；應到、進行中、漏檢和已完成一目瞭然
+- **站得住腳的執勤日誌**：帶 RFC 3161 時間戳錨定的雜湊鏈式僅附加日誌
+- **主管確認**：合約要求處的雙人複核簽核
+- **報告與證據包**：SLA 報告加一鍵交付給客戶的證據文件
+- **設計上保護隱私**：GPS 按站點 opt-in、可見且自動清除；沒有隱蔽追蹤
+
+## 明確邊界
+
+- 不是排班工具：是巡檢，不是班次。
+- 不是考勤套件：只在檢查點提供在場憑證。
+
+**免費的 AGPL 網頁應用。** 原生 companion（員工與站點模式）單獨授權；網頁版永不設限。
+
+## 歡迎回饋
+
+有卡頓之處或缺少功能？請在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues）或致信 info@software-by-design.de。
+
+## 環境需求
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL 或 PostgreSQL
+	]]></description>
+	<description lang="zh-hans"><![CDATA[
+# TourCheck: 巡检、检查点、服务凭证
+
+在您自己的 Nextcloud 上记录安保巡逻、设施巡检和检查：QR/NFC 检查点、共享站点的自助终端签核、主管确认、带外部 RFC 3161 时间戳锚定的哈希链式仅追加执勤日志、SLA 报告和一键证据包。
+
+## 亮点
+
+- **无法造假的检查点**：QR/NFC 扫描和自助终端签核固定地点与时间
+- **有计划的巡检**：每个站点按行走顺序排列检查点；应到、进行中、漏检和已完成一目了然
+- **站得住脚的执勤日志**：带 RFC 3161 时间戳锚定的哈希链式仅追加日志
+- **主管确认**：合同要求处的双人复核签核
+- **报告与证据包**：SLA 报告加一键交付给客户的证据文件
+- **设计上保护隐私**：GPS 按站点 opt-in、可见且自动清除；没有隐蔽跟踪
+
+## 明确边界
+
+- 不是排班工具：是巡检，不是班次。
+- 不是考勤套件：只在检查点提供在场凭证。
+
+**免费的 AGPL 网页应用。** 原生 companion（员工与站点模式）单独授权；网页版永不设限。
+
+## 欢迎反馈
+
+有卡顿之处或缺少功能？请在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues）或致信 info@software-by-design.de。
+
+## 环境要求
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL 或 PostgreSQL
+	]]></description>
+	<description lang="ru"><![CDATA[
+# TourCheck: обходы, контрольные точки, доказательство выполнения
+
+Документируйте охранные обходы, инспекции объектов и проверки на собственном Nextcloud: контрольные точки QR/NFC, подтверждение в режиме киоска на общих станциях, аттестация руководителя, append-only журнал с хэш-цепочкой и внешней привязкой времени RFC 3161, отчёты SLA и пакеты доказательств в один клик.
+
+## Сильные стороны
+
+- **Контрольные точки, которые не подделать**: сканирование QR/NFC и подтверждение в киоске фиксируют место и время
+- **Обходы по плану**: точки в порядке обхода для каждого объекта; должные, активные, пропущенные и сделанные с одного взгляда
+- **Журнал, который держится**: append-only, хэш-связанный регистр с привязкой времени RFC 3161
+- **Аттестация руководителя**: подтверждение в четыре глаза там, где требует договор
+- **Отчёты и пакеты доказательств**: отчётность SLA плюс доказательные файлы в один клик для заказчиков
+- **Приватность по дизайну**: GPS: opt-in на объект, видимо и авто-удаляемо; никакого скрытого трекинга
+
+## Чёткие границы
+
+- Не инструмент планирования смен: обходы, не смены.
+- Не комплекс учёта времени: доказательство присутствия только на контрольных точках.
+
+**Бесплатное веб-приложение AGPL.** Нативный компаньон (режимы работника и станции) лицензируется отдельно; веб никогда не заблокирован.
+
+## Обратная связь приветствуется
+
+Что-то цепляет, чего-то не хватает? Откройте issue на GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) или напишите на info@software-by-design.de.
+
+## Требования
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL или PostgreSQL
+	]]></description>
+	<description lang="tr"><![CDATA[
+# TourCheck: devriyeler, kontrol noktaları, hizmet kanıtı
+
+Güvenlik devriyelerini, tesis turlarını ve denetimleri kendi Nextcloud'unuzda belgeleyin: QR/NFC kontrol noktaları, paylaşılan istasyonlarda kiosk onayı, amir tasdiki, harici RFC 3161 zaman damgası bağlantılı hash zincirli eklemeli nöbet defteri, SLA raporları ve tek tıkla delil paketleri.
+
+## Öne çıkanlar
+
+- **Sahtelenemeyen kontrol noktaları**: QR/NFC taramaları ve kiosk onayı yeri ve zamanı sabitler
+- **Planlı devriyeler**: tesis başına yürüyüş sırasıyla kontrol noktaları; vadesi gelen, aktif, kaçırılan ve yapılan bir bakışta
+- **Dayanan bir nöbet defteri**: RFC 3161 zaman damgası bağlantılı, eklemeli hash zincirli günlük
+- **Amir tasdiki**: sözleşmenin gerektirdiği yerde dört göz onayı
+- **Raporlar ve delil paketleri**: SLA raporlaması artı müşteriler için tek tıkla kanıt dosyaları
+- **Tasarımla gizlilik**: GPS tesis başına opt-in, görünür ve otomatik silinir; gizli takip yok
+
+## Net sınırlar
+
+- Vardiya planlama aracı değil: devriyeler, vardiyalar değil.
+- Puantaj paketi değil: yalnızca kontrol noktalarında bulunma kanıtı.
+
+**Ücretsiz AGPL web uygulaması.** Yerli companion (işçi ve istasyon modları) ayrıca lisanslanır; web asla kilitlenmez.
+
+## Geri bildirim bekliyoruz
+
+Bir şey mi takılıyor, bir şey mi eksik? GitHub'da sorun açın (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) veya info@software-by-design.de adresine yazın.
+
+## Gereksinimler
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL veya PostgreSQL
+	]]></description>
+	<description lang="pt"><![CDATA[
+# TourCheck: rondas, pontos de controlo, prova de serviço
+
+Documentem patrulhas de segurança, rondas de instalações e inspeções no vosso próprio Nextcloud: pontos de controlo QR/NFC, validação em modo quiosque nas estações partilhadas, atestação do supervisor, um registo append-only encadeado por hash com ancoragem de carimbo temporal externo RFC 3161, relatórios SLA e pacotes de prova num clique.
+
+## Destaques
+
+- **Checkpoints que não se falsificam**: leituras QR/NFC e validação em quiosque fixam lugar e hora
+- **Rondas com plano**: checkpoints por ordem de percurso em cada local; devidos, ativos, falhados e feitos num relance
+- **Um registo que aguenta**: diário append-only encadeado por hash com ancoragem RFC 3161
+- **Atestação do supervisor**: validação a quatro olhos onde o contrato o exige
+- **Relatórios e pacotes de prova**: reporting SLA mais dossiês de evidência num clique para os clientes
+- **Privacidade by design**: GPS opt-in por local, visível e eliminado automaticamente; sem rastreio oculto
+
+## Limites claros
+
+- Não é uma ferramenta de escalas: rondas, não turnos.
+- Não é uma suite de picagem: prova de presença apenas nos checkpoints.
+
+**App web AGPL gratuita.** O companion nativo (modos trabalhador e estação) é licenciado à parte; a web nunca é bloqueada.
+
+## O vosso feedback é bem-vindo
+
+Algo que falha, algo que falta? Abram um issue no GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) ou escrevam para info@software-by-design.de.
+
+## Requisitos
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL ou PostgreSQL
+	]]></description>
+	<description lang="nb"><![CDATA[
+# TourCheck: runder, kontrollpunkter, leveringsbevis
+
+Dokumenter sikkerhetsrunder, objektkontroller og inspeksjoner på deres egen Nextcloud: QR/NFC-kontrollpunkter, kiosk-godkjenning på delte stasjoner, attest fra vaktleder, en append-only hash-kjedet vaktbok med ekstern RFC 3161-tidsstempelforankring, SLA-rapporter og bevispakker med ett klikk.
+
+## Høydepunkter
+
+- **Kontrollpunkter som ikke kan forfalskes**: QR/NFC-skanninger og kiosk-godkjenning fikserer sted og tid
+- **Runder med plan**: checkpoints i gangrekkefølge per objekt; forfalt, aktiv, savnet og gjort med et blikk
+- **En vaktbok som holder**: append-only, hash-kjedet journal med RFC 3161-tidsstempelforankring
+- **Vaktleder-attest**: fire-øyne-godkjenning der kontrakten krever det
+- **Rapporter og bevispakker**: SLA-rapportering plus bevisbunter med ett klikk for oppdragsgivere
+- **Personvern by design**: GPS er opt-in per objekt, synlig og auto-slettet; ingen skjult sporing
+
+## Klare grenser
+
+- Ikke et vaktplanverktøy: runder, ikke skift.
+- Ikke en tidsregistrerings-suite: tilstedeværelsesbevis bare ved checkpoints.
+
+**Gratis AGPL-webapp.** Den native companion-appen (worker- og stasjonsmodus) lisensieres separat; webappen er aldri låst.
+
+## Tilbakemelding velkommen
+
+Noe som hakker, noe som mangler? Åpne et GitHub-issue (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) eller skriv til info@software-by-design.de.
+
+## Krav
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL eller PostgreSQL
+	]]></description>
+	<description lang="sv"><![CDATA[
+# TourCheck: ronder, kontrollpunkter, bevis på utfört arbete
+
+Dokumentera säkerhetsronder, objektsinspektioner och kontroller på er egen Nextcloud: QR/NFC-kontrollpunkter, kiosk-signering på delade stationer, handledarattest, en append-only hash-kedjad vaktdagbok med extern RFC 3161-tidsstämpelförankring, SLA-rapporter och bevispaket med ett klick.
+
+## Höjdpunkter
+
+- **Kontrollpunkter som inte kan förfalskas**: QR/NFC-skanningar och kiosk-signering fixerar plats och tid
+- **Ronder med plan**: checkpoints i gångordning per objekt; förfallna, aktiva, missade och klara på ett ögonblick
+- **En vaktdagbok som håller**: append-only, hash-kedjad journal med RFC 3161-tidsstämpelförankring
+- **Handledarattest**: fyrögon-godkännande där kontraktet kräver det
+- **Rapporter och bevispaket**: SLA-rapportering plus bevisbuntar med ett klick för uppdragsgivare
+- **Integritet by design**: GPS är opt-in per objekt, synligt och auto-raderat; ingen dold spårning
+
+## Tydliga gränser
+
+- Inte ett schemaläggningsverktyg: ronder, inte skift.
+- Inte en tidsregistrerings-suite: närvarobevis bara vid checkpoints.
+
+**Gratis AGPL-webbapp.** Den nativa companion-appen (worker- och stationslägen) licensieras separat; webben är aldrig låst.
+
+## Feedback välkommen
+
+Något som hackar, något som saknas? Öppna ett GitHub-ärende (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) eller skriv till info@software-by-design.de.
+
+## Krav
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL eller PostgreSQL
+	]]></description>
+	<description lang="pl"><![CDATA[
+# TourCheck: obchody, punkty kontrolne, dowód wykonania usługi
+
+Dokumentujcie patrole ochrony, obchody obiektów i inspekcje na własnym Nextcloud: punkty kontrolne QR/NFC, potwierdzenie kioskowe na współdzielonych stanowiskach, atestacja przełożonego, dziennik append-only z łańcuchem hashy i zewnętrzną kotwicą czasową RFC 3161, raporty SLA i pakiety dowodowe jednym kliknięciem.
+
+## Mocne strony
+
+- **Punkty kontrolne, których nie da się sfałszować**: skany QR/NFC i potwierdzenie kioskowe utrwalają miejsce i czas
+- **Obchody z planem**: punkty w kolejności obchodu na obiekt; należne, aktywne, pominięte i zrobione na jeden rzut oka
+- **Dziennik, który wytrzymuje**: rejestr append-only z łańcuchem hashy i kotwicą czasową RFC 3161
+- **Atestacja przełożonego**: potwierdzenie na cztery oczy, tam gdzie wymaga tego umowa
+- **Raporty i pakiety dowodowe**: raportowanie SLA plus paczki dowodów jednym kliknięciem dla zleceniodawców
+- **Prywatność by design**: GPS jest opt-in na obiekt, widoczny i auto-usuwany; żadnego ukrytego śledzenia
+
+## Jasne granice
+
+- Nie jest to narzędzie do grafików: obchody, nie zmiany.
+- Nie jest to suite ewidencji czasu: dowód obecności tylko przy punktach kontrolnych.
+
+**Darmowa aplikacja webowa AGPL.** Natywny companion (tryby pracownika i stanowiska) licencjonowany osobno; web nigdy nie jest blokowany.
+
+## Chętnie usłyszymy opinię
+
+Coś haczy, czegoś brakuje? Otwórzcie issue na GitHubie (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) lub napiszcie na info@software-by-design.de.
+
+## Wymagania
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL lub PostgreSQL
+	]]></description>
+	<description lang="it"><![CDATA[
+# TourCheck: ronde, checkpoint, prova di servizio
+
+Documentate ronde di sicurezza, ispezioni di impianti e controlli sul vostro Nextcloud: checkpoint QR/NFC, validazione in modalità chiosco sulle postazioni condivise, attestazione del supervisore, un registro append-only a catena di hash con ancoraggio di timestamp esterno RFC 3161, report SLA e pacchetti di prova in un clic.
+
+## Punti forti
+
+- **Checkpoint impossibili da falsificare**: scansioni QR/NFC e validazione chiosco fissano luogo e ora
+- **Ronde con un piano**: checkpoint in ordine di percorso per sito; dovuti, attivi, mancati e fatti a colpo d'occhio
+- **Un registro che regge**: giornale append-only a catena di hash con ancoraggio di timestamp RFC 3161
+- **Attestazione supervisore**: approvazione a quattro occhi dove il contratto la richiede
+- **Report e pacchetti di prova**: reporting SLA più fascicoli di evidenza in un clic per i clienti
+- **Privacy by design**: GPS opt-in per sito, visibile e auto-eliminato; nessun tracciamento occulto
+
+## Limiti chiari
+
+- Non è uno strumento di turnistica: ronde, non turni.
+- Non è una suite di rilevazione presenze: prova di presenza solo ai checkpoint.
+
+**App web AGPL gratuita.** Il companion nativo (modalità operatore e stazione) è licenziato separatamente; il web non è mai bloccato.
+
+## Feedback benvenuto
+
+Qualcosa che stona, qualcosa che manca? Aprite una issue su GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) o scrivete a info@software-by-design.de.
+
+## Requisiti
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL o PostgreSQL
+	]]></description>
+	<description lang="nl"><![CDATA[
+# TourCheck: rondes, checkpoints, bewijs van dienstverlening
+
+Documenteer beveiligingsrondes, objectcontroles en inspecties op uw eigen Nextcloud: QR/NFC-checkpoints, kiosk-afmelding op gedeelde stations, toezichthoudersattest, een append-only hash-geketend wachtboek met externe RFC 3161-tijdstempelverankering, SLA-rapporten en claimbundels met één klik.
+
+## Highlights
+
+- **Checkpoints die niet te faken zijn**: QR/NFC-scans en kiosk-afmelding fixeren plaats en tijd
+- **Rondes met een plan**: checkpoints in loopvolgorde per object; verschuldigd, actief, gemist en gedaan in één oogopslag
+- **Een wachtboek dat standhoudt**: append-only, hash-geketend journaal met RFC 3161-tijdstempelverankering
+- **Toezichthoudersattest**: vier-ogen-goedkeuring waar het contract dat eist
+- **Rapporten en claimbundels**: SLA-reporting plus bewijspakketten met één klik voor opdrachtgevers
+- **Privacy by design**: GPS is opt-in per object, zichtbaar en wordt automatisch gewist; geen verdekte tracking
+
+## Duidelijke grenzen
+
+- Geen roostertool: rondes, geen diensten.
+- Geen tijdregistratie-suite: aanwezigheidsbewijs alleen bij checkpoints.
+
+**Gratis AGPL-webapp.** De native companion (worker- en station-modi) is apart gelicenseerd; de webapp is nooit vergrendeld.
+
+## Feedback welkom
+
+Iets dat hapert, iets dat ontbreekt? Open een GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) of schrijf naar info@software-by-design.de.
+
+## Vereisten
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL of PostgreSQL
+	]]></description>
+	<description lang="da"><![CDATA[
+# TourCheck: runder, kontrolpunkter, dokumentation for levering
+
+Dokumentér sikkerhedsrunder, ejendomsinspektioner og kontroller på jeres egen Nextcloud: QR/NFC-kontrolpunkter, kiosk-godkendelse på delte stationer, supervisors attest, en append-only hash-kædet vagtbog med ekstern RFC 3161-tidsstempel-ankring, SLA-rapporter og bevispakker med ét klik.
+
+## Highlights
+
+- **Kontrolpunkter, der ikke kan fuskedes**: QR/NFC-scans og kiosk-godkendelse fastsætter sted og tid
+- **Runder med plan**: checkpoints i gangrækkefølge pr. lokation; forfaldne, aktive, forpassede og klare på ét blik
+- **En vagtbog, der holder**: append-only, hash-kædet journal med RFC 3161-tidsstempel-ankring
+- **Supervisor-attest**: fire-øjne-godkendelse, hvor kontrakten kræver det
+- **Rapporter og bevispakker**: SLA-rapportering plus bevisbundter med ét klik til kunderne
+- **Privatliv by design**: GPS er opt-in pr. lokation, synlig og auto-slettet; ingen skjult sporing
+
+## Klare grænser
+
+- Ikke et vagtplanværktøj: runder, ikke vagter.
+- Ikke en tidsregistrerings-suite: tilstedeværelsesbevis kun på checkpoints.
+
+**Gratis AGPL-webapp.** Den native companion (worker- og station-tilstande) licenseres separat; web-appen er aldrig låst.
+
+## Feedback velkommen
+
+Noget der hakker, noget der mangler? Åbn et GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) eller skriv til info@software-by-design.de.
+
+## Krav
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL eller PostgreSQL
+	]]></description>
+	<description lang="es"><![CDATA[
+# TourCheck: rondas, puntos de control, prueba de servicio
+
+Documente rondas de seguridad, inspecciones de instalaciones y controles en su propio Nextcloud: puntos de control QR/NFC, validación en modo quiosco para estaciones compartidas, atestación del supervisor, un registro inmutable encadenado por hash con anclaje de sello de tiempo externo RFC 3161, informes SLA y paquetes de prueba en un clic.
+
+## Puntos fuertes
+
+- **Checkpoints que no se pueden falsear**: escaneos QR/NFC y validación en quiosco fijan lugar y hora
+- **Rondas con plan**: checkpoints en orden de recorrido por sitio; pendientes, activos, perdidos y hechos de un vistazo
+- **Un registro que resiste**: diario append-only encadenado por hash con anclaje de sello de tiempo RFC 3161
+- **Atestación del supervisor**: validación a cuatro ojos donde el contrato la exige
+- **Informes y paquetes de prueba**: reporting SLA más paquetes de evidencia en un clic para los clientes
+- **Privacidad por diseño**: GPS opt-in por sitio, visible y purgado automáticamente; sin rastreo oculto
+
+## Límites claros
+
+- No es una herramienta de planificación: rondas, no turnos.
+- No es una suite de fichaje: prueba de presencia solo en checkpoints.
+
+**App web AGPL gratuita.** El companion nativo (modos trabajador y estación) se licencia aparte; la web nunca se bloquea.
+
+## Su opinión es bienvenida
+
+¿Algo áspero, algo que falta? Abra un issue en GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) o escriba a info@software-by-design.de.
+
+## Requisitos
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL o PostgreSQL
+	]]></description>
+	<description lang="fr"><![CDATA[
+# TourCheck : rondes, points de contrôle, preuve de service
+
+Documentez rondes de sécurité, inspections de sites et contrôles sur votre propre Nextcloud : points de contrôle QR/NFC, validation en mode kiosque sur les postes partagés, attestation du superviseur, journal infalsifiable à chaînage de hachages avec ancrage d'horodatage externe RFC 3161, rapports SLA et dossiers de preuve en un clic.
+
+## Points forts
+
+- **Des checkpoints incontestables** : scans QR/NFC et validation kiosque fixent lieu et heure
+- **Des rondes planifiées** : checkpoints ordonnés par site ; dus, en cours, manqués et faits d'un coup d'œil
+- **Un journal qui tient** : registre append-only à chaînage de hachages avec ancrage d'horodatage RFC 3161
+- **Attestation superviseur** : validation à quatre yeux là où le contrat l'exige
+- **Rapports et dossiers de preuve** : reporting SLA plus packs de justificatifs en un clic pour les clients
+- **Confidentialité by design** : GPS opt-in par site, visible et purgé automatiquement ; pas de tracking caché
+
+## Limites claires
+
+- Pas un outil de planification : des rondes, pas des shifts.
+- Pas une suite de pointage : preuve de présence aux checkpoints uniquement.
+
+**App web AGPL gratuite.** Le companion natif (modes agent et station) est licencié séparément ; le web n'est jamais bloqué.
+
+## Vos retours sont les bienvenus
+
+Un détail qui coince, une fonction qui manque ? Ouvrez un ticket GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) ou écrivez à info@software-by-design.de.
+
+## Prérequis
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL ou PostgreSQL
 	]]></description>
 
 	<version>0.1.7</version>
