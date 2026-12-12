@@ -10,7 +10,7 @@
 	<summary lang="de">Dokumentieren Sie Rundgänge und Kontrollpunkte mit QR-, NFC- und Kiosk-Erfassung und erstellen Sie ein revisionssicheres Wachbuch mit prüffesten Berichten</summary>
 	<summary lang="fr">Documentez rondes de sécurité et inspections dans votre Nextcloud avec des points de contrôle QR/NFC et kiosque, un Wachbuch en ajout seulement et des rapports à valeur probante</summary>
 	<summary lang="es">Documente rondas de seguridad e inspecciones en su Nextcloud con puntos de control QR/NFC y de quiosco, un Wachbuch de solo adición y informes con valor probatorio.</summary>
-	<summary lang="da">Runder og kontrolpunkter dokumenteret: QR/NFC/kiosk-registrering, append-only vagtbog, revisionsstærke rapporter</summary>
+	<summary lang="da">Dokumentér sikkerhedsrunder og inspektioner i Jeres Nextcloud med QR-/NFC- og kiosk-kontrolpunkter, en Wachbuch, som kun kan tilføres, og bevisstærke rapporter.</summary>
 	<summary lang="nl">Documenteer beveiligingsrondes en inspecties in uw Nextcloud met QR/NFC- en kioskcheckpoints, een append-only Wachbuch en rapporten met bewijswaarde</summary>
 	<summary lang="it">Documenti ronde di sicurezza e ispezioni nella Sua Nextcloud con checkpoint QR/NFC e chiosco, un Wachbuch in sola aggiunta e rapporti con valore probatorio.</summary>
 	<summary lang="pl">Proszę dokumentować obchody ochrony i inspekcje w Państwa Nextcloud dzięki punktom kontrolnym QR/NFC i kioskowym, tylko dopisywalnemu Wachbuch oraz raportom o wadze dowodowej.</summary>
@@ -393,29 +393,29 @@ Hapert er iets of ontbreekt er iets? Open een GitHub Issue (https://github.com/a
 - MySQL of PostgreSQL
 	]]></description>
 	<description lang="da"><![CDATA[
-# TourCheck: runder, kontrolpunkter, dokumentation for levering
+# Dokumentér runder, kontrolpunkter og bevis for ydelse i Jeres egen Nextcloud
 
-Dokumentér sikkerhedsrunder, ejendomsinspektioner og kontroller på jeres egen Nextcloud: QR/NFC-kontrolpunkter, kiosk-godkendelse på delte stationer, supervisors attest, en append-only hash-kædet vagtbog med ekstern RFC 3161-tidsstempel-ankring, SLA-rapporter og bevispakker med ét klik.
+Dokumentér sikkerhedspatruljer, ejendomsrunder og inspektioner i Jeres egen Nextcloud med QR-/NFC-kontrolpunkter, kioskunderskrift på delte stationer, supervisorattestering, en hashkædet Wachbuch, som kun kan tilføres, med ekstern RFC 3161-tidsstempelforankring, SLA-rapporter og bevispakker med ét klik.
 
-## Highlights
+## Højdepunkter
 
-- **Kontrolpunkter, der ikke kan fuskedes**: QR/NFC-scans og kiosk-godkendelse fastsætter sted og tid
-- **Runder med plan**: checkpoints i gangrækkefølge pr. lokation; forfaldne, aktive, forpassede og klare på ét blik
-- **En vagtbog, der holder**: append-only, hash-kædet journal med RFC 3161-tidsstempel-ankring
-- **Supervisor-attest**: fire-øjne-godkendelse, hvor kontrakten kræver det
-- **Rapporter og bevispakker**: SLA-rapportering plus bevisbundter med ét klik til kunderne
-- **Privatliv by design**: GPS er opt-in pr. lokation, synlig og auto-slettet; ingen skjult sporing
+- **Registrér kontrolpunkter, som ikke kan forfalskes**: QR-/NFC-scanninger og kioskunderskrift fastsætter sted og tid
+- **Planlæg runder**: gå kontrolpunkterne pr. lokation i rækkefølge; se forfaldne, aktive, missede og færdige runder med ét blik
+- **Før en Wachbuch, som holder**: vedligehold en journal, som kun kan tilføres og er hashkædet, med RFC 3161-tidsstempelforankring
+- **Attestér arbejde med en supervisor**: indhent fireøjne-underskrift, hvor kontrakter kræver det
+- **Rapportér ydelse og saml sagsbeviser**: udarbejd SLA-rapportering plus bevispakker med ét klik til kunder
+- **Beskyt privatlivet fra start**: brug kun GPS valgfrit pr. lokation, synligt, med automatisk sletning og uden skjult sporing
 
 ## Klare grænser
 
-- Ikke et vagtplanværktøj: runder, ikke vagter.
-- Ikke en tidsregistrerings-suite: tilstedeværelsesbevis kun på checkpoints.
+- Ikke et planlægnings- eller vagtplanværktøj: runder, ikke vagter.
+- Ikke en tidsregistreringsuite: kun tilstedeværelsesbevis ved kontrolpunkter.
 
-**Gratis AGPL-webapp.** Den native companion (worker- og station-tilstande) licenseres separat; web-appen er aldrig låst.
+Brug webappen gratis — ingen licensafgift (AGPL). Licensér de native mobil- og terminalapps (tilstande for medarbejdere og stationer) separat; webappen er aldrig låst.
 
-## Feedback velkommen
+## Feedback er velkommen
 
-Noget der hakker, noget der mangler? Åbn et GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) eller skriv til info@software-by-design.de.
+Noget ujævnt, noget manglende? Åbn et GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues), eller skriv til info@software-by-design.de.
 
 ## Krav
 
