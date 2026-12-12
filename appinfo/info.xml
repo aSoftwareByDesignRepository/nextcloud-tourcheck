@@ -12,7 +12,7 @@
 	<summary lang="es">Documente rondas de seguridad e inspecciones en su Nextcloud con puntos de control QR/NFC y de quiosco, un Wachbuch de solo adición y informes con valor probatorio.</summary>
 	<summary lang="da">Runder og kontrolpunkter dokumenteret: QR/NFC/kiosk-registrering, append-only vagtbog, revisionsstærke rapporter</summary>
 	<summary lang="nl">Documenteer beveiligingsrondes en inspecties in uw Nextcloud met QR/NFC- en kioskcheckpoints, een append-only Wachbuch en rapporten met bewijswaarde</summary>
-	<summary lang="it">Ronde e checkpoint documentati: QR/NFC/chiosco, registro append-only con timestamp, rapporti a prova di reclamo</summary>
+	<summary lang="it">Documenti ronde di sicurezza e ispezioni nella Sua Nextcloud con checkpoint QR/NFC e chiosco, un Wachbuch in sola aggiunta e rapporti con valore probatorio.</summary>
 	<summary lang="pl">Obchody i punkty kontrolne udokumentowane: QR/NFC/kiosk, dziennik append-only z kotwicą czasową, raporty dowodowe</summary>
 	<summary lang="sv">Ronder och kontrollpunkter dokumenterade: QR/NFC/kiosk-registrering, append-only vaktdagbok, bevissäkra rapporter</summary>
 	<summary lang="nb">Runder og kontrollpunkter dokumentert: QR/NFC/kiosk-registrering, append-only vaktbok, bevissikre rapporter</summary>
@@ -331,29 +331,29 @@ Coś haczy, czegoś brakuje? Otwórzcie issue na GitHubie (https://github.com/aS
 - MySQL lub PostgreSQL
 	]]></description>
 	<description lang="it"><![CDATA[
-# TourCheck: ronde, checkpoint, prova di servizio
+# Documenti ronde, checkpoint e prova di servizio sulla Sua Nextcloud
 
-Documentate ronde di sicurezza, ispezioni di impianti e controlli sul vostro Nextcloud: checkpoint QR/NFC, validazione in modalità chiosco sulle postazioni condivise, attestazione del supervisore, un registro append-only a catena di hash con ancoraggio di timestamp esterno RFC 3161, report SLA e pacchetti di prova in un clic.
+Documenti ronde di sicurezza, giri in impianto e ispezioni sulla Sua Nextcloud con checkpoint QR/NFC, conferma in modalità chiosco per postazioni condivise, attestazione del supervisore, un Wachbuch in sola aggiunta collegato tramite hash con ancoraggio esterno del timestamp RFC 3161, report SLA e pacchetti di prova con un clic.
 
-## Punti forti
+## In evidenza
 
-- **Checkpoint impossibili da falsificare**: scansioni QR/NFC e validazione chiosco fissano luogo e ora
-- **Ronde con un piano**: checkpoint in ordine di percorso per sito; dovuti, attivi, mancati e fatti a colpo d'occhio
-- **Un registro che regge**: giornale append-only a catena di hash con ancoraggio di timestamp RFC 3161
-- **Attestazione supervisore**: approvazione a quattro occhi dove il contratto la richiede
-- **Report e pacchetti di prova**: reporting SLA più fascicoli di evidenza in un clic per i clienti
-- **Privacy by design**: GPS opt-in per sito, visibile e auto-eliminato; nessun tracciamento occulto
+- **Registri checkpoint che non possono essere falsificati**: scansioni QR/NFC e conferma in chiosco fissano luogo e ora
+- **Pianifichi le ronde**: checkpoint in ordine di percorso per sito; veda dovuti, attivi, mancati e completati a colpo d’occhio
+- **Conservi un Wachbuch che regge**: mantenga un registro in sola aggiunta collegato tramite hash con ancoraggio del timestamp RFC 3161
+- **Attesti il lavoro con un supervisore**: ottenga una conferma a quattro occhi dove i contratti la richiedono
+- **Reporti il servizio e componga pacchetti di prova per reclami**: produca report SLA più pacchetti di evidenza con un clic per i clienti
+- **Protegga la privacy by design**: utilizzi il GPS solo con opt-in per sito, in modo visibile, con eliminazione automatica e nessun tracciamento occulto
 
 ## Limiti chiari
 
-- Non è uno strumento di turnistica: ronde, non turni.
-- Non è una suite di rilevazione presenze: prova di presenza solo ai checkpoint.
+- Non è uno strumento di pianificazione dei turni: ronde, non turni.
+- Non è una suite di rilevazione dei tempi: prova di presenza solo ai checkpoint.
 
-**App web AGPL gratuita.** Il companion nativo (modalità operatore e stazione) è licenziato separatamente; il web non è mai bloccato.
+Utilizzi l’app web gratuitamente — nessuna quota di licenza (AGPL). Acquisisca separatamente la licenza per le app mobili/terminali native (modalità operatore e stazione); il web non è mai bloccato.
 
 ## Feedback benvenuto
 
-Qualcosa che stona, qualcosa che manca? Aprite una issue su GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) o scrivete a info@software-by-design.de.
+Qualcosa è poco chiaro o manca qualcosa? Apra una issue su GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) o scriva a info@software-by-design.de.
 
 ## Requisiti
 
