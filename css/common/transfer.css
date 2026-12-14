@@ -189,8 +189,8 @@
 }
 
 #content #app-content .tck-form-row .tck-transfer-dropzone:focus-visible {
-	outline: var(--tck-focus, 3px solid var(--color-primary-element));
-	outline-offset: var(--tck-focus-offset, 2px);
+	outline: 3px solid var(--color-primary-element, #0082c9);
+	outline-offset: 2px;
 }
 
 .tck-transfer-dropzone__icon {
