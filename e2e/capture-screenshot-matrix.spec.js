@@ -32,6 +32,7 @@ import { test, expect } from '@playwright/test'
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { randomUUID } from 'node:crypto'
 import { login } from './helpers/auth.js'
 import { gotoApp } from './helpers/app.js'
 import { setUserTheme, resetUserTheme } from './helpers/theming.js'
@@ -43,7 +44,8 @@ const APP = '/index.php/apps/tourcheck'
 const ADMIN = { username: 'tck_atlas', password: 'TckAtlas2026!' }
 const WORKER = { username: 'tck_empty', password: 'TckEmpty2026!' }
 const CLIENT = { username: 'tck_client1', password: 'TckClient2026!' }
-const TS = Date.now()
+const RUN_ID = randomUUID().replace(/-/g, '').slice(0, 8)
+const RUN_LABEL = `${RUN_ID.slice(0, 4)} ${RUN_ID.slice(4)}`
 const NO_MATCH = 'zz-nomatch-9x7q'
 
 /** @type {{ siteId: number, roundId: number, liveToken: string, liveLinkId: number, incidentId: number, stationId: number, stationToken: string }} */
@@ -148,17 +150,17 @@ test.describe('SCREENSHOT_MATRIX capture', () => {
 			await login(page, ADMIN)
 			await gotoApp(page, `${APP}/dashboard`)
 
-			const site = await api(page, 'POST', '/api/sites', { name: `MX ${TS} site`, tz: 'Europe/Berlin' })
+			const site = await api(page, 'POST', '/api/sites', { name: `MX ${RUN_LABEL} site`, tz: 'Europe/Berlin' })
 			expect(site.success, `site seed: ${JSON.stringify(site)}`).toBe(true)
 			seed.siteId = site.data.id
 
-			const cp = await api(page, 'POST', `/api/sites/${seed.siteId}/checkpoints`, { name: `MX ${TS} gate`, kind: 'qr', sort: 1 })
+			const cp = await api(page, 'POST', `/api/sites/${seed.siteId}/checkpoints`, { name: `MX ${RUN_LABEL} gate`, kind: 'qr', sort: 1 })
 			expect(cp.success, `checkpoint seed: ${JSON.stringify(cp)}`).toBe(true)
 			const cpId = cp.data.checkpoint.id
 
 			// Station for the /kiosk member-grid craft — station_token auth +
 			// a device seat; revoked in afterAll so the license cap stays free.
-			const st = await api(page, 'POST', `/api/sites/${seed.siteId}/stations`, { label: `MX ${TS} station` })
+			const st = await api(page, 'POST', `/api/sites/${seed.siteId}/stations`, { label: `MX ${RUN_LABEL} station` })
 			expect(st.success, `station seed: ${JSON.stringify(st)}`).toBe(true)
 			seed.stationId = st.data.station.id
 			seed.stationToken = st.data.secret
@@ -168,7 +170,7 @@ test.describe('SCREENSHOT_MATRIX capture', () => {
 			}
 
 			const plan = await api(page, 'POST', `/api/sites/${seed.siteId}/plans`, {
-				name: `MX ${TS} plan`, checkpoints: [{ checkpoint_id: cpId }],
+				name: `MX ${RUN_LABEL} plan`, checkpoints: [{ checkpoint_id: cpId }],
 				recurrence: { type: 'daily', time: '18:00', duration_min: 60 },
 			})
 			expect(plan.success, `plan seed: ${JSON.stringify(plan)}`).toBe(true)
@@ -176,18 +178,20 @@ test.describe('SCREENSHOT_MATRIX capture', () => {
 			expect(act.success, `plan activate: ${JSON.stringify(act)}`).toBe(true)
 
 			const inc = await api(page, 'POST', '/api/incidents', {
-				title: `MX ${TS} incident`, site_id: seed.siteId, category: 'damage', severity: 'medium',
+				title: `MX ${RUN_LABEL} incident`, site_id: seed.siteId, category: 'damage', severity: 'medium',
 			})
 			expect(inc.success, `incident seed: ${JSON.stringify(inc)}`).toBe(true)
 			seed.incidentId = inc.data.id ?? inc.data.incident?.id ?? 0
 
-			const rep = await api(page, 'POST', `/api/sites/${seed.siteId}/reports`, { period: new Date().toISOString().slice(0, 7) })
+			const rep = await api(page, 'POST', `/api/sites/${seed.siteId}/reports`, {
+				period: new Date().toISOString().slice(0, 7), audience: 'client',
+			})
 			expect(rep.success, `report seed: ${JSON.stringify(rep)}`).toBe(true)
 
-			const j = await api(page, 'POST', '/api/journal', { site_id: seed.siteId, body: `MX ${TS} journal seed` })
+			const j = await api(page, 'POST', '/api/journal', { site_id: seed.siteId, body: `MX ${RUN_LABEL} journal seed` })
 			expect(j.success, `journal seed: ${JSON.stringify(j)}`).toBe(true)
 
-			const live = await api(page, 'POST', `/api/sites/${seed.siteId}/live-links`, { label: `MX ${TS}` })
+			const live = await api(page, 'POST', `/api/sites/${seed.siteId}/live-links`, { label: `MX ${RUN_LABEL}` })
 			expect(live.success, `live-link seed: ${JSON.stringify(live)}`).toBe(true)
 			seed.liveToken = live.data.token
 			seed.liveLinkId = live.data.link.id
@@ -200,6 +204,7 @@ test.describe('SCREENSHOT_MATRIX capture', () => {
 			const list = Array.isArray(rounds.data) ? rounds.data : (rounds.data?.rounds || [])
 			expect(list.length, 'plan activation produced no rounds').toBeGreaterThan(0)
 			seed.roundId = list[0].id
+			console.log(`[screenshot-matrix] fixture run=${RUN_ID} siteId=${seed.siteId} roundId=${seed.roundId}`)
 		} finally {
 			await ctx.close()
 		}
