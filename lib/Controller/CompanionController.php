@@ -610,7 +610,8 @@ class CompanionController extends Controller
 			$uid = $this->workerUid();
 			$this->license->requireMobileLicense();
 			$b = $this->request->getParams();
-			$t = $this->tasks->complete($id, $uid, isset($b['note']) ? (string)$b['note'] : null);
+			$note = $this->optionalString($b, 'note', 'Invalid task.');
+			$t = $this->tasks->complete($id, $uid, $note);
 			return $this->ok($t->jsonSerialize());
 		} catch (\Throwable $e) {
 			return $this->fromThrowable($e);

@@ -152,6 +152,18 @@ trait ApiJsonTrait
 		throw new ValidationException(Constants::ERR_VALIDATION, 'Invalid id.', [$field => 'invalid']);
 	}
 
+	/** Optional string body field — arrays must never cast to the literal string "Array". */
+	protected function optionalString(array $body, string $field, string $message): ?string
+	{
+		if (!array_key_exists($field, $body) || $body[$field] === null) {
+			return null;
+		}
+		if (!is_string($body[$field])) {
+			throw new ValidationException(Constants::ERR_VALIDATION, $message, [$field => 'invalid']);
+		}
+		return $body[$field];
+	}
+
 	/** CAS precondition from body.revision or If-Match-Revision header. */
 	protected function revisionPrecondition(array $body): ?int
 	{

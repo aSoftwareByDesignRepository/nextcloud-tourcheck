@@ -21,6 +21,7 @@ final class TraitHarness
 	use ApiJsonTrait {
 		bodyBool as public;
 		strictId as public;
+		optionalString as public;
 		revisionPrecondition as public;
 		ok as public;
 		fail as public;
@@ -110,6 +111,24 @@ final class ApiJsonTraitTest extends TestCase
 	{
 		self::assertTrue($this->h->bodyBool([], 'flag', true));
 		self::assertFalse($this->h->bodyBool([], 'flag', false));
+	}
+
+	public function testOptionalStringAcceptsMissingNullAndString(): void
+	{
+		self::assertNull($this->h->optionalString([], 'note', 'Invalid task.'));
+		self::assertNull($this->h->optionalString(['note' => null], 'note', 'Invalid task.'));
+		self::assertSame('evidence', $this->h->optionalString(['note' => 'evidence'], 'note', 'Invalid task.'));
+	}
+
+	public function testOptionalStringRejectsArrayInsteadOfCastingToArrayLiteral(): void
+	{
+		try {
+			$this->h->optionalString(['note' => ['x']], 'note', 'Invalid task.');
+			self::fail('expected ValidationException');
+		} catch (ValidationException $e) {
+			self::assertSame('Invalid task.', $e->getMessage());
+			self::assertSame(['note' => 'invalid'], $e->fields);
+		}
 	}
 
 	public function testOkShape(): void

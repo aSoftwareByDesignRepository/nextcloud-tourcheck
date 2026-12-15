@@ -385,7 +385,8 @@ class OpsApiController extends Controller
 	{
 		try {
 			$b = $this->request->getParams();
-			$t = $this->tasks->complete($id, $this->uid(), isset($b['note']) ? (string)$b['note'] : null);
+			$note = $this->optionalString($b, 'note', 'Invalid task.');
+			$t = $this->tasks->complete($id, $this->uid(), $note);
 			return $this->ok($this->withNames($t->jsonSerialize()));
 		} catch (\Throwable $e) {
 			return $this->fromThrowable($e);
