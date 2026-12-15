@@ -551,7 +551,11 @@ class CompanionController extends Controller
 			$this->license->requireMobileLicense();
 			$b = $this->request->getParams();
 			$roundId = $this->strictId($b['round_id'] ?? null, 'round_id');
-			$kind = (string)($b['kind'] ?? 'mandown');
+			$kind = $this->optionalString($b, 'kind', 'Unknown alarm kind.') ?? 'mandown';
+			$clientEventId = $this->optionalString($b, 'client_event_id', 'Invalid client event id.') ?? '';
+			if (strlen($clientEventId) > 64) {
+				throw new ValidationException(Constants::ERR_VALIDATION, 'Invalid client event id.', ['client_event_id' => 'invalid']);
+			}
 			if ($kind === 'sos') {
 				$round = $this->rounds->findById($roundId);
 				if ($round === null) {
@@ -562,7 +566,7 @@ class CompanionController extends Controller
 				// timeout must not double-fire (NN-04 family)
 				$a = $this->alerts->fire(Constants::ALERT_SOS, (int)$round->getSiteId(), $uid, 'critical',
 					['source' => 'manual'],
-					(string)($b['client_event_id'] ?? '') !== '' ? (string)$b['client_event_id'] : sprintf('sos:%d:%s:%s', $roundId, $uid, (new \DateTime())->format('YmdH')),
+					$clientEventId !== '' ? $clientEventId : sprintf('sos:%d:%s:%s', $roundId, $uid, (new \DateTime())->format('YmdH')),
 					$roundId);
 				return $this->ok(['alertId' => (int)$a->getId()], Http::STATUS_CREATED);
 			}

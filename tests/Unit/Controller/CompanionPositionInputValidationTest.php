@@ -36,6 +36,8 @@ final class CompanionPositionInputValidationTest extends TestCase
 {
 	private IRequest&MockObject $request;
 	private PositionService&MockObject $positions;
+	private AlertService&MockObject $alerts;
+	private ManDownService&MockObject $manDown;
 	private CompanionController $controller;
 
 	protected function setUp(): void
@@ -43,6 +45,8 @@ final class CompanionPositionInputValidationTest extends TestCase
 		parent::setUp();
 		$this->request = $this->createMock(IRequest::class);
 		$this->positions = $this->createMock(PositionService::class);
+		$this->alerts = $this->createMock(AlertService::class);
+		$this->manDown = $this->createMock(ManDownService::class);
 		$acl = $this->createMock(AccessControlService::class);
 		$acl->method('requireUid')->willReturn('worker1');
 		$appManager = $this->createMock(\OCP\App\IAppManager::class);
@@ -66,8 +70,8 @@ final class CompanionPositionInputValidationTest extends TestCase
 			new PoolVehicleService($appManager, $this->createMock(LoggerInterface::class)),
 			$this->createMock(ChainService::class),
 			$this->createMock(KeyService::class),
-			$this->createMock(ManDownService::class),
-			$this->createMock(AlertService::class),
+			$this->manDown,
+			$this->alerts,
 			$this->createMock(TaskService::class),
 			$this->createMock(LogbookService::class),
 			$this->createMock(CheckpointService::class),
@@ -155,4 +159,39 @@ final class CompanionPositionInputValidationTest extends TestCase
 		self::assertSame(Http::STATUS_UNPROCESSABLE_ENTITY, $res->getStatus());
 		self::assertSame('invalid', $data['fields']['lat'] ?? null);
 	}
+
+	public function testAlarmRejectsArrayClientEventIdBeforeFiring(): void
+	{
+		$this->params(['kind' => 'sos', 'round_id' => 9, 'client_event_id' => ['not-a-string']]);
+		$this->alerts->expects($this->never())->method('fire');
+		$this->manDown->expects($this->never())->method('triggerAlarm');
+		$res = $this->controller->alarm();
+		$data = $res->getData();
+		self::assertSame(Http::STATUS_UNPROCESSABLE_ENTITY, $res->getStatus());
+		self::assertFalse($data['success']);
+		self::assertSame('invalid', $data['fields']['client_event_id'] ?? null);
+	}
+
+	public function testAlarmRejectsArrayKindBeforeFiring(): void
+	{
+		$this->params(['kind' => ['sos'], 'round_id' => 9, 'client_event_id' => 'ce-1']);
+		$this->alerts->expects($this->never())->method('fire');
+		$this->manDown->expects($this->never())->method('triggerAlarm');
+		$res = $this->controller->alarm();
+		$data = $res->getData();
+		self::assertSame(Http::STATUS_UNPROCESSABLE_ENTITY, $res->getStatus());
+		self::assertFalse($data['success']);
+		self::assertSame('invalid', $data['fields']['kind'] ?? null);
+	}
+
+	public function testAlarmRejectsOverlongClientEventIdBeforeFiring(): void
+	{
+		$this->params(['kind' => 'sos', 'round_id' => 9, 'client_event_id' => str_repeat('x', 65)]);
+		$this->alerts->expects($this->never())->method('fire');
+		$this->manDown->expects($this->never())->method('triggerAlarm');
+		$res = $this->controller->alarm();
+		self::assertSame(Http::STATUS_UNPROCESSABLE_ENTITY, $res->getStatus());
+		self::assertSame('invalid', $res->getData()['fields']['client_event_id'] ?? null);
+	}
+
 }
