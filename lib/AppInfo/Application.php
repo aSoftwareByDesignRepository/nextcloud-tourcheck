@@ -11,6 +11,7 @@ use OCA\TourCheck\Service\AccessControlService;
 use OCA\TourCheck\Service\UpgradeBackupService;
 use OCA\TourCheck\Support\NavGate;
 use OCA\TourCheck\Repair\BackupBeforeUpdate;
+use OCA\TourCheck\Repair\EnsureCronJobs;
 use OCA\TourCheck\Repair\EnsureGroups;
 use OCA\TourCheck\Repair\EnsureTemplates;
 use OCA\TourCheck\Repair\EnsureTourCheckSchema;
@@ -46,6 +47,17 @@ class Application extends App implements IBootstrap
 
 	public function register(IRegistrationContext $context): void
 	{
+		$context->registerService(EnsureCronJobs::class, function ($c): EnsureCronJobs {
+			return new EnsureCronJobs(
+				$c->get(\OCP\BackgroundJob\IJobList::class),
+			);
+		});
+		$context->registerService(\OCA\TourCheck\Service\SettingsService::class, function ($c): \OCA\TourCheck\Service\SettingsService {
+			return new \OCA\TourCheck\Service\SettingsService(
+				$c->get(\OCP\IConfig::class),
+				$c->get(\OCP\IDBConnection::class),
+			);
+		});
 		$context->registerService(VerifyDeployedTree::class, function ($c): VerifyDeployedTree {
 			return new VerifyDeployedTree();
 		});

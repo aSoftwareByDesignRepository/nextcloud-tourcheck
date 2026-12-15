@@ -535,6 +535,7 @@ Quelque chose coince ou manque ? Ouvrez une GitHub Issue (https://github.com/aSo
 			<step>OCA\TourCheck\Repair\EnsureTourCheckSchema</step>
 			<step>OCA\TourCheck\Repair\EnsureGroups</step>
 			<step>OCA\TourCheck\Repair\EnsureTemplates</step>
+			<step>OCA\TourCheck\Repair\EnsureCronJobs</step>
 		</install>
 		<pre-migration>
 			<step>OCA\TourCheck\Repair\VerifyDeployedTree</step>
@@ -544,6 +545,7 @@ Quelque chose coince ou manque ? Ouvrez une GitHub Issue (https://github.com/aSo
 		<post-migration>
 			<step>OCA\TourCheck\Repair\EnsureTourCheckSchema</step>
 			<step>OCA\TourCheck\Repair\EnsureGroups</step>
+			<step>OCA\TourCheck\Repair\EnsureCronJobs</step>
 		</post-migration>
 		<uninstall>
 			<step>OCA\TourCheck\Repair\UninstallDropTables</step>

@@ -7,6 +7,7 @@ namespace OCA\TourCheck\Tests\Unit\Service;
 use OCA\TourCheck\Constants;
 use OCA\TourCheck\Service\SettingsService;
 use OCP\IConfig;
+use OCP\IDBConnection;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -24,7 +25,7 @@ class BundleSignatureTest extends TestCase
 	{
 		$config = $this->createMock(IConfig::class);
 		$config->method('getSystemValueString')->willReturn(self::SEED);
-		$this->settings = new SettingsService($config);
+		$this->settings = new SettingsService($config, $this->createMock(IDBConnection::class));
 	}
 
 	public function testKeypairIsDeterministicPerSite(): void

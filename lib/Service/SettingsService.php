@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace OCA\TourCheck\Service;
 
 use OCA\TourCheck\Constants;
+use OCP\DB\QueryBuilder\IQueryBuilder;
 use OCP\IConfig;
+use OCP\IDBConnection;
 
 /**
  * App-level settings incl. the access door (open/restricted) and delegated
@@ -13,33 +15,37 @@ use OCP\IConfig;
  */
 class SettingsService
 {
+	/** @var array<string,string>|null */
+	private ?array $accessDoorValues = null;
+
 	public function __construct(
 		private readonly IConfig $config,
+		private readonly IDBConnection $db,
 	) {
 	}
 
 	public function getAccessMode(): string
 	{
-		$m = $this->config->getAppValue(Constants::APP_ID, Constants::CONFIG_ACCESS_MODE, 'open');
-		return $m === 'restricted' ? 'restricted' : 'open';
+		$m = $this->accessDoorValues()[Constants::CONFIG_ACCESS_MODE];
+		return $m === 'open' ? 'open' : 'restricted';
 	}
 
 	/** @return list<string> */
 	public function getAllowedGroups(): array
 	{
-		return $this->jsonList(Constants::CONFIG_ALLOWED_GROUPS);
+		return $this->jsonListValue($this->accessDoorValues()[Constants::CONFIG_ALLOWED_GROUPS]);
 	}
 
 	/** @return list<string> */
 	public function getAllowedUsers(): array
 	{
-		return $this->jsonList(Constants::CONFIG_ALLOWED_USERS);
+		return $this->jsonListValue($this->accessDoorValues()[Constants::CONFIG_ALLOWED_USERS]);
 	}
 
 	/** @return list<string> */
 	public function getAppAdmins(): array
 	{
-		return $this->jsonList(Constants::CONFIG_APP_ADMINS);
+		return $this->jsonListValue($this->accessDoorValues()[Constants::CONFIG_APP_ADMINS]);
 	}
 
 	public function setAccess(string $mode, array $groups, array $users): void
@@ -47,11 +53,13 @@ class SettingsService
 		$this->config->setAppValue(Constants::APP_ID, Constants::CONFIG_ACCESS_MODE, $mode === 'restricted' ? 'restricted' : 'open');
 		$this->config->setAppValue(Constants::APP_ID, Constants::CONFIG_ALLOWED_GROUPS, json_encode(array_values($groups)));
 		$this->config->setAppValue(Constants::APP_ID, Constants::CONFIG_ALLOWED_USERS, json_encode(array_values($users)));
+		$this->accessDoorValues = null;
 	}
 
 	public function setAppAdmins(array $uids): void
 	{
 		$this->config->setAppValue(Constants::APP_ID, Constants::CONFIG_APP_ADMINS, json_encode(array_values($uids)));
+		$this->accessDoorValues = null;
 	}
 
 	public function getDefaultTimezone(): string
@@ -372,10 +380,38 @@ class SettingsService
 		return ['pk' => sodium_crypto_sign_publickey($kp), 'sk' => sodium_crypto_sign_secretkey($kp)];
 	}
 
-	/** @return list<string> */
-	private function jsonList(string $key): array
+	/** @return array<string,string> */
+	private function accessDoorValues(): array
 	{
-		$raw = $this->config->getAppValue(Constants::APP_ID, $key, '[]');
+		if ($this->accessDoorValues !== null) {
+			return $this->accessDoorValues;
+		}
+		$values = [
+			Constants::CONFIG_ACCESS_MODE => 'open',
+			Constants::CONFIG_ALLOWED_GROUPS => '[]',
+			Constants::CONFIG_ALLOWED_USERS => '[]',
+			Constants::CONFIG_APP_ADMINS => '[]',
+		];
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('configkey', 'configvalue')
+			->from('appconfig')
+			->where($qb->expr()->eq('appid', $qb->createNamedParameter(Constants::APP_ID)))
+			->andWhere($qb->expr()->in('configkey', $qb->createNamedParameter(array_keys($values), IQueryBuilder::PARAM_STR_ARRAY)));
+		$result = $qb->executeQuery();
+		while (($row = $result->fetch(\PDO::FETCH_ASSOC)) !== false) {
+			$key = (string)($row['configkey'] ?? '');
+			if (array_key_exists($key, $values)) {
+				$values[$key] = (string)($row['configvalue'] ?? '');
+			}
+		}
+		$result->closeCursor();
+		$this->accessDoorValues = $values;
+		return $values;
+	}
+
+	/** @return list<string> */
+	private function jsonListValue(string $raw): array
+	{
 		$v = json_decode($raw, true);
 		if (!is_array($v)) {
 			return [];

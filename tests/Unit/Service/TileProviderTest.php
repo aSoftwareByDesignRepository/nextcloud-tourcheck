@@ -6,7 +6,9 @@ namespace OCA\TourCheck\Tests\Unit\Service;
 
 use OCA\TourCheck\Constants;
 use OCA\TourCheck\Service\SettingsService;
+use OCP\DB\QueryBuilder\IQueryBuilder;
 use OCP\IConfig;
+use OCP\IDBConnection;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -30,7 +32,19 @@ class TileProviderTest extends TestCase
 		$config->method('setAppValue')->willReturnCallback(function (string $app, string $key, string $value): void {
 			$this->store[$key] = $value;
 		});
-		$this->settings = new SettingsService($config);
+		$db = $this->createMock(IDBConnection::class);
+		$qb = $this->createMock(IQueryBuilder::class);
+		$expr = $this->createMock(\OCP\DB\QueryBuilder\IExpressionBuilder::class);
+		$qb->method('expr')->willReturn($expr);
+		foreach (['select', 'from', 'where', 'andWhere'] as $m) {
+			$qb->method($m)->willReturnSelf();
+		}
+		$qb->method('createNamedParameter')->willReturnArgument(0);
+		$result = $this->createMock(\OCP\DB\IResult::class);
+		$result->method('fetch')->willReturn(false);
+		$qb->method('executeQuery')->willReturn($result);
+		$db->method('getQueryBuilder')->willReturn($qb);
+		$this->settings = new SettingsService($config, $db);
 	}
 
 	public function testFreshInstallDefaultsToSchematic(): void
