@@ -489,18 +489,29 @@ class CompanionController extends Controller
 			$uid = $this->workerUid();
 			$this->license->requireMobileLicense();
 			$b = $this->request->getParams();
-			$lat = filter_var($b['lat'] ?? null, FILTER_VALIDATE_FLOAT);
-			$lon = filter_var($b['lon'] ?? null, FILTER_VALIDATE_FLOAT);
+			$rawLat = $b['lat'] ?? null;
+			$rawLon = $b['lon'] ?? null;
+			$coordScalar = static fn ($v): bool => is_int($v) || is_float($v) || is_string($v);
+			$lat = $coordScalar($rawLat) ? filter_var($rawLat, FILTER_VALIDATE_FLOAT) : false;
+			$lon = $coordScalar($rawLon) ? filter_var($rawLon, FILTER_VALIDATE_FLOAT) : false;
 			if ($lat === false || $lon === false || $lat < -90 || $lat > 90 || $lon < -180 || $lon > 180) {
 				throw new ValidationException(Constants::ERR_VALIDATION, 'Invalid coordinates.', ['lat' => 'invalid', 'lon' => 'invalid']);
+			}
+			$rawAccuracy = $b['accuracy_m'] ?? null;
+			if ($rawAccuracy !== null && (!$coordScalar($rawAccuracy) || !is_numeric($rawAccuracy))) {
+				throw new ValidationException(Constants::ERR_VALIDATION, 'Invalid position accuracy.', ['accuracy_m' => 'invalid']);
+			}
+			$rawClientTs = $b['client_ts'] ?? null;
+			if ($rawClientTs !== null && !is_string($rawClientTs)) {
+				throw new ValidationException(Constants::ERR_VALIDATION, 'Invalid client timestamp.', ['client_ts' => 'invalid']);
 			}
 			$this->positions->ingest(
 				$this->strictId($b['round_id'] ?? null, 'round_id'),
 				$uid,
 				(float)$lat,
 				(float)$lon,
-				isset($b['accuracy_m']) && is_numeric($b['accuracy_m']) ? max(0, (int)$b['accuracy_m']) : null,
-				$b['client_ts'] ?? null,
+				$rawAccuracy !== null ? max(0, (int)$rawAccuracy) : null,
+				$rawClientTs,
 			);
 			return $this->ok(['stored' => true], Http::STATUS_CREATED);
 		} catch (\Throwable $e) {
@@ -575,8 +586,18 @@ class CompanionController extends Controller
 			$this->license->requireMobileLicense();
 			$b = $this->request->getParams();
 			$siteId = $this->strictId($b['site_id'] ?? null, 'site_id');
-			// explicit bool parse — form-encoded 'false' is a string
-			$granted = ($b['granted'] ?? null) === '1' || ($b['granted'] ?? null) === 'true' || ($b['granted'] ?? null) === true;
+			// explicit bool parse — form-encoded 'false' is a string, but a
+			// malformed/missing flag must never silently become a revoke.
+			$rawGranted = $b['granted'] ?? null;
+			if (is_bool($rawGranted)) {
+				$granted = $rawGranted;
+			} elseif ($rawGranted === 1 || $rawGranted === '1' || $rawGranted === 'true') {
+				$granted = true;
+			} elseif ($rawGranted === 0 || $rawGranted === '0' || $rawGranted === 'false') {
+				$granted = false;
+			} else {
+				throw new ValidationException(Constants::ERR_VALIDATION, 'Invalid consent flag.', ['granted' => 'invalid']);
+			}
 			if ($granted) {
 				$this->positions->grantConsent($uid, $siteId);
 			} else {
