@@ -18,9 +18,12 @@ namespace OCA\TourCheck\Tests\Unit\Middleware {
 use OCA\TourCheck\Exception\SessionCsrfException;
 use OCA\TourCheck\Middleware\SessionCsrfMiddleware;
 use OCA\TourCheck\Service\CsrfTokenValidator;
+use OCA\TourCheck\Tests\Support\CatalogL10n;
+use OCP\IL10N;
 use OCP\IRequest;
 use OCP\IUser;
 use OCP\IUserSession;
+use OCP\L10N\IFactory;
 use PHPUnit\Framework\TestCase;
 
 final class SessionCsrfMiddlewareTest extends TestCase
@@ -57,6 +60,17 @@ final class SessionCsrfMiddlewareTest extends TestCase
 		return $validator;
 	}
 
+	private function l10nFactory(?IL10N $l10n = null): IFactory
+	{
+		if ($l10n === null) {
+			$l10n = $this->createMock(IL10N::class);
+			$l10n->method('t')->willReturnCallback(static fn (string $text) => $text);
+		}
+		$factory = $this->createMock(IFactory::class);
+		$factory->method('get')->willReturn($l10n);
+		return $factory;
+	}
+
 	private function controller(): object
 	{
 		return new \OCA\TourCheck\Controller\SessionCsrfProbeController();
@@ -69,6 +83,7 @@ final class SessionCsrfMiddlewareTest extends TestCase
 			$this->request(['headerToken' => '']),
 			$this->session(true),
 			$this->validator(true),
+			$this->l10nFactory(),
 		);
 		$this->expectException(SessionCsrfException::class);
 		$mw->beforeController($this->controller(), 'createSite');
@@ -80,6 +95,7 @@ final class SessionCsrfMiddlewareTest extends TestCase
 			$this->request(['headerToken' => 'bogus']),
 			$this->session(true),
 			$this->validator(false),
+			$this->l10nFactory(),
 		);
 		$this->expectException(SessionCsrfException::class);
 		$mw->beforeController($this->controller(), 'createSite');
@@ -91,6 +107,7 @@ final class SessionCsrfMiddlewareTest extends TestCase
 			$this->request(['headerToken' => 'good']),
 			$this->session(true),
 			$this->validator(true),
+			$this->l10nFactory(),
 		);
 		$mw->beforeController($this->controller(), 'createSite');
 		$this->addToAssertionCount(1);
@@ -102,6 +119,7 @@ final class SessionCsrfMiddlewareTest extends TestCase
 			$this->request(['paramToken' => 'good']),
 			$this->session(true),
 			$this->validator(true),
+			$this->l10nFactory(),
 		);
 		$mw->beforeController($this->controller(), 'createSite');
 		$this->addToAssertionCount(1);
@@ -113,6 +131,7 @@ final class SessionCsrfMiddlewareTest extends TestCase
 			$this->request(['method' => 'GET']),
 			$this->session(true),
 			$this->validator(false),
+			$this->l10nFactory(),
 		);
 		$mw->beforeController($this->controller(), 'sites');
 		$this->addToAssertionCount(1);
@@ -124,6 +143,7 @@ final class SessionCsrfMiddlewareTest extends TestCase
 			$this->request(['authorization' => 'Basic abc123']),
 			$this->session(true),
 			$this->validator(false),
+			$this->l10nFactory(),
 		);
 		$mw->beforeController($this->controller(), 'rounds');
 		$this->addToAssertionCount(1);
@@ -135,6 +155,7 @@ final class SessionCsrfMiddlewareTest extends TestCase
 			$this->request([]),
 			$this->session(false),
 			$this->validator(false),
+			$this->l10nFactory(),
 		);
 		$mw->beforeController($this->controller(), 'createSite');
 		$this->addToAssertionCount(1);
@@ -146,6 +167,7 @@ final class SessionCsrfMiddlewareTest extends TestCase
 			$this->request([]),
 			$this->session(true),
 			$this->validator(false),
+			$this->l10nFactory(),
 		);
 		$mw->beforeController(new \stdClass(), 'anything');
 		$this->addToAssertionCount(1);
@@ -157,10 +179,44 @@ final class SessionCsrfMiddlewareTest extends TestCase
 			$this->request([]),
 			$this->session(true),
 			$this->validator(false),
+			$this->l10nFactory(),
 		);
 		$response = $mw->afterException($this->controller(), 'x', new SessionCsrfException());
 		$this->assertSame(412, $response->getStatus());
 		$this->assertSame('CSRF_FAILED', $response->getData()['error']);
+	}
+
+	public function testCsrfFailureMessageIsTranslated(): void
+	{
+		$l10n = CatalogL10n::forApp('de');
+		$expected = $l10n->t('Session check failed — reload the page and retry.');
+		$this->assertNotSame('Session check failed — reload the page and retry.', $expected);
+		$mw = new SessionCsrfMiddleware(
+			$this->request([]),
+			$this->session(true),
+			$this->validator(false),
+			$this->l10nFactory($l10n),
+		);
+
+		$response = $mw->afterException($this->controller(), 'x', new SessionCsrfException());
+
+		$this->assertSame($expected, $response->getData()['message']);
+	}
+
+	public function testCsrfFailureMessageFallsBackWhenL10nFails(): void
+	{
+		$factory = $this->createMock(IFactory::class);
+		$factory->method('get')->willThrowException(new \RuntimeException('l10n unavailable'));
+		$mw = new SessionCsrfMiddleware(
+			$this->request([]),
+			$this->session(true),
+			$this->validator(false),
+			$factory,
+		);
+
+		$response = $mw->afterException($this->controller(), 'x', new SessionCsrfException());
+
+		$this->assertSame('Session check failed — reload the page and retry.', $response->getData()['message']);
 	}
 }
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace OCA\TourCheck\Middleware;
 
+use OCA\TourCheck\Constants;
 use OCA\TourCheck\Exception\SessionCsrfException;
 use OCA\TourCheck\Service\CsrfTokenValidator;
 use OCP\AppFramework\Http;
@@ -11,6 +12,7 @@ use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Middleware;
 use OCP\IRequest;
 use OCP\IUserSession;
+use OCP\L10N\IFactory;
 
 /**
  * Enforces the requesttoken on every session-authenticated mutation, even when
@@ -34,6 +36,7 @@ class SessionCsrfMiddleware extends Middleware
 		private IRequest $request,
 		private IUserSession $userSession,
 		private CsrfTokenValidator $csrfTokenValidator,
+		private IFactory $l10nFactory,
 	) {
 	}
 
@@ -82,10 +85,20 @@ class SessionCsrfMiddleware extends Middleware
 			[
 				'success' => false,
 				'error' => 'CSRF_FAILED',
-				'message' => 'Session check failed — reload the page and retry.',
+				'message' => $this->csrfFailureMessage(),
 				'fields' => new \stdClass(),
 			],
 			Http::STATUS_PRECONDITION_FAILED,
 		);
+	}
+
+	private function csrfFailureMessage(): string
+	{
+		$message = 'Session check failed — reload the page and retry.';
+		try {
+			return $this->l10nFactory->get(Constants::APP_ID)->t($message);
+		} catch (\Throwable) {
+			return $message;
+		}
 	}
 }

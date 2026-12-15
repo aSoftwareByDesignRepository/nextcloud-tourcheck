@@ -106,6 +106,7 @@ class Application extends App implements IBootstrap
 				$c->query(\OCP\IRequest::class),
 				$c->query(\OCP\IUserSession::class),
 				$c->query(\OCA\TourCheck\Service\CsrfTokenValidator::class),
+				$c->query(\OCP\L10N\IFactory::class),
 			);
 		});
 		$context->registerMiddleware(\OCA\TourCheck\Middleware\SessionCsrfMiddleware::class);

@@ -9,7 +9,9 @@ use OCA\TourCheck\Controller\ApiJsonTrait;
 use OCA\TourCheck\Exception\DomainException;
 use OCA\TourCheck\Exception\NotFoundException;
 use OCA\TourCheck\Exception\ValidationException;
+use OCA\TourCheck\Tests\Support\CatalogL10n;
 use OCP\AppFramework\Http;
+use OCP\IL10N;
 use OCP\IRequest;
 use Test\TestCase;
 
@@ -26,6 +28,17 @@ final class TraitHarness
 		fromThrowable as public;
 	}
 	public ?IRequest $request = null;
+	private ?IL10N $l10n = null;
+
+	public function setL10n(?IL10N $l10n): void
+	{
+		$this->l10n = $l10n;
+	}
+
+	protected function apiL10n(): ?IL10N
+	{
+		return $this->l10n;
+	}
 }
 
 final class ApiJsonTraitTest extends TestCase
@@ -134,6 +147,37 @@ final class ApiJsonTraitTest extends TestCase
 		self::assertFalse($d['success']);
 		self::assertSame('VALIDATION', $d['error']);
 		self::assertSame(['name' => 'required'], $d['fields']);
+	}
+
+	public function testValidationMessageIsRetranslatedAtWireBoundary(): void
+	{
+		$l10n = CatalogL10n::forApp('de');
+		$expected = $l10n->t('Entry text required.');
+		self::assertNotSame('Entry text required.', $expected);
+		$this->h->setL10n($l10n);
+
+		$e = new ValidationException(Constants::ERR_VALIDATION, 'Entry text required.', [
+			'body' => 'required',
+			'note' => 'Entry text required.',
+		]);
+		$d = $this->h->fromThrowable($e)->getData();
+
+		self::assertSame($expected, $d['message']);
+		self::assertSame('required', $d['fields']['body']);
+		self::assertSame($expected, $d['fields']['note']);
+	}
+
+	public function testValidationMessageFallsBackWhenL10nFails(): void
+	{
+		$l10n = $this->createMock(IL10N::class);
+		$l10n->method('t')->willThrowException(new \RuntimeException('l10n unavailable'));
+		$this->h->setL10n($l10n);
+
+		$e = new ValidationException(Constants::ERR_VALIDATION, 'Entry text required.', ['note' => 'Entry text required.']);
+		$d = $this->h->fromThrowable($e)->getData();
+
+		self::assertSame('Entry text required.', $d['message']);
+		self::assertSame('Entry text required.', $d['fields']['note']);
 	}
 
 	public function testFromThrowableDomainUsesHttpStatus(): void

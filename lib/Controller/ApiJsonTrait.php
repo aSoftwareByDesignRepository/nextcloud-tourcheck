@@ -11,6 +11,8 @@ use OCA\TourCheck\Exception\NotFoundException;
 use OCA\TourCheck\Exception\ValidationException;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\JSONResponse;
+use OCP\IL10N;
+use OCP\L10N\IFactory;
 
 /**
  * Canonical wire shape (api-security-patterns):
@@ -27,16 +29,48 @@ trait ApiJsonTrait
 
 	protected function fail(string $error, string $message, array $fields = [], int $status = Http::STATUS_BAD_REQUEST, array $headers = []): JSONResponse
 	{
+		$l10n = $this->apiL10n();
 		$res = new JSONResponse([
 			'success' => false,
 			'error' => $error,
-			'message' => $message,
-			'fields' => $fields === [] ? new \stdClass() : $fields,
+			'message' => $this->wireText($message, $l10n),
+			'fields' => $fields === [] ? new \stdClass() : $this->wireFields($fields, $l10n),
 		], $status, [], JSON_INVALID_UTF8_SUBSTITUTE);
 		foreach ($headers as $k => $v) {
 			$res->addHeader($k, $v);
 		}
 		return $res;
+	}
+
+	protected function apiL10n(): ?IL10N
+	{
+		try {
+			$l10n = \OCP\Server::get(IFactory::class)->get(Constants::APP_ID);
+			return $l10n instanceof IL10N ? $l10n : null;
+		} catch (\Throwable) {
+			return null;
+		}
+	}
+
+	private function wireText(string $text, ?IL10N $l10n): string
+	{
+		if ($text === '' || $l10n === null) {
+			return $text;
+		}
+		try {
+			return $l10n->t($text);
+		} catch (\Throwable) {
+			return $text;
+		}
+	}
+
+	private function wireFields(array $fields, ?IL10N $l10n): array
+	{
+		$out = [];
+		foreach ($fields as $field => $value) {
+			$out[$field] = is_string($value) ? $this->wireText($value, $l10n) : $value;
+		}
+		return $out;
 	}
 
 	protected function notFound(): JSONResponse
