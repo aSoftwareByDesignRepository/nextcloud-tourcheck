@@ -167,6 +167,20 @@ final class ApiJsonTraitTest extends TestCase
 		self::assertSame($expected, $d['fields']['note']);
 	}
 
+	public function testSuccessMessageIsRetranslatedAtWireBoundary(): void
+	{
+		$l10n = CatalogL10n::forApp('de');
+		$expected = $l10n->t('Confirmed');
+		self::assertNotSame('Confirmed', $expected);
+		$this->h->setL10n($l10n);
+
+		$d = $this->h->ok(['message' => 'Confirmed', 'progress' => ['done' => 1]])->getData();
+
+		self::assertTrue($d['success']);
+		self::assertSame($expected, $d['data']['message']);
+		self::assertSame(['done' => 1], $d['data']['progress']);
+	}
+
 	public function testValidationMessageFallsBackWhenL10nFails(): void
 	{
 		$l10n = $this->createMock(IL10N::class);

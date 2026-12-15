@@ -24,6 +24,9 @@ trait ApiJsonTrait
 {
 	protected function ok(mixed $data = null, int $status = Http::STATUS_OK): JSONResponse
 	{
+		if (is_array($data) && isset($data['message']) && is_string($data['message'])) {
+			$data['message'] = $this->wireText($data['message'], $this->apiL10n());
+		}
 		return new JSONResponse(['success' => true, 'data' => $data], $status, [], JSON_INVALID_UTF8_SUBSTITUTE);
 	}
 
