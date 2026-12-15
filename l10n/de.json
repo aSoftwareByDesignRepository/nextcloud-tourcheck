@@ -1028,5 +1028,6 @@
 		"★ Important — remove flag": "★ Wichtig — Markierung entfernen",
 		"★ Mark as important — included in the morning digest": "★ Als wichtig markieren — erscheint im Morgen-Digest",
 		"☆ Mark as important": "☆ Als wichtig markieren"
-	}
+	},
+	"pluralForm": "nplurals=2; plural=(n != 1);"
 }

@@ -1028,5 +1028,6 @@
 		"★ Important — remove flag": "Important — remove flag",
 		"★ Mark as important — included in the morning digest": "Mark as important — appears in the morning digest",
 		"☆ Mark as important": "Mark as important"
-	}
+	},
+	"pluralForm": "nplurals=2; plural=(n != 1);"
 }
