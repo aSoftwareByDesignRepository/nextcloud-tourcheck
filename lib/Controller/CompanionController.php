@@ -26,6 +26,7 @@ use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 use OCP\AppFramework\Http\Attribute\PublicPage;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\IRequest;
+use OCP\IL10N;
 
 /**
  * Companion API — the native app's only surface.
@@ -64,6 +65,7 @@ class CompanionController extends Controller
 		private readonly \OCA\TourCheck\Service\TaskService $tasks,
 		private readonly \OCA\TourCheck\Service\LogbookService $logbook,
 		private readonly \OCA\TourCheck\Service\CheckpointService $checkpoints,
+		private readonly IL10N $l,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -495,15 +497,15 @@ class CompanionController extends Controller
 			$lat = $coordScalar($rawLat) ? filter_var($rawLat, FILTER_VALIDATE_FLOAT) : false;
 			$lon = $coordScalar($rawLon) ? filter_var($rawLon, FILTER_VALIDATE_FLOAT) : false;
 			if ($lat === false || $lon === false || $lat < -90 || $lat > 90 || $lon < -180 || $lon > 180) {
-				throw new ValidationException(Constants::ERR_VALIDATION, 'Invalid coordinates.', ['lat' => 'invalid', 'lon' => 'invalid']);
+				throw new ValidationException(Constants::ERR_VALIDATION, $this->l->t('Invalid coordinates.'), ['lat' => 'invalid', 'lon' => 'invalid']);
 			}
 			$rawAccuracy = $b['accuracy_m'] ?? null;
 			if ($rawAccuracy !== null && (!$coordScalar($rawAccuracy) || !is_numeric($rawAccuracy))) {
-				throw new ValidationException(Constants::ERR_VALIDATION, 'Invalid position accuracy.', ['accuracy_m' => 'invalid']);
+				throw new ValidationException(Constants::ERR_VALIDATION, $this->l->t('Invalid value.'), ['accuracy_m' => 'invalid']);
 			}
 			$rawClientTs = $b['client_ts'] ?? null;
 			if ($rawClientTs !== null && !is_string($rawClientTs)) {
-				throw new ValidationException(Constants::ERR_VALIDATION, 'Invalid client timestamp.', ['client_ts' => 'invalid']);
+				throw new ValidationException(Constants::ERR_VALIDATION, $this->l->t('Invalid value.'), ['client_ts' => 'invalid']);
 			}
 			$this->positions->ingest(
 				$this->strictId($b['round_id'] ?? null, 'round_id'),
@@ -551,10 +553,10 @@ class CompanionController extends Controller
 			$this->license->requireMobileLicense();
 			$b = $this->request->getParams();
 			$roundId = $this->strictId($b['round_id'] ?? null, 'round_id');
-			$kind = $this->optionalString($b, 'kind', 'Unknown alarm kind.') ?? 'mandown';
-			$clientEventId = $this->optionalString($b, 'client_event_id', 'Invalid client event id.') ?? '';
+			$kind = $this->optionalString($b, 'kind', $this->l->t('Unknown alarm kind.')) ?? 'mandown';
+			$clientEventId = $this->optionalString($b, 'client_event_id', $this->l->t('Invalid value.')) ?? '';
 			if (strlen($clientEventId) > 64) {
-				throw new ValidationException(Constants::ERR_VALIDATION, 'Invalid client event id.', ['client_event_id' => 'invalid']);
+				throw new ValidationException(Constants::ERR_VALIDATION, $this->l->t('Invalid value.'), ['client_event_id' => 'invalid']);
 			}
 			if ($kind === 'sos') {
 				$round = $this->rounds->findById($roundId);
@@ -571,7 +573,7 @@ class CompanionController extends Controller
 				return $this->ok(['alertId' => (int)$a->getId()], Http::STATUS_CREATED);
 			}
 			if ($kind !== 'mandown') {
-				throw new ValidationException(Constants::ERR_VALIDATION, 'Unknown alarm kind.', ['kind' => 'invalid']);
+				throw new ValidationException(Constants::ERR_VALIDATION, $this->l->t('Unknown alarm kind.'), ['kind' => 'invalid']);
 			}
 			$r = $this->manDown->triggerAlarm($roundId, $uid, 'device');
 			return $this->ok($r, isset($r['already']) && $r['already'] ? Http::STATUS_OK : Http::STATUS_CREATED);
@@ -600,7 +602,7 @@ class CompanionController extends Controller
 			} elseif ($rawGranted === 0 || $rawGranted === '0' || $rawGranted === 'false') {
 				$granted = false;
 			} else {
-				throw new ValidationException(Constants::ERR_VALIDATION, 'Invalid consent flag.', ['granted' => 'invalid']);
+				throw new ValidationException(Constants::ERR_VALIDATION, $this->l->t('Invalid value.'), ['granted' => 'invalid']);
 			}
 			if ($granted) {
 				$this->positions->grantConsent($uid, $siteId);

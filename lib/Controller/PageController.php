@@ -690,6 +690,8 @@ class PageController extends Controller
 		}
 	}
 
+	#[NoAdminRequired]
+	#[NoCSRFRequired]
 	public function settingsIndex(): Response
 	{
 		return new RedirectResponse($this->urlGenerator->linkToRoute('tourcheck.page.settings', ['section' => 'site-defaults']));

@@ -27,6 +27,7 @@ use OCA\TourCheck\Service\TaskService;
 use OCA\TourCheck\Service\TokenService;
 use OCP\AppFramework\Http;
 use OCP\IRequest;
+use OCP\IL10N;
 use PHPUnit\Framework\MockObject\MockObject;
 use Psr\Log\LoggerInterface;
 use Test\TestCase;
@@ -75,6 +76,7 @@ final class CompanionPositionInputValidationTest extends TestCase
 			$this->createMock(TaskService::class),
 			$this->createMock(LogbookService::class),
 			$this->createMock(CheckpointService::class),
+			$this->createMock(IL10N::class),
 		);
 	}
 

@@ -19,7 +19,7 @@ foreach ($rows as $row) {
 	<?php if (!$tckAnyLive): ?>
 		<p class="tck-field-hint"><?php p($l->t('No other Check apps installed. When you add more, they show up here automatically.')); ?></p>
 	<?php endif; ?>
-	<table class="tck-table">
+	<table class="tck-table tck-table--cards">
 		<thead>
 			<tr>
 				<th scope="col"><?php p($l->t('App')); ?></th>
@@ -29,8 +29,8 @@ foreach ($rows as $row) {
 		<tbody>
 		<?php foreach ($rows as $row): ?>
 			<tr>
-				<td><?php p($row['name']); ?></td>
-				<td><?php p(class_exists((string)$row['class']) ? $l->t('Live') : $l->t('Not installed / integration not available')); ?></td>
+				<td data-cell="<?php p($l->t('App')); ?>"><?php p($row['name']); ?></td>
+				<td data-cell="<?php p($l->t('Status')); ?>"><?php p(class_exists((string)$row['class']) ? $l->t('Live') : $l->t('Not installed / integration not available')); ?></td>
 			</tr>
 		<?php endforeach; ?>
 		</tbody>
