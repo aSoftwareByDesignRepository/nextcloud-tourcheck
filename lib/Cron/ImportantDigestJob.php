@@ -143,6 +143,9 @@ class ImportantDigestJob extends TimedJob
 			. '<thead><tr><th>' . htmlspecialchars($this->l->t('Type')) . '</th><th>' . htmlspecialchars($this->l->t('Severity') . '/' . $this->l->t('Kind')) . '</th><th>' . htmlspecialchars($this->l->t('Item')) . '</th><th>' . htmlspecialchars($this->l->t('Time')) . '</th></tr></thead>'
 			. '<tbody>' . $rows . '</tbody></table>'
 			. '<p>' . htmlspecialchars($this->l->t('Flagged as important by staff in the last 24 hours.')) . '</p>';
+		// outbound-mail-guard:ok — bounded system digest: fires at most once per site per day,
+		// gated by the durable unique tck_notif dedupe_key (digest:<site>:<date>) that must win
+		// before this mail leg runs; recipients are instance-internal supervisors/planners.
 		try {
 			$msg = $this->mailer->createMessage();
 			$msg->setTo($recipients);

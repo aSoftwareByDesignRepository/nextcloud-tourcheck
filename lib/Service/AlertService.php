@@ -284,6 +284,10 @@ class AlertService
 				$this->notify->notifySite((int)$a->getSiteId(), 'alert_' . $a->getId() . '_leg' . $leg->getLegNo(), $subject, $message, $site, ['alert' => (string)$a->getId()]);
 				return;
 			case 'mail':
+				// outbound-mail-guard:ok — exactly-once escalation: a unique tck_alert_delivery
+				// claim row is inserted BEFORE this dispatch (NN-04), so no sweep or retry can
+				// repeat the leg; alert creation is idempotent on client_event_id via unique-key
+				// adoption. Life-safety alert mail must never be budget-suppressed.
 				foreach ($this->mailTargets((int)$a->getSiteId(), $target) as $addr) {
 					$msg = $this->mailer->createMessage();
 					$msg->setTo([$addr => $addr]);

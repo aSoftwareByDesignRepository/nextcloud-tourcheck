@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\TourCheck\Cron;
 
 use OCA\TourCheck\Service\ErasureService;
+use OCA\TourCheck\Service\OutboundMailRateLimitService;
 use OCA\TourCheck\Service\SettingsService;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\BackgroundJob\TimedJob;
@@ -19,6 +20,7 @@ class RetentionPurgeJob extends TimedJob
 		private readonly ErasureService $erasure,
 		private readonly SettingsService $settings,
 		private readonly ILockingProvider $lockProvider,
+		private readonly OutboundMailRateLimitService $outboundMailRateLimit,
 	) {
 		parent::__construct($time);
 		$this->setInterval(24 * 3600);
@@ -33,6 +35,7 @@ class RetentionPurgeJob extends TimedJob
 		}
 		try {
 			$this->erasure->purgeAllSites();
+			$this->outboundMailRateLimit->purgeExpiredRows();
 			$this->settings->markCronRun($this->time->getDateTime());
 		} finally {
 			$this->lockProvider->releaseLock('tck.job.retentionpurge', ILockingProvider::LOCK_EXCLUSIVE);

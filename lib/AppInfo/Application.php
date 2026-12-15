@@ -86,6 +86,14 @@ class Application extends App implements IBootstrap
 			);
 		});
 
+		$context->registerService(\OCA\TourCheck\Service\OutboundMailRateLimitService::class, function ($c): \OCA\TourCheck\Service\OutboundMailRateLimitService {
+			return new \OCA\TourCheck\Service\OutboundMailRateLimitService(
+				$c->get(\OCP\IDBConnection::class),
+				$c->get(\OCP\AppFramework\Utility\ITimeFactory::class),
+				$c->get(\Psr\Log\LoggerInterface::class),
+			);
+		});
+
 		$context->registerService(BackupBeforeUpdate::class, function ($c): BackupBeforeUpdate {
 			return new BackupBeforeUpdate(
 				$c->get(UpgradeBackupService::class),

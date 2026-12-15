@@ -40,11 +40,14 @@ final class SchemaTableCatalog
 		'tck_live_link',
 		'tck_logbook',
 		'tck_logbook_ack',
+		'tck_mail_budget',
+		'tck_mail_events',
 		'tck_mandown_state',
 		'tck_notif',
 		'tck_plan',
 		'tck_position',
 		'tck_position_consent',
+		'tck_push_outbox',
 		'tck_report_dlv',
 		'tck_report_sched',
 		'tck_round',
@@ -58,7 +61,6 @@ final class SchemaTableCatalog
 		'tck_webhook',
 		'tck_webhook_delivery',
 		'tck_worker_qual',
-		'tck_push_outbox',
 	];
 
 	/** @var list<string> tables dropped intentionally by later migrations */

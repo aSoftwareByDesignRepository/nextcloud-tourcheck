@@ -525,6 +525,9 @@ class ReportService
 			return;
 		}
 		try {
+			// outbound-mail-guard:ok — bounded system mail: the tck_report_dlv row is minted
+			// idempotently per schedule+period (unique, never a second row), so this exact
+			// delivery cannot fan out; the single recipient is admin-configured per schedule.
 			$site = $this->sites->findById((int)$d->getSiteId());
 			$msg = $this->mailer->createMessage();
 			$msg->setTo([$recipient => $recipient]);

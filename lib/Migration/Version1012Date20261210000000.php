@@ -16,17 +16,15 @@ use OCP\Migration\SimpleMigrationStep;
  */
 class Version1012Date20261210000000 extends SimpleMigrationStep
 {
-	public const TABLE = 'tck_push_outbox';
-
 	public function changeSchema(IOutput $output, Closure $schemaClosure, array $options): ?ISchemaWrapper
 	{
 		/** @var ISchemaWrapper $schema */
 		$schema = $schemaClosure();
-		if ($schema->hasTable(self::TABLE)) {
+		if ($schema->hasTable('tck_push_outbox')) {
 			return null;
 		}
 
-		$table = $schema->createTable(self::TABLE);
+		$table = $schema->createTable('tck_push_outbox');
 		$table->addColumn('id', Types::BIGINT, ['autoincrement' => true, 'notnull' => true, 'unsigned' => true]);
 		$table->addColumn('src_app', Types::STRING, ['notnull' => true, 'length' => 64]);
 		$table->addColumn('src_ref', Types::STRING, ['notnull' => true, 'length' => 190]);

@@ -34,6 +34,7 @@ class EntryMailService
 		private readonly AccessControlService $acl,
 		private readonly EventService $events,
 		private readonly RateLimitService $rateLimit,
+		private readonly OutboundMailRateLimitService $mailRateLimit,
 		private readonly IMailer $mailer,
 		private readonly IL10N $l,
 		private readonly LoggerInterface $logger,
@@ -67,14 +68,26 @@ class EntryMailService
 		]);
 
 		$attachments = [];
-		$photoId = (int)$inc->getPhotoFileid();
-		if ($photoId > 0) {
-			$file = $this->photos->read((int)$inc->getSiteId(), $photoId);
-			if ($file !== null) {
-				$attachments[] = $this->mailer->createAttachment($file->getContent(), 'incident-' . $id . '.jpg', 'image/jpeg');
+		$attachmentEdge = 'photo:none';
+		try {
+			$photoId = (int)$inc->getPhotoFileid();
+			if ($photoId > 0) {
+				$attachmentEdge = 'photo:missing:' . $photoId;
+				$file = $this->photos->read((int)$inc->getSiteId(), $photoId);
+				if ($file !== null) {
+					$content = $file->getContent();
+					$attachmentEdge = 'photo:' . $photoId . ':' . hash('sha256', $content);
+					$attachments[] = $this->mailer->createAttachment($content, 'incident-' . $id . '.jpg', 'image/jpeg');
+				}
 			}
+		} catch (\Throwable $e) {
+			$this->logger->warning('tourcheck: entry mail attachment preparation failed', ['kind' => 'incident', 'id' => $id, 'e' => $e->getMessage()]);
+			$this->events->journalSignal((int)$inc->getSiteId(), 'entry_send_failed', [
+				'actor_uid' => $actorUid, 'ref' => 'incident:' . $id, 'recipient' => $to,
+			]);
+			return ['sent' => false, 'sent_to' => null];
 		}
-		return $this->send((int)$inc->getSiteId(), 'incident', $id, $to, $subject, $body, $attachments, $actorUid);
+		return $this->send((int)$inc->getSiteId(), 'incident', $id, $to, $subject, $body, $attachments, $actorUid, $attachmentEdge);
 	}
 
 	/** @return array{sent: bool, sent_to: ?string} */
@@ -99,7 +112,7 @@ class EntryMailService
 			(string)$l->getAuthorUid(),
 			(string)$l->getBody(),
 		]);
-		return $this->send((int)$l->getSiteId(), 'logbook', $id, $to, $subject, $body, [], $actorUid);
+		return $this->send((int)$l->getSiteId(), 'logbook', $id, $to, $subject, $body, [], $actorUid, 'none');
 	}
 
 	private function requireSite(int $siteId): Site
@@ -125,8 +138,32 @@ class EntryMailService
 	}
 
 	/** @param list<\OCP\Mail\IAttachment> $attachments */
-	private function send(int $siteId, string $kind, int $id, string $to, string $subject, string $body, array $attachments, string $actorUid): array
+	private function send(int $siteId, string $kind, int $id, string $to, string $subject, string $body, array $attachments, string $actorUid, string $attachmentEdge): array
 	{
+		$contentEdge = hash('sha256', $subject . "\x1f" . $body . "\x1f" . $attachmentEdge);
+		$dedupeKey = $kind . '|' . $id . '|' . $contentEdge;
+		try {
+			$reservation = $this->mailRateLimit->reserve(
+				'entry_' . $kind,
+				$actorUid,
+				'email:' . strtolower(trim($to)),
+				$dedupeKey,
+				$kind,
+				$id,
+			);
+		} catch (\Throwable $e) {
+			// The durable boundary is fail-closed for email only: guard failure
+			// suppresses the mail leg and must never corrupt the entry workflow.
+			$this->logger->warning('tourcheck: outbound mail guard failed closed', ['kind' => $kind, 'id' => $id, 'e' => $e->getMessage()]);
+			$reservation = null;
+		}
+		if ($reservation === null) {
+			$this->events->journalSignal($siteId, 'entry_send_suppressed', [
+				'actor_uid' => $actorUid, 'ref' => $kind . ':' . $id, 'recipient' => $to,
+			]);
+			return ['sent' => false, 'sent_to' => null];
+		}
+
 		try {
 			$msg = $this->mailer->createMessage();
 			$msg->setTo([$to => $to]);
@@ -143,6 +180,7 @@ class EntryMailService
 			}
 			$this->mailer->send($msg);
 		} catch (\Throwable $e) {
+			$this->mailRateLimit->release($reservation);
 			$this->logger->warning('tourcheck: entry mail failed', ['kind' => $kind, 'id' => $id, 'e' => $e->getMessage()]);
 			$this->events->journalSignal($siteId, 'entry_send_failed', [
 				'actor_uid' => $actorUid, 'ref' => $kind . ':' . $id, 'recipient' => $to,

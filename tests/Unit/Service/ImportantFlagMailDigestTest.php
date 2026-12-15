@@ -480,6 +480,8 @@ final class ImportantFlagMailDigestTest extends TestCase
 		$l10n = $this->createMock(IL10N::class);
 		$l10n->method('t')->willReturnCallback(fn ($s, $p = []) => vsprintf($s, (array)$p));
 		$photos = $this->createMock(PhotoService::class);
+		$outboundMail = $this->createMock(\OCA\TourCheck\Service\OutboundMailRateLimitService::class);
+		$outboundMail->method('reserve')->willReturn('test-reservation');
 		$svc = new EntryMailService(
 			$incidents,
 			$this->createMock(LogbookMapper::class),
@@ -488,6 +490,7 @@ final class ImportantFlagMailDigestTest extends TestCase
 			$acl,
 			$this->createMock(EventService::class),
 			$this->createMock(\OCA\TourCheck\Service\RateLimitService::class),
+			$outboundMail,
 			$mailer,
 			$l10n,
 			$this->createMock(LoggerInterface::class),

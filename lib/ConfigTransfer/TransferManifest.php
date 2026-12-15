@@ -229,8 +229,14 @@ final class TransferManifest extends AbstractTransferManifest
 			'tck_mandown_state' => ['class' => 'internal'],
 			// GPS breadcrumbs expire by retention policy — ephemeral telemetry.
 			'tck_position' => ['class' => 'internal'],
-			// Notification dedupe markers — instance-live bookkeeping.
+			// Notification dedupe markers, cross-app outbox state, and outbound-mail
+			// abuse-guard state are instance-live bookkeeping. Recipient hashes and
+			// reservation/budget counters must never suppress legitimate first-send
+			// mail on a target instance.
 			'tck_notif' => ['class' => 'internal'],
+			'tck_push_outbox' => ['class' => 'internal'],
+			'tck_mail_events' => ['class' => 'internal'],
+			'tck_mail_budget' => ['class' => 'internal'],
 
 			// ══ audit / evidence / delivery logs — NEVER transferred ══
 			// The journal is hash-chained under the instance chain_secret;
