@@ -727,7 +727,7 @@ OC.L10N.register(
 	"Phase: %s" : "Phase : %s",
 	"Photo" : "Photographie",
 	"Photo fallback is only valid for GPS checkpoints." : "La solution photo de secours n’est valable que pour les points de contrôle GPS.",
-	"Photo too large (max 10 MB)." : "Photo trop volumineuse (max. 10 Mo).",
+	"Photo too large (max 10 MB)." : "Photographie trop volumineuse (max. 10 Mo).",
 	"Pick a round first." : "Choisissez d'abord une ronde.",
 	"Pick a transfer file, enter its passphrase, review the preview — then confirm. Nothing is written before you confirm." : "Choisissez un fichier de transfert, saisissez sa phrase secrète, vérifiez l’aperçu — puis confirmez. Rien n’est écrit avant votre confirmation.",
 	"Pick another status to see more incidents." : "Choisissez un autre statut pour voir plus d’incidents.",

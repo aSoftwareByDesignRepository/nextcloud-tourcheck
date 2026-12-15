@@ -190,7 +190,7 @@ OC.L10N.register(
 	"Checklist value has the wrong type." : "Checklisteværdi har den forkerte type.",
 	"Checklist value out of range: %s" : "Tjeklisteværdi uden for interval: %s",
 	"Checkpoint" : "Kontrolpunkt",
-	"Checkpoint already confirmed." : "Checkpoint allerede bekræftet.",
+	"Checkpoint already confirmed." : "Kontrolpunkt: allerede bekræftet.",
 	"Checkpoint confirmed" : "Kontrolpunkt bekræftet",
 	"Checkpoint does not belong to this site." : "Kontrolpunktet hører ikke til dette objekt.",
 	"Checkpoint hit rate" : "Kontrolpunkt-dækning",

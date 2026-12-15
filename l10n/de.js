@@ -463,7 +463,7 @@ OC.L10N.register(
 	"Items that need your decision. Nothing counts until you confirm." : "Dinge, die Ihre Entscheidung brauchen. Nichts zählt, bis Sie bestätigen.",
 	"Journal" : "Logbuch",
 	"Journal entries" : "Journaleinträge",
-	"Journal is busy. Retry." : "Journal ist beschäftigt. Erneut versuchen.",
+	"Journal is busy. Retry." : "Logbuch ist beschäftigt. Erneut versuchen.",
 	"Keep GPS positions (hours)" : "GPS-Positionen aufbewahren (Stunden)",
 	"Keep journal & evidence (years)" : "Journal & Nachweis aufbewahren (Jahre)",
 	"kept as-is" : "unverändert übernommen",
