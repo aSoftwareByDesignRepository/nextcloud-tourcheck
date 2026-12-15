@@ -35,7 +35,7 @@ $tckKeyLog = (array)($_['keyLog'] ?? []);
 		<?php endif; ?>
 		<div class="tck-list-head__actions">
 			<?php if ($canManage && $checkpoints !== []): ?>
-				<a class="tck-btn" href="<?php p($urlGenerator->linkToRoute('tourcheck.page.qrSheet', ['siteId' => $site->getId()])); ?>" target="_blank" rel="noopener"><?php p($l->t('Print QR sheet')); ?></a>
+				<a class="tck-btn" href="<?php p($urlGenerator->linkToRoute('tourcheck.page.qrSheet', ['siteId' => $site->getId()])); ?>" target="_blank" rel="noopener"><?php p($l->t('Print QR sheet')); ?><span class="tck-sr-only"><?php p($l->t('(opens in a new tab)')); ?></span></a>
 			<?php endif; ?>
 			<?php if ($canManage): ?>
 				<button type="button" class="tck-btn tck-btn--primary" data-tck-new-cp><?php p($l->t('New checkpoint')); ?></button>
