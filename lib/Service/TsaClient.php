@@ -67,7 +67,7 @@ class TsaClient
 			'timeout' => 10,
 		]);
 		if ($response->getStatusCode() !== 200) {
-			throw new DomainException('tsa_http', 'TSA responded ' . $response->getStatusCode(), 502);
+			throw new DomainException('tsa_http', 'TSA responded with an error status.', 502);
 		}
 		$body = $response->getBody();
 		if (!is_string($body) || strlen($body) < 20 || strlen($body) > self::MAX_RESPONSE_BYTES) {
@@ -117,7 +117,7 @@ class TsaClient
 	{
 		[$t, $pos, $len, $end] = self::readTlv($der, $off);
 		if ($t !== $tag) {
-			throw new DomainException('tsa_bad_response', 'Expected ' . $what . ' in TSA token.', 502);
+			throw new DomainException('tsa_bad_response', 'TSA token structure malformed.', 502);
 		}
 		return [$pos, $len, $end];
 	}
@@ -146,7 +146,7 @@ class TsaClient
 		}
 		$status = ord($responseDer[$ipos]);
 		if ($status !== 0 && $status !== 1) { // granted | grantedWithMods
-			throw new DomainException('tsa_rejected', 'TSA rejected the request (status ' . $status . ').', 502);
+			throw new DomainException('tsa_rejected', 'TSA rejected the request.', 502);
 		}
 		if ($sn >= $end) {
 			throw new DomainException('tsa_no_token', 'TSA granted but returned no token.', 502);
@@ -160,7 +160,7 @@ class TsaClient
 		[$algoOid, $imprint] = self::extractMessageImprint($tstInfo);
 		$bin = hex2bin($expectedHashHex);
 		if ($bin === false || strlen($bin) !== 32) {
-			throw new DomainException('tsa_imprint_mismatch', 'Expected hash is not a SHA-256 digest.', 502);
+			throw new DomainException('tsa_imprint_mismatch', 'Expected hash is not a SHA-256 digest.', 502); // l10n-ok — internal caller invariant; the chain-head contract always supplies SHA-256 hex.
 		}
 		if ($algoOid !== self::OID_SHA256) {
 			throw new DomainException('tsa_imprint_algo', 'TSA token uses a different hash algorithm.', 502);
