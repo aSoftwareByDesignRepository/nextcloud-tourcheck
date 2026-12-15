@@ -156,7 +156,7 @@ class TaskService
 					$this->db->commit();
 					return $t;
 				}
-				throw new ValidationException(Constants::ERR_VALIDATION, 'Task is ' . $t->getStatus() . '.', ['status' => 'terminal']);
+				throw new ValidationException(Constants::ERR_VALIDATION, 'This task is already cancelled.', ['status' => 'terminal']);
 			}
 			$t->setStatus('done');
 			$evidence = ['completed_by' => $actorUid, 'completed_at' => $this->timeFactory->getDateTime()->format(\DateTimeInterface::ATOM)];

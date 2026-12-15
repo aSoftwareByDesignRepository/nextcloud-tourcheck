@@ -316,7 +316,7 @@ class IncidentService
 			'verify' => ['closed', 'action'],
 		];
 		if (!in_array($to, $allowed[$from] ?? [], true)) {
-			throw new DomainException('illegal_transition', 'Cannot move incident from ' . $from . ' to ' . $to . '.', 409);
+			throw new DomainException('illegal_transition', 'This incident status change is not allowed.', 409);
 		}
 	}
 
