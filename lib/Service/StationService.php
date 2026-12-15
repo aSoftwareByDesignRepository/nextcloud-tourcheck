@@ -284,7 +284,7 @@ class StationService
 			return $m;
 		}
 		if ($pin === null || !$this->pinValid($pin)) {
-			throw new ValidationException(Constants::ERR_VALIDATION, 'PIN required (' . $this->settings->getPinLength() . ' digits).', ['pin' => 'invalid']);
+			throw new ValidationException(Constants::ERR_VALIDATION, 'Enter a PIN with the required number of digits.', ['pin' => 'invalid']);
 		}
 		$m = new StationMember();
 		$m->setStationId($stationId);
@@ -326,7 +326,7 @@ class StationService
 		}
 		$uid = $this->acl->assertCanManageSite((int)$s->getSiteId());
 		if (!$this->pinValid($pin)) {
-			throw new ValidationException(Constants::ERR_VALIDATION, 'PIN must be ' . $this->settings->getPinLength() . ' digits.', ['pin' => 'invalid']);
+			throw new ValidationException(Constants::ERR_VALIDATION, 'Enter a PIN with the required number of digits.', ['pin' => 'invalid']);
 		}
 		$m->setPinHash($this->hashPin($pin));
 		$m->setFailCount(0);
