@@ -140,6 +140,7 @@
 
 	var INC_BADGE = { open: 'danger', action: 'warning', verify: 'info', done: 'success', closed: 'success' };
 	var INC_LABEL = { open: 'Open', action: 'In progress', verify: 'To verify', done: 'Done', closed: 'Closed' };
+	var SEV_LABEL = { low: 'Low', medium: 'Medium', high: 'High', critical: 'Critical' };
 	function loadIncidents() {
 		var ul = document.getElementById('tck-portal-incidents');
 		var empty = document.getElementById('tck-portal-incidents-empty');
@@ -150,9 +151,12 @@
 			if (empty) { empty.hidden = rows.length !== 0; }
 			rows.forEach(function (i) {
 				var li = document.createElement('li');
+				var meta = [];
+				if (SEV_LABEL[i.severity]) { meta.push(t(SEV_LABEL[i.severity])); }
+				if (i.openedAt || i.createdAt) { meta.push(fmtTs(i.openedAt || i.createdAt)); }
 				li.className = 'tck-list__row';
-				li.innerHTML = '<div class="tck-list__main"><span class="tck-list__title">' + esc(i.title || '#') + '</span>' +
-					'<span class="tck-list__sub">' + esc(fmtTs(i.createdAt)) + '</span></div>' +
+				li.innerHTML = '<div class="tck-list__main"><span class="tck-list__title">' + esc(t('Incident') + ' #' + (i.id || '')) + '</span>' +
+					'<span class="tck-list__sub">' + esc(meta.join(' · ')) + '</span></div>' +
 					'<div class="tck-list__aside">' + badge(t(INC_LABEL[i.status] || i.status), INC_BADGE[i.status] || 'info') + '</div>';
 				ul.appendChild(li);
 			});
