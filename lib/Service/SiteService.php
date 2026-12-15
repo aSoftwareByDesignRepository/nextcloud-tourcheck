@@ -13,6 +13,7 @@ use OCA\TourCheck\Exception\ConflictException;
 use OCA\TourCheck\Exception\NotFoundException;
 use OCA\TourCheck\Exception\ValidationException;
 use OCA\TourCheck\Support\LockGuard;
+use OCA\TourCheck\Support\UniqueConflict;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\IDBConnection;
 use OCP\Lock\ILockingProvider;
@@ -97,7 +98,7 @@ class SiteService
 		$site->setRevision(1);
 		$site->setCreatedAt($now);
 		$site->setUpdatedAt($now);
-		$site = $this->sites->insert($site);
+		$site = $this->insertSiteRow($site);
 
 		// Creator becomes site admin (site_member row).
 		$this->db->beginTransaction();
@@ -107,7 +108,7 @@ class SiteService
 			$m->setUid($uid);
 			$m->setRole(Constants::ROLE_ADMIN);
 			$m->setCreatedAt($now);
-			$this->members->insert($m);
+			$this->insertCreatorMember($m);
 			$this->chain->append((int)$site->getId(), [
 				'kind' => Constants::KIND_ADMIN,
 				'actorUid' => $uid,
@@ -168,7 +169,7 @@ class SiteService
 			}
 			$site->setRevision((int)$site->getRevision() + 1);
 			$site->setUpdatedAt($this->timeFactory->getDateTime());
-			$site = $this->sites->update($site);
+			$site = $this->updateSiteRow($site);
 			$this->db->commit();
 		} catch (\Throwable $e) {
 			$this->db->rollBack();
@@ -206,13 +207,13 @@ class SiteService
 				$site->setActive(0);
 				$site->setRevision((int)$site->getRevision() + 1);
 				$site->setUpdatedAt($this->timeFactory->getDateTime());
-				$site = $this->sites->update($site);
+				$site = $this->updateSiteRow($site);
 				$now = $this->timeFactory->getDateTime();
 				foreach ($this->stations->findForSite($siteId) as $st) {
 					if ((int)$st->getActive() === 1) {
 						$st->setActive(0);
 						$st->setRevokedAt($now);
-						$this->stations->update($st);
+						$this->updateStationRow($st);
 						$revoked[] = (int)$st->getId();
 					}
 				}
@@ -246,6 +247,56 @@ class SiteService
 	{
 		if ($base === null || (int)$current !== $base) {
 			throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+		}
+	}
+
+	/** Site rows are primary-keyed; keep persistence inside the explicit unique-race boundary. */
+	private function insertSiteRow(Site $site): Site
+	{
+		try {
+			return $this->sites->insert($site);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
+	}
+
+	private function updateSiteRow(Site $site): Site
+	{
+		try {
+			return $this->sites->update($site);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
+	}
+
+	/** The creator membership belongs to a just-minted site id; a collision is a conflict, never a raw 500. */
+	private function insertCreatorMember(\OCA\TourCheck\Db\SiteMember $member): void
+	{
+		try {
+			$this->members->insert($member);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
+	}
+
+	private function updateStationRow(\OCA\TourCheck\Db\Station $station): void
+	{
+		try {
+			$this->stations->update($station);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
 		}
 	}
 }

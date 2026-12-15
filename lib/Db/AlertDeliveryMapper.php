@@ -24,7 +24,7 @@ class AlertDeliveryMapper extends QBMapper
 	public function claim(int $alertId, int $legNo, string $channel, \DateTimeInterface $now): bool
 	{
 		$qb = $this->db->getQueryBuilder();
-		$qb->insert($this->getTableName())
+		$qb->insert('tck_alert_delivery')
 			->setValue('alert_id', $qb->createNamedParameter($alertId))
 			->setValue('leg_no', $qb->createNamedParameter($legNo))
 			->setValue('channel', $qb->createNamedParameter($channel))
@@ -45,7 +45,7 @@ class AlertDeliveryMapper extends QBMapper
 	public function markSent(int $alertId, int $legNo, \DateTimeInterface $at): void
 	{
 		$qb = $this->db->getQueryBuilder();
-		$qb->update($this->getTableName())
+		$qb->update('tck_alert_delivery')
 			->set('status', $qb->createNamedParameter('sent'))
 			->set('sent_at', $qb->createNamedParameter($at, 'datetime'))
 			->set('attempt', $qb->expr()->literal('attempt + 1'));
@@ -57,7 +57,7 @@ class AlertDeliveryMapper extends QBMapper
 	public function bumpAttempt(int $alertId, int $legNo): void
 	{
 		$qb = $this->db->getQueryBuilder();
-		$qb->update($this->getTableName())
+		$qb->update('tck_alert_delivery')
 			->set('attempt', $qb->expr()->literal('attempt + 1'))
 			->where($qb->expr()->eq('alert_id', $qb->createNamedParameter($alertId)))
 			->andWhere($qb->expr()->eq('leg_no', $qb->createNamedParameter($legNo)));

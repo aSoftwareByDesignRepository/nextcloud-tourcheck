@@ -11,9 +11,11 @@ use OCA\TourCheck\Db\CorrectiveMapper;
 use OCA\TourCheck\Db\Incident;
 use OCA\TourCheck\Db\IncidentMapper;
 use OCA\TourCheck\Db\RoundMapper;
+use OCA\TourCheck\Exception\ConflictException;
 use OCA\TourCheck\Exception\DomainException;
 use OCA\TourCheck\Exception\NotFoundException;
 use OCA\TourCheck\Exception\ValidationException;
+use OCA\TourCheck\Support\UniqueConflict;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\DB\Exception as DbalException;
 use OCP\IDBConnection;
@@ -281,7 +283,7 @@ class IncidentService
 			}
 			$inc->setRevision((int)$inc->getRevision() + 1);
 			$inc->setUpdatedAt($this->timeFactory->getDateTime());
-			$inc = $this->incidents->update($inc);
+			$inc = $this->updateIncidentRow($inc);
 			$this->db->commit();
 		} catch (\Throwable $e) {
 			$this->db->rollBack();
@@ -357,12 +359,12 @@ class IncidentService
 			if ($inc === null) {
 				throw new NotFoundException();
 			}
-			$c = $this->correctives->insert($c);
+			$c = $this->insertCorrective($c);
 			if ($inc->getStatus() === 'open') {
 				$inc->setStatus('action');
 				$inc->setRevision((int)$inc->getRevision() + 1);
 				$inc->setUpdatedAt($now);
-				$this->incidents->update($inc);
+				$this->updateIncidentRow($inc);
 			}
 			$this->journalIncident($inc, $uid, 'corrective_added');
 			$this->db->commit();
@@ -409,7 +411,7 @@ class IncidentService
 					$inc->setStatus('verify');
 					$inc->setRevision((int)$inc->getRevision() + 1);
 					$inc->setUpdatedAt($this->timeFactory->getDateTime());
-					$this->incidents->update($inc);
+					$this->updateIncidentRow($inc);
 				}
 			}
 			if (array_key_exists('resolution', $data)) {
@@ -417,7 +419,7 @@ class IncidentService
 			}
 			$c->setRevision((int)$c->getRevision() + 1);
 			$c->setUpdatedAt($this->timeFactory->getDateTime());
-			$c = $this->correctives->update($c);
+			$c = $this->persistCorrective($c);
 			$this->db->commit();
 		} catch (\Throwable $e) {
 			$this->db->rollBack();
@@ -457,13 +459,13 @@ class IncidentService
 			$c->setVerifiedAt($this->timeFactory->getDateTime());
 			$c->setRevision((int)$c->getRevision() + 1);
 			$c->setUpdatedAt($this->timeFactory->getDateTime());
-			$c = $this->correctives->update($c);
+			$c = $this->persistCorrective($c);
 			$open = $this->correctives->countOpenForIncident((int)$inc->getId());
 			if ($open === 0) {
 				$inc->setStatus('closed');
 				$inc->setRevision((int)$inc->getRevision() + 1);
 				$inc->setUpdatedAt($this->timeFactory->getDateTime());
-				$this->incidents->update($inc);
+				$this->updateIncidentRow($inc);
 			}
 			$this->journalIncident($inc, $uid, 'corrective_verified');
 			$this->db->commit();
@@ -493,5 +495,44 @@ class IncidentService
 				'revision' => (int)$inc->getRevision(), 'important' => (int)$inc->getImportant(),
 			],
 		]);
+	}
+
+	/** Incident lifecycle writes never mutate client_incident_id after the idempotent insert. */
+	private function updateIncidentRow(\OCA\TourCheck\Db\Incident $incident): \OCA\TourCheck\Db\Incident
+	{
+		try {
+			$this->incidents->update($incident);
+			return $incident;
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
+	}
+
+	/** Corrective rows are primary-keyed; keep writes inside the explicit unique-race boundary. */
+	private function insertCorrective(\OCA\TourCheck\Db\Corrective $corrective): \OCA\TourCheck\Db\Corrective
+	{
+		try {
+			return $this->correctives->insert($corrective);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
+	}
+
+	private function persistCorrective(\OCA\TourCheck\Db\Corrective $corrective): \OCA\TourCheck\Db\Corrective
+	{
+		try {
+			return $this->correctives->update($corrective);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
 	}
 }

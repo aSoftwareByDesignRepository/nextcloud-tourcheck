@@ -7,7 +7,9 @@ namespace OCA\TourCheck\Service;
 use OCA\TourCheck\Constants;
 use OCA\TourCheck\Db\SiteMember;
 use OCA\TourCheck\Db\SiteMemberMapper;
+use OCA\TourCheck\Exception\ConflictException;
 use OCA\TourCheck\Exception\ValidationException;
+use OCA\TourCheck\Support\UniqueConflict;
 use OCP\AppFramework\Utility\ITimeFactory;
 
 /** Site roster — uid existence AND app access both enforced (ghost-UID guard). */
@@ -48,7 +50,7 @@ class SiteMemberService
 			foreach ($this->members->findBySite($siteId) as $m) {
 				if ($m->getUid() === $uid) {
 					$m->setRole($role);
-					$m = $this->members->update($m);
+					$m = $this->updateMember($m);
 					$this->journalRoleChange($siteId, $actor, $uid, $role);
 					return $m;
 				}
@@ -59,7 +61,7 @@ class SiteMemberService
 		$m->setUid($uid);
 		$m->setRole($role);
 		$m->setCreatedAt($now);
-		$m = $this->members->insert($m);
+		$m = $this->insertMemberConverging($m);
 		$this->journalRoleChange($siteId, $actor, $uid, $role);
 		return $m;
 	}
@@ -90,5 +92,39 @@ class SiteMemberService
 			'payloadRef' => 'site_member:' . $siteId . ':' . $uid,
 			'payloadFields' => ['site' => $siteId, 'uid' => $uid, 'role' => $role],
 		]);
+	}
+
+	/** Insert a membership or converge onto the winner of a concurrent setRole for the same uid. */
+	private function insertMemberConverging(SiteMember $member): SiteMember
+	{
+		try {
+			return $this->members->insert($member);
+		} catch (\Throwable $e) {
+			if (!UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw $e;
+			}
+		}
+		$winner = $this->members->findFor((int)$member->getSiteId(), (string)$member->getUid());
+		if ($winner === null) {
+			throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+		}
+		if ($winner->getRole() !== $member->getRole()) {
+			$winner->setRole($member->getRole());
+			return $this->updateMember($winner);
+		}
+		return $winner;
+	}
+
+	/** Membership writes never mutate the (site_id, uid) key; unique errors still become a friendly 409. */
+	private function updateMember(SiteMember $member): SiteMember
+	{
+		try {
+			return $this->members->update($member);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
 	}
 }

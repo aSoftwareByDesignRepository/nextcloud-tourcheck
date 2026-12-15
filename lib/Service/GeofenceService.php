@@ -9,7 +9,9 @@ use OCA\TourCheck\Db\Geofence;
 use OCA\TourCheck\Db\GeofenceMapper;
 use OCA\TourCheck\Db\GeofenceState;
 use OCA\TourCheck\Db\GeofenceStateMapper;
+use OCA\TourCheck\Exception\ConflictException;
 use OCA\TourCheck\Exception\NotFoundException;
+use OCA\TourCheck\Support\UniqueConflict;
 use OCA\TourCheck\Exception\ValidationException;
 use OCA\TourCheck\Support\GeoMath;
 use OCP\AppFramework\Utility\ITimeFactory;
@@ -65,7 +67,7 @@ class GeofenceService
 		$now = $this->timeFactory->getDateTime();
 		$g->setCreatedAt($now);
 		$g->setUpdatedAt($now);
-		return $this->geofences->insert($g);
+		return $this->insertGeofence($g);
 	}
 
 	public function update(int $id, string $shape, ?float $lat, ?float $lon, ?int $radiusM, ?array $polygon): Geofence
@@ -82,7 +84,7 @@ class GeofenceService
 		$g->setRadiusM($radiusM);
 		$g->setPolygonJson($polygon === null ? null : json_encode($polygon));
 		$g->setUpdatedAt($this->timeFactory->getDateTime());
-		$this->geofences->update($g);
+		$this->updateGeofence($g);
 		return $g;
 	}
 
@@ -189,36 +191,29 @@ class GeofenceService
 	private function transition(int $geofenceId, string $workerUid, bool $inside, Geofence $g, float $lat, float $lon): ?string
 	{
 		$now = $this->timeFactory->getDateTime();
+		// Ensure the state row outside the locking transaction. Catching a
+		// unique violation inside an open transaction is not portable (PostgreSQL
+		// aborts that transaction); the loser therefore re-reads before we lock.
+		if ($this->states->findFor($workerUid, $geofenceId) === null) {
+			$this->ensureState($workerUid, $geofenceId, $now);
+		}
 		$this->db->beginTransaction();
 		try {
-			// serialize on the state row — upsert-first so the row exists to lock
+			// serialize on the now-existing state row
 			$st = $this->states->findFor($workerUid, $geofenceId, true);
 			if ($st === null) {
-				$st = new GeofenceState();
-				$st->setWorkerUid($workerUid);
-				$st->setGeofenceId($geofenceId);
-				$st->setInside(0);
-				$st->setChangedAt($now);
-				try {
-					$st = $this->states->insert($st);
-				} catch (\OCP\DB\Exception $e) {
-					// lost the create race — re-read winner under the lock
-					if ($e->getReason() !== \OCP\DB\Exception::REASON_UNIQUE_CONSTRAINT_VIOLATION) {
-						throw $e;
-					}
-					$st = $this->states->findFor($workerUid, $geofenceId, true);
-				}
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
 			}
 			$event = null;
 			if ($inside === ((int)$st->getInside() === 1)) {
 				if ($st->getPendingSince() !== null) {
 					$st->setPendingSince(null);
-					$this->states->update($st);
+					$this->updateState($st);
 				}
 			} else {
 				if ($st->getPendingSince() === null) {
 					$st->setPendingSince($now);
-					$this->states->update($st);
+					$this->updateState($st);
 				} else {
 					$elapsed = $now->getTimestamp() - $st->getPendingSince()->getTimestamp();
 					if ($inside) {
@@ -236,7 +231,7 @@ class GeofenceService
 						$st->setInside($inside ? 1 : 0);
 						$st->setPendingSince(null);
 						$st->setChangedAt($now);
-						$this->states->update($st);
+						$this->updateState($st);
 					}
 				}
 			}
@@ -273,5 +268,66 @@ class GeofenceService
 		$this->alerts->fire(Constants::ALERT_COVERAGE, $siteId, $workerUid, 'high', [
 			'geofence_id' => (int)$g->getId(), 'round_id' => (int)$activeRounds[0]['id'],
 		], 'cg_' . $siteId . '_' . floor($this->timeFactory->getTime() / 600), (int)$activeRounds[0]['id']);
+	}
+
+
+	/** Insert first-touch state or adopt the winner of a concurrent first fix. */
+	private function ensureState(string $workerUid, int $geofenceId, \DateTimeInterface $now): GeofenceState
+	{
+		$state = new GeofenceState();
+		$state->setWorkerUid($workerUid);
+		$state->setGeofenceId($geofenceId);
+		$state->setInside(0);
+		$state->setChangedAt($now);
+		try {
+			return $this->states->insert($state);
+		} catch (\Throwable $e) {
+			if (!UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw $e;
+			}
+		}
+		$winner = $this->states->findFor($workerUid, $geofenceId);
+		if ($winner === null) {
+			throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+		}
+		return $winner;
+	}
+
+	/** Geofence definitions are primary-keyed; keep the unique-write boundary explicit in this state-mapper owning file. */
+	private function insertGeofence(Geofence $geofence): Geofence
+	{
+		try {
+			return $this->geofences->insert($geofence);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
+	}
+
+	private function updateGeofence(Geofence $geofence): void
+	{
+		try {
+			$this->geofences->update($geofence);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
+	}
+
+	/** State writes never mutate the (worker_uid, geofence_id) key after the converged first insert. */
+	private function updateState(GeofenceState $state): void
+	{
+		try {
+			$this->states->update($state);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
 	}
 }

@@ -166,6 +166,9 @@ class ApiController extends Controller
 			$b = $this->body();
 			return $this->ok($this->sites->update($siteId, $b, $this->revisionPrecondition($b))->jsonSerialize());
 		} catch (\Throwable $e) {
+			if (($conflict = $this->conflictResponse($e)) !== null) {
+				return $conflict;
+			}
 			return $this->fromThrowable($e);
 		}
 	}
@@ -227,6 +230,9 @@ class ApiController extends Controller
 			$siteId = $this->strictId($b['site_id'] ?? null, 'site_id');
 			return $this->ok($this->checkpoints->update($siteId, $id, $b, $this->revisionPrecondition($b))->jsonSerialize());
 		} catch (\Throwable $e) {
+			if (($conflict = $this->conflictResponse($e)) !== null) {
+				return $conflict;
+			}
 			return $this->fromThrowable($e);
 		}
 	}
@@ -331,6 +337,9 @@ class ApiController extends Controller
 			$b = $this->body();
 			return $this->ok($this->plans->update($id, $b, $this->revisionPrecondition($b))->jsonSerialize());
 		} catch (\Throwable $e) {
+			if (($conflict = $this->conflictResponse($e)) !== null) {
+				return $conflict;
+			}
 			return $this->fromThrowable($e);
 		}
 	}
@@ -574,6 +583,9 @@ class ApiController extends Controller
 			$b = $this->body();
 			return $this->ok($this->incidents->update($id, $b, $this->revisionPrecondition($b))->jsonSerialize());
 		} catch (\Throwable $e) {
+			if (($conflict = $this->conflictResponse($e)) !== null) {
+				return $conflict;
+			}
 			return $this->fromThrowable($e);
 		}
 	}

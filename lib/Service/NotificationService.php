@@ -8,8 +8,8 @@ use OCA\TourCheck\Constants;
 use OCA\TourCheck\Db\Notif;
 use OCA\TourCheck\Db\NotifMapper;
 use OCA\TourCheck\Db\Site;
+use OCA\TourCheck\Support\UniqueConflict;
 use OCP\AppFramework\Utility\ITimeFactory;
-use OCP\DB\Exception as DbalException;
 use OCP\Notification\IManager as INotificationManager;
 use Psr\Log\LoggerInterface;
 
@@ -40,7 +40,10 @@ class NotificationService
 		$n->setSentAt($this->timeFactory->getDateTime());
 		try {
 			$this->notifs->insert($n);
-		} catch (DbalException) {
+		} catch (\Throwable $e) {
+			if (!UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw $e;
+			}
 			return false; // already sent — unique key won the race
 		}
 

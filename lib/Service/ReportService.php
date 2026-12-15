@@ -17,8 +17,10 @@ use OCA\TourCheck\Db\ReportSchedMapper;
 use OCA\TourCheck\Db\Round;
 use OCA\TourCheck\Db\RoundMapper;
 use OCA\TourCheck\Db\Site;
+use OCA\TourCheck\Exception\ConflictException;
 use OCA\TourCheck\Exception\NotFoundException;
 use OCA\TourCheck\Exception\ValidationException;
+use OCA\TourCheck\Support\UniqueConflict;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\Files\IAppData;
 use OCP\Files\IRootFolder;
@@ -349,7 +351,7 @@ class ReportService
 			return $s;
 		};
 		if ($existing !== null) {
-			$sched = $this->schedules->update($apply($existing));
+			$sched = $this->updateScheduleRow($apply($existing));
 		} else {
 			$sched = new ReportSched();
 			$sched->setSiteId($siteId);
@@ -362,18 +364,18 @@ class ReportService
 			$sched->setUpdatedAt($now);
 			try {
 				$sched = $this->schedules->insert($sched);
-			} catch (\OCP\DB\Exception $e) {
+			} catch (\Throwable $e) {
 				// A concurrent upsert won the (site,cadence,recipient) insert —
 				// reload the winner and apply our fields instead of surfacing
 				// a raw 500 (mint-idempotency: never a second row, never 500).
-				if ($e->getReason() !== \OCP\DB\Exception::REASON_UNIQUE_CONSTRAINT_VIOLATION) {
+				if (!UniqueConflict::isUniqueConstraintViolation($e)) {
 					throw $e;
 				}
 				$existing = $this->schedules->findByNatural($siteId, $cadence, $recipient);
 				if ($existing === null) {
 					throw $e;
 				}
-				$sched = $this->schedules->update($apply($existing));
+				$sched = $this->updateScheduleRow($apply($existing));
 			}
 		}
 		$this->chain()->append($siteId, [
@@ -419,10 +421,10 @@ class ReportService
 		$dlv->setAudience(in_array($audience, ['internal', 'client'], true) ? $audience : 'internal');
 		$dlv->setClientVisible($audience === 'client');
 		$dlv->setCreatedAt($this->timeFactory->getDateTime());
-		$dlv = $this->deliveries->insert($dlv);
+		$dlv = $this->insertDeliveryConverging($dlv);
 		$file = $this->reportFolder($siteId)->newFile($this->deliveryFileName($dlv), $pdf);
 		$dlv->setFileId((int)$dlv->getId()); // key into appdata filename
-		$dlv = $this->deliveries->update($dlv);
+		$dlv = $this->updateDeliveryRow($dlv);
 		return ['delivery' => $dlv, 'path' => 'appdata/reports/site' . $siteId . '/' . $file->getName()];
 	}
 
@@ -441,7 +443,7 @@ class ReportService
 			throw new ValidationException(Constants::ERR_VALIDATION, 'Only customer-audience reports can be shared to the client portal.', ['client_visible' => 'internal_audience']);
 		}
 		$dlv->setClientVisible($visible);
-		return $this->deliveries->update($dlv);
+		return $this->updateDeliveryRow($dlv);
 	}
 
 	/** Decoded share-policy audience for a schedule — defaults to internal. */
@@ -504,7 +506,7 @@ class ReportService
 		}
 		if ($d->getFileId() === null) {
 			$d->setFileId((int)$d->getId());
-			$d = $this->deliveries->update($d);
+			$d = $this->updateDeliveryRow($d);
 		}
 		return $d;
 	}
@@ -520,7 +522,7 @@ class ReportService
 		$file = $this->deliveryFile($d);
 		if ($file === null) {
 			$d->setStatus('failed');
-			$this->deliveries->update($d);
+			$this->updateDeliveryRow($d);
 			$this->logger->warning('tourcheck: report delivery missing file', ['delivery' => $d->getId()]);
 			return;
 		}
@@ -544,7 +546,7 @@ class ReportService
 			$d->setStatus('failed');
 			$this->logger->warning('tourcheck: report mail failed', ['delivery' => $d->getId(), 'e' => $e->getMessage()]);
 		}
-		$this->deliveries->update($d);
+		$this->updateDeliveryRow($d);
 	}
 
 	/** First site admin — kept for callers that attribute an action. */
@@ -564,5 +566,53 @@ class ReportService
 	{
 		$this->acl->assertCanViewSite($siteId);
 		return $this->deliveries->findForSite($siteId, $limit);
+	}
+
+	/** Schedule writes never mutate the natural key after insert; unique errors become 409. */
+	private function updateScheduleRow(ReportSched $sched): ReportSched
+	{
+		try {
+			return $this->schedules->update($sched);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
+	}
+
+	/**
+	 * Mint a delivery row, or adopt the winner for the same (sched_id, period).
+	 * The caller regenerates/writes the PDF under the adopted id, so a cron
+	 * collision converges instead of creating a duplicate or surfacing a 500.
+	 */
+	private function insertDeliveryConverging(ReportDelivery $delivery): ReportDelivery
+	{
+		try {
+			return $this->deliveries->insert($delivery);
+		} catch (\Throwable $e) {
+			if (!UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw $e;
+			}
+		}
+		$schedId = $delivery->getSchedId();
+		$winner = $schedId === null ? null : $this->deliveries->findForSchedPeriod((int)$schedId, (string)$delivery->getPeriod());
+		if ($winner === null) {
+			throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+		}
+		return $winner;
+	}
+
+	/** Delivery writes keep (sched_id, period) immutable after minting. */
+	private function updateDeliveryRow(ReportDelivery $delivery): ReportDelivery
+	{
+		try {
+			return $this->deliveries->update($delivery);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
 	}
 }

@@ -8,7 +8,9 @@ use OCA\TourCheck\Constants;
 use OCA\TourCheck\Db\CheckpointMapper;
 use OCA\TourCheck\Db\Incident;
 use OCA\TourCheck\Db\IncidentMapper;
+use OCA\TourCheck\Exception\ConflictException;
 use OCA\TourCheck\Exception\NotFoundException;
+use OCA\TourCheck\Support\UniqueConflict;
 use OCP\App\IAppManager;
 use OCP\IDBConnection;
 use Psr\Log\LoggerInterface;
@@ -154,7 +156,7 @@ class MaintenanceHandoffService
 	private function persistWoRef(Incident $inc, string $number): void
 	{
 		$inc->setWoRef(mb_substr($number, 0, 40));
-		$this->incidents->update($inc);
+		$this->updateIncidentRow($inc);
 	}
 
 	private function journal(Incident $inc, string $uid, string $body): void
@@ -169,5 +171,18 @@ class MaintenanceHandoffService
 				'id' => (int)$inc->getId(), 'woRef' => $inc->getWoRef(),
 			],
 		]);
+	}
+
+	/** wo_ref persistence never mutates client_incident_id; a unique race still becomes a friendly 409. */
+	private function updateIncidentRow(Incident $incident): void
+	{
+		try {
+			$this->incidents->update($incident);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
 	}
 }

@@ -5,10 +5,13 @@ declare(strict_types=1);
 namespace OCA\TourCheck\Service;
 
 use OCA\TourCheck\Constants;
+use OCA\TourCheck\Db\ClientGrant;
 use OCA\TourCheck\Db\ClientGrantMapper;
 use OCA\TourCheck\Db\ReportDelivery;
 use OCA\TourCheck\Db\ReportDeliveryMapper;
+use OCA\TourCheck\Exception\ConflictException;
 use OCA\TourCheck\Exception\NotFoundException;
+use OCA\TourCheck\Support\UniqueConflict;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\IDBConnection;
 use OCP\IGroupManager;
@@ -197,7 +200,7 @@ class ClientPortalService
 				return; // idempotent
 			}
 			$existing->setRevokedAt(null);
-			$this->grants->update($existing);
+			$this->updateGrant($existing);
 			return;
 		}
 		$g = new \OCA\TourCheck\Db\ClientGrant();
@@ -205,7 +208,7 @@ class ClientPortalService
 		$g->setSiteId($siteId);
 		$g->setCreatedBy($actorUid);
 		$g->setCreatedAt($now);
-		$this->grants->insert($g);
+		$this->insertGrantConverging($g);
 	}
 
 	public function revoke(string $clientUid, int $siteId, string $actorUid): void
@@ -216,7 +219,7 @@ class ClientPortalService
 			return; // idempotent — revoked looks like absent
 		}
 		$g->setRevokedAt($this->timeFactory->getDateTime());
-		$this->grants->update($g);
+		$this->updateGrant($g);
 	}
 
 	/** @return list<ClientGrant> admin view of a site's grants */
@@ -224,5 +227,39 @@ class ClientPortalService
 	{
 		$this->acl->assertCanManageSite($siteId);
 		return $this->grants->findForSite($siteId);
+	}
+
+	/** Insert the grant or adopt the winner of a concurrent identical grant. */
+	private function insertGrantConverging(ClientGrant $grant): void
+	{
+		try {
+			$this->grants->insert($grant);
+			return;
+		} catch (\Throwable $e) {
+			if (!UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw $e;
+			}
+		}
+		$winner = $this->grants->find((string)$grant->getClientUid(), (int)$grant->getSiteId());
+		if ($winner === null) {
+			throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+		}
+		if ($winner->getRevokedAt() !== null) {
+			$winner->setRevokedAt(null);
+			$this->updateGrant($winner);
+		}
+	}
+
+	/** Grant writes never mutate the (client_uid, site_id) key; a unique error is still a friendly 409. */
+	private function updateGrant(ClientGrant $grant): void
+	{
+		try {
+			$this->grants->update($grant);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
 	}
 }

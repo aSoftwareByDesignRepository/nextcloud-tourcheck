@@ -320,6 +320,9 @@ class OpsApiController extends Controller
 			);
 			return $this->ok($g->jsonSerialize());
 		} catch (\Throwable $e) {
+			if (($conflict = $this->conflictResponse($e)) !== null) {
+				return $conflict;
+			}
 			return $this->fromThrowable($e);
 		}
 	}
@@ -376,6 +379,9 @@ class OpsApiController extends Controller
 			$t = $this->tasks->update($id, $baseRev, $b, $this->uid());
 			return $this->ok($this->withNames($t->jsonSerialize()));
 		} catch (\Throwable $e) {
+			if (($conflict = $this->conflictResponse($e)) !== null) {
+				return $conflict;
+			}
 			return $this->fromThrowable($e);
 		}
 	}
@@ -432,6 +438,9 @@ class OpsApiController extends Controller
 				array_key_exists('important', $b) ? (($b['important'] === '1' || $b['important'] === 'true' || $b['important'] === true)) : null);
 			return $this->ok($this->withNames($l->jsonSerialize()));
 		} catch (\Throwable $e) {
+			if (($conflict = $this->conflictResponse($e)) !== null) {
+				return $conflict;
+			}
 			return $this->fromThrowable($e);
 		}
 	}
@@ -606,6 +615,9 @@ class OpsApiController extends Controller
 			}
 			return $this->ok(['saved' => true]);
 		} catch (\Throwable $e) {
+			if (($conflict = $this->conflictResponse($e)) !== null) {
+				return $conflict;
+			}
 			return $this->fromThrowable($e);
 		}
 	}

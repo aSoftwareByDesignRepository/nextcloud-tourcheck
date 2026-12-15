@@ -8,8 +8,11 @@ use OCA\TourCheck\Db\Checkpoint;
 use OCA\TourCheck\Db\CheckpointMapper;
 use OCA\TourCheck\Db\CheckpointToken;
 use OCA\TourCheck\Db\CheckpointTokenMapper;
+use OCA\TourCheck\Constants;
+use OCA\TourCheck\Exception\ConflictException;
 use OCA\TourCheck\Exception\DomainException;
 use OCA\TourCheck\Exception\NotFoundException;
+use OCA\TourCheck\Support\UniqueConflict;
 use OCP\AppFramework\Utility\ITimeFactory;
 
 /**
@@ -39,13 +42,7 @@ class TokenService
 
 	public function issue(Checkpoint $checkpoint, string $kind): string
 	{
-		$raw = 'tck_' . rtrim(strtr(base64_encode(random_bytes(24)), '+/', '-_'), '=');
-		$t = new CheckpointToken();
-		$t->setCheckpointId((int)$checkpoint->getId());
-		$t->setKind($kind);
-		$t->setTokenHash(self::hash($raw));
-		$t->setCreatedAt($this->timeFactory->getDateTime());
-		$this->tokens->insert($t);
+		[$raw] = $this->mintToken($checkpoint, $kind);
 		return $raw;
 	}
 
@@ -69,7 +66,7 @@ class TokenService
 			}
 			foreach ($active as $t) {
 				$t->setRevokedAt($this->timeFactory->getDateTime());
-				$this->tokens->update($t);
+				$this->updateToken($t);
 			}
 			$raw = $this->issue($checkpoint, $kind);
 			$this->db->commit();
@@ -166,13 +163,7 @@ class TokenService
 		if (strlen($tagUid) < 4 || strlen($tagUid) > 40) {
 			throw new DomainException('validation', 'Tag UID must be 4–40 hex chars.', 422);
 		}
-		$raw = 'tck_' . rtrim(strtr(base64_encode(random_bytes(24)), '+/', '-_'), '=');
-		$t = new CheckpointToken();
-		$t->setCheckpointId((int)$checkpoint->getId());
-		$t->setKind('nfc');
-		$t->setTokenHash(self::hash($raw));
-		$t->setCreatedAt($this->timeFactory->getDateTime());
-		$this->tokens->insert($t);
+		[$raw] = $this->mintToken($checkpoint, 'nfc');
 		$sig = sodium_crypto_sign_detached(
 			'tcks:v1:' . self::hash($raw) . ':' . $tagUid,
 			sodium_crypto_sign_secretkey(sodium_crypto_sign_seed_keypair(sodium_hex2bin($this->nfcSecret())))
@@ -244,7 +235,47 @@ class TokenService
 		$now = $this->timeFactory->getDateTime();
 		foreach ($this->tokens->findActiveForCheckpoint($checkpointId) as $t) {
 			$t->setRevokedAt($now);
-			$this->tokens->update($t);
+			$this->updateToken($t);
+		}
+	}
+
+	/**
+	 * Mint a random token row. The token hash is the unique key, so a
+	 * collision is not adopt-the-winner data: generate a fresh secret and
+	 * retry inside a bounded budget instead of surfacing the DB error.
+	 * @return array{0:string,1:CheckpointToken}
+	 */
+	private function mintToken(Checkpoint $checkpoint, string $kind): array
+	{
+		for ($attempt = 0; $attempt < 5; $attempt++) {
+			$raw = 'tck_' . rtrim(strtr(base64_encode(random_bytes(24)), '+/', '-_'), '=');
+			$token = new CheckpointToken();
+			$token->setCheckpointId((int)$checkpoint->getId());
+			$token->setKind($kind);
+			$token->setTokenHash(self::hash($raw));
+			$token->setCreatedAt($this->timeFactory->getDateTime());
+			try {
+				$this->tokens->insert($token);
+				return [$raw, $token];
+			} catch (\Throwable $e) {
+				if (!UniqueConflict::isUniqueConstraintViolation($e)) {
+					throw $e;
+				}
+			}
+		}
+		throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'Token generation collided repeatedly — retry.');
+	}
+
+	/** Token updates never mutate token_hash; unique errors still become a friendly 409. */
+	private function updateToken(CheckpointToken $token): void
+	{
+		try {
+			$this->tokens->update($token);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
 		}
 	}
 }

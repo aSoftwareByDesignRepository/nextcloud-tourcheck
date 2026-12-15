@@ -10,7 +10,9 @@ use OCA\TourCheck\Db\AlertDeliveryMapper;
 use OCA\TourCheck\Db\AlertMapper;
 use OCA\TourCheck\Db\EscalationLeg;
 use OCA\TourCheck\Db\EscalationLegMapper;
+use OCA\TourCheck\Exception\ConflictException;
 use OCA\TourCheck\Exception\NotFoundException;
+use OCA\TourCheck\Support\UniqueConflict;
 use OCA\TourCheck\Exception\ValidationException;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\IDBConnection;
@@ -113,7 +115,7 @@ class AlertService
 				if ($a->getState() !== 'acked') {
 					$a->setState('acked');
 				}
-				$this->alerts->update($a);
+				$this->updateAlert($a);
 				$this->events->journalSignal((int)$a->getSiteId(), 'alert_acked', [
 					'actor_uid' => $actorUid, 'alert_id' => $alertId, 'type' => $a->getType(),
 				]);
@@ -162,7 +164,7 @@ class AlertService
 				$a->setAckedAt($now);
 				$a->setAckedBy($actorUid);
 			}
-			$this->alerts->update($a);
+			$this->updateAlert($a);
 			$this->db->commit();
 		} catch (\Throwable $t) {
 			$this->db->rollBack();
@@ -239,7 +241,7 @@ class AlertService
 					if ($a->getState() === 'fired') {
 						$a->setState('escalating');
 					}
-					$this->alerts->update($a);
+					$this->updateAlert($a);
 				}
 			}
 		}
@@ -321,5 +323,18 @@ class AlertService
 			}
 		}
 		return $out;
+	}
+
+	/** Alert lifecycle writes never mutate client_event_id after fire(); unique errors become 409, never 500. */
+	private function updateAlert(Alert $alert): void
+	{
+		try {
+			$this->alerts->update($alert);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
 	}
 }

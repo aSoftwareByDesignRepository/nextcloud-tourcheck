@@ -9,8 +9,10 @@ use OCA\TourCheck\Db\PositionConsent;
 use OCA\TourCheck\Db\PositionConsentMapper;
 use OCA\TourCheck\Db\PositionEvent;
 use OCA\TourCheck\Db\PositionEventMapper;
+use OCA\TourCheck\Exception\ConflictException;
 use OCA\TourCheck\Exception\ValidationException;
 use OCA\TourCheck\Exception\NotFoundException;
+use OCA\TourCheck\Support\UniqueConflict;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\IDBConnection;
 
@@ -100,7 +102,7 @@ class PositionService
 			$p->setClientTs($dt);
 		}
 		$p->setExpiresAt((new \DateTime())->setTimestamp($now->getTimestamp() + $this->settings->getPositionRetentionHours() * 3600));
-		$this->positions->insert($p);
+		$this->insertPosition($p);
 		// Geofence evaluation piggy-backs on accepted positions only — a
 		// rejected position must never move boundary state.
 		try {
@@ -121,13 +123,13 @@ class PositionService
 			$c->setUid($uid);
 			$c->setSiteId($siteId);
 			$c->setGrantedAt($now);
-			$this->consents->insert($c);
+			$this->insertConsentConverging($c);
 			return;
 		}
 		// Re-grant renews the window; a revoke is undone by explicit action.
 		$c->setGrantedAt($now);
 		$c->setRevokedAt(null);
-		$this->consents->update($c);
+		$this->updateConsent($c);
 	}
 
 	/** Worker revokes — immediate: no new positions accepted, existing rows still expire on schedule. */
@@ -137,7 +139,7 @@ class PositionService
 		$c = $this->consents->findFor($uid, $siteId);
 		if ($c !== null && $c->getRevokedAt() === null) {
 			$c->setRevokedAt($this->timeFactory->getDateTime());
-			$this->consents->update($c);
+			$this->updateConsent($c);
 		}
 	}
 
@@ -177,5 +179,51 @@ class PositionService
 	public function purgeExpired(): int
 	{
 		return $this->positions->deleteExpired($this->timeFactory->getDateTime());
+	}
+
+	/** Position breadcrumbs have no natural unique key; keep the DB race boundary explicit. */
+	private function insertPosition(PositionEvent $position): void
+	{
+		try {
+			$this->positions->insert($position);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
+	}
+
+	/** Insert consent or adopt the (uid, site) winner created by a concurrent grant. */
+	private function insertConsentConverging(PositionConsent $consent): void
+	{
+		try {
+			$this->consents->insert($consent);
+			return;
+		} catch (\Throwable $e) {
+			if (!UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw $e;
+			}
+		}
+		$winner = $this->consents->findFor((string)$consent->getUid(), (int)$consent->getSiteId());
+		if ($winner === null) {
+			throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+		}
+		$winner->setGrantedAt($consent->getGrantedAt());
+		$winner->setRevokedAt(null);
+		$this->updateConsent($winner);
+	}
+
+	/** Consent writes never mutate the (uid, site_id) key; unique errors still become a friendly 409. */
+	private function updateConsent(PositionConsent $consent): void
+	{
+		try {
+			$this->consents->update($consent);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
 	}
 }

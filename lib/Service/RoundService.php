@@ -10,9 +10,11 @@ use OCA\TourCheck\Db\Round;
 use OCA\TourCheck\Db\RoundCheckpoint;
 use OCA\TourCheck\Db\RoundCheckpointMapper;
 use OCA\TourCheck\Db\RoundMapper;
+use OCA\TourCheck\Exception\ConflictException;
 use OCA\TourCheck\Exception\DomainException;
 use OCA\TourCheck\Exception\NotFoundException;
 use OCA\TourCheck\Exception\ValidationException;
+use OCA\TourCheck\Support\UniqueConflict;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\DB\Exception as DbalException;
 use OCP\IDBConnection;
@@ -256,7 +258,7 @@ class RoundService
 			$this->setStatusIfChanged($round, $anySkipped ? Constants::ROUND_PARTIAL : Constants::ROUND_COMPLETED);
 			if ($round->getCompletedAt() === null) {
 				$round->setCompletedAt($now);
-				$this->rounds->update($round);
+				$this->updateRoundRow($round);
 			}
 			return $from === $round->getStatus() ? null : $round->getStatus();
 		}
@@ -280,7 +282,7 @@ class RoundService
 		$from = (string)$round->getStatus();
 		$round->setStatus($status);
 		$round->setUpdatedAt($this->timeFactory->getDateTime());
-		$this->rounds->update($round);
+		$this->updateRoundRow($round);
 		$this->chain->append((int)$round->getSiteId(), [
 			'roundId' => (int)$round->getId(),
 			'kind' => Constants::KIND_ADMIN,
@@ -322,7 +324,7 @@ class RoundService
 			foreach ($this->roundCps->findForRound($roundId) as $rcp) {
 				if ($rcp->getStatus() === 'pending' || $rcp->getStatus() === 'missed') {
 					$rcp->setStatus('skipped');
-					$this->roundCps->update($rcp);
+					$this->updateRoundCheckpointRow($rcp);
 					$closedCount++;
 				}
 			}
@@ -330,7 +332,7 @@ class RoundService
 			$round = $this->rounds->findForUpdate($roundId);
 			if (in_array($round->getStatus(), [Constants::ROUND_COMPLETED, Constants::ROUND_PARTIAL], true) && $round->getCompletedBy() === null) {
 				$round->setCompletedBy($uid);
-				$this->rounds->update($round);
+				$this->updateRoundRow($round);
 			}
 			$this->chain->append((int)$round->getSiteId(), [
 				'roundId' => $roundId,
@@ -371,7 +373,7 @@ class RoundService
 			// recomputeStatus is the single writer of round.status — skip sets
 			// the reason flag and lets the derivation produce ROUND_SKIPPED.
 			$round->setSkipReason($reason !== '' ? $reason : 'skipped');
-			$this->rounds->update($round);
+			$this->updateRoundRow($round);
 			$transition = $this->recomputeStatus($roundId);
 			$this->chain->append((int)$round->getSiteId(), [
 				'roundId' => $roundId,
@@ -498,7 +500,7 @@ class RoundService
 			$round->setStatus(Constants::ROUND_SCHEDULED);
 			$round->setCreatedAt($now);
 			$round->setUpdatedAt($now);
-			$round = $this->rounds->insert($round);
+			$round = $this->insertRoundRow($round);
 			$sort = 0;
 			foreach ($stops as $cp) {
 				$rcp = new RoundCheckpoint();
@@ -512,7 +514,7 @@ class RoundService
 				$rcp->setLatest(clone $end);
 				$rcp->setProfileJson($cp->getProfileJson());
 				$rcp->setStatus('pending');
-				$this->roundCps->insert($rcp);
+				$this->insertRoundCheckpointRow($rcp);
 			}
 			$this->chain->append($siteId, [
 				'roundId' => (int)$round->getId(),
@@ -528,5 +530,56 @@ class RoundService
 			throw $e;
 		}
 		return $round;
+	}
+
+	/** Round rows keep (plan_id, scheduled_start) immutable after creation; unique errors become 409. */
+	private function updateRoundRow(Round $round): Round
+	{
+		try {
+			$this->rounds->update($round);
+			return $round;
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
+	}
+
+	private function insertRoundRow(Round $round): Round
+	{
+		try {
+			return $this->rounds->insert($round);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
+	}
+
+	/** Round-checkpoint rows are primary-keyed; these helpers keep the write boundary explicit. */
+	private function updateRoundCheckpointRow(RoundCheckpoint $checkpoint): void
+	{
+		try {
+			$this->roundCps->update($checkpoint);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
+	}
+
+	private function insertRoundCheckpointRow(RoundCheckpoint $checkpoint): void
+	{
+		try {
+			$this->roundCps->insert($checkpoint);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
 	}
 }

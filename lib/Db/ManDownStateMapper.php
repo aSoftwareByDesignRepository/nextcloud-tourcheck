@@ -48,7 +48,7 @@ class ManDownStateMapper extends QBMapper
 	public function closeForRound(int $roundId): void
 	{
 		$qb = $this->db->getQueryBuilder();
-		$qb->update($this->getTableName())
+		$qb->update('tck_mandown_state')
 			->set('phase', $qb->createNamedParameter('closed'))
 			->where($qb->expr()->eq('round_id', $qb->createNamedParameter($roundId)))
 			->andWhere($qb->expr()->eq('phase', $qb->createNamedParameter('watching')));

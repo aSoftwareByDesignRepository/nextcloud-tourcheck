@@ -7,7 +7,9 @@ namespace OCA\TourCheck\Service;
 use OCA\TourCheck\Constants;
 use OCA\TourCheck\Db\ManDownState;
 use OCA\TourCheck\Db\ManDownStateMapper;
+use OCA\TourCheck\Exception\ConflictException;
 use OCA\TourCheck\Exception\NotFoundException;
+use OCA\TourCheck\Support\UniqueConflict;
 use OCA\TourCheck\Exception\ValidationException;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\IDBConnection;
@@ -100,6 +102,15 @@ class ManDownService
 			$this->db->commit();
 		} catch (\Throwable $e) {
 			$this->db->rollBack();
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				// Concurrent first heartbeat won the (round, worker) row. Both
+				// writers carry the same watching/activity intent, so the winner
+				// is the converged state; the loser is idempotently done.
+				if ($this->states->findForWorker($roundId, $uid) !== null) {
+					return;
+				}
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
 			throw $e;
 		}
 	}
@@ -153,6 +164,13 @@ class ManDownService
 			$this->db->commit();
 		} catch (\Throwable $e) {
 			$this->db->rollBack();
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				$winner = $this->states->findForWorker($roundId, $uid);
+				if ($winner !== null && $winner->getPhase() === 'alarmed') {
+					return ['already' => true];
+				}
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
 			throw $e;
 		}
 
@@ -191,7 +209,7 @@ class ManDownService
 				// Round ended without a close sweep — close the watch.
 				$state->setPhase('closed');
 				$state->setUpdatedAt($this->timeFactory->getDateTime());
-				$this->states->update($state);
+				$this->updateState($state);
 				continue;
 			}
 			$this->triggerAlarm((int)$state->getRoundId(), (string)$state->getWorkerUid(), 'server_inactivity');
@@ -204,5 +222,18 @@ class ManDownService
 	public function closeForRound(int $roundId): void
 	{
 		$this->states->closeForRound($roundId);
+	}
+
+	/** Sweep writes never mutate the (round_id, worker_uid) key; unique errors become a friendly conflict. */
+	private function updateState(ManDownState $state): void
+	{
+		try {
+			$this->states->update($state);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
 	}
 }

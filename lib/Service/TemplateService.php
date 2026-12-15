@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace OCA\TourCheck\Service;
 
+use OCA\TourCheck\Constants;
 use OCA\TourCheck\Db\SiteTemplate;
 use OCA\TourCheck\Db\SiteTemplateMapper;
+use OCA\TourCheck\Exception\ConflictException;
 use OCA\TourCheck\Exception\NotFoundException;
+use OCA\TourCheck\Support\UniqueConflict;
 use OCP\IDBConnection;
 
 /**
@@ -114,14 +117,14 @@ class TemplateService
 				$existing->setVertical($tpl['vertical']);
 				$existing->setName($tpl['name']);
 				$existing->setPayloadJson(json_encode($tpl['payload']));
-				$this->templates->update($existing);
+				$this->updateTemplate($existing);
 			} else {
 				$t = new SiteTemplate();
 				$t->setTkey($tpl['tkey']);
 				$t->setVertical($tpl['vertical']);
 				$t->setName($tpl['name']);
 				$t->setPayloadJson(json_encode($tpl['payload']));
-				$this->templates->insert($t);
+				$this->insertTemplateConverging($t);
 			}
 			$count++;
 		}
@@ -168,6 +171,40 @@ class TemplateService
 			$this->db->commit();
 		} catch (\Throwable $e) {
 			$this->db->rollBack();
+			throw $e;
+		}
+	}
+
+	/** Template seeds are identical for a tkey; a concurrent repair converges on the winner row. */
+	private function insertTemplateConverging(SiteTemplate $template): void
+	{
+		try {
+			$this->templates->insert($template);
+			return;
+		} catch (\Throwable $e) {
+			if (!UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw $e;
+			}
+		}
+		$winner = $this->templates->findByKey((string)$template->getTkey());
+		if ($winner === null) {
+			throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+		}
+		$winner->setVertical($template->getVertical());
+		$winner->setName($template->getName());
+		$winner->setPayloadJson($template->getPayloadJson());
+		$this->updateTemplate($winner);
+	}
+
+	/** Template writes never mutate the tkey; unique errors still become a friendly 409. */
+	private function updateTemplate(SiteTemplate $template): void
+	{
+		try {
+			$this->templates->update($template);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
 			throw $e;
 		}
 	}

@@ -8,6 +8,8 @@ use OCA\TourCheck\Constants;
 use OCA\TourCheck\Db\Anchor;
 use OCA\TourCheck\Db\AnchorMapper;
 use OCA\TourCheck\Db\JournalEntryMapper;
+use OCA\TourCheck\Exception\ConflictException;
+use OCA\TourCheck\Support\UniqueConflict;
 use OCP\AppFramework\Utility\ITimeFactory;
 use Psr\Log\LoggerInterface;
 
@@ -53,7 +55,7 @@ class AnchorService
 		$a->setStatus('pending');
 		$a->setAttempts(0);
 		$a->setRequestedAt($this->timeFactory->getDateTime());
-		return $this->anchors->insert($a);
+		return $this->insertAnchor($a);
 	}
 
 	/** Anchor every site head if the journal grew ≥ N entries since the last anchor. */
@@ -97,7 +99,7 @@ class AnchorService
 			$anchor->setStatus('anchored');
 			$anchor->setAnchoredAt($this->timeFactory->getDateTime());
 			$anchor->setError(null);
-			$this->anchors->update($anchor);
+			$this->updateAnchor($anchor);
 			return true;
 		} catch (\Throwable $e) {
 			$attempts = (int)$anchor->getAttempts() + 1;
@@ -123,7 +125,7 @@ class AnchorService
 					);
 				}
 			}
-			$this->anchors->update($anchor);
+			$this->updateAnchor($anchor);
 			return false;
 		}
 	}
@@ -147,5 +149,30 @@ class AnchorService
 	public function latestState(int $siteId): ?string
 	{
 		return $this->anchors->findLatest($siteId)?->getStatus();
+	}
+
+	/** Anchor rows are primary-keyed; keep persistence inside the explicit unique-race boundary. */
+	private function insertAnchor(Anchor $anchor): Anchor
+	{
+		try {
+			return $this->anchors->insert($anchor);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
+	}
+
+	private function updateAnchor(Anchor $anchor): void
+	{
+		try {
+			$this->anchors->update($anchor);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
 	}
 }

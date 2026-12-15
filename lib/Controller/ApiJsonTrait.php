@@ -9,6 +9,7 @@ use OCA\TourCheck\Exception\ConflictException;
 use OCA\TourCheck\Exception\DomainException;
 use OCA\TourCheck\Exception\NotFoundException;
 use OCA\TourCheck\Exception\ValidationException;
+use OCA\TourCheck\Support\UniqueConflict;
 use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\IL10N;
@@ -81,8 +82,24 @@ trait ApiJsonTrait
 		return $this->fail(Constants::ERR_NOT_FOUND, 'Not found.', [], Http::STATUS_NOT_FOUND);
 	}
 
+	/**
+	 * Raw unique-index violations are race losses, not server faults. Service
+	 * layers normally converge or translate them first; this boundary backstop
+	 * keeps any missed write path a translated 409 instead of an opaque 500.
+	 */
+	protected function conflictResponse(\Throwable $e): ?JSONResponse
+	{
+		if (!UniqueConflict::isUniqueConstraintViolation($e)) {
+			return null;
+		}
+		return $this->fail(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.', [], Http::STATUS_CONFLICT);
+	}
+
 	protected function fromThrowable(\Throwable $e): JSONResponse
 	{
+		if (($conflict = $this->conflictResponse($e)) !== null) {
+			return $conflict;
+		}
 		if ($e instanceof NotFoundException) {
 			return $this->notFound();
 		}

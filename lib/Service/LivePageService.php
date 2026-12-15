@@ -8,7 +8,9 @@ use OCA\TourCheck\Constants;
 use OCA\TourCheck\Db\IncidentMapper;
 use OCA\TourCheck\Db\LiveLink;
 use OCA\TourCheck\Db\LiveLinkMapper;
+use OCA\TourCheck\Exception\ConflictException;
 use OCA\TourCheck\Exception\NotFoundException;
+use OCA\TourCheck\Support\UniqueConflict;
 use OCA\TourCheck\Exception\ValidationException;
 use OCP\AppFramework\Utility\ITimeFactory;
 
@@ -34,21 +36,15 @@ class LivePageService
 	public function create(int $siteId, string $label, ?string $expiresAt): array
 	{
 		$this->acl->assertCanManageSite($siteId);
-		$token = rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
-		$link = new LiveLink();
-		$link->setSiteId($siteId);
-		$link->setTokenHash(hash('sha256', $token));
-		$link->setLabel(trim($label) !== '' ? mb_substr(trim($label), 0, 190) : null);
+		$expires = null;
 		if ($expiresAt !== null && $expiresAt !== '') {
 			$d = \DateTime::createFromFormat('Y-m-d', $expiresAt);
 			if ($d === false) {
 				throw new ValidationException(Constants::ERR_VALIDATION, 'Expiry must be YYYY-MM-DD.', ['expires_at' => 'invalid']);
 			}
-			$link->setExpiresAt($d->setTime(23, 59, 59));
+			$expires = $d->setTime(23, 59, 59);
 		}
-		$link->setCreatedAt($this->timeFactory->getDateTime());
-		$link = $this->links->insert($link);
-		return [$link, $token];
+		return $this->mintLink($siteId, $label, $expires);
 	}
 
 	/** @return list<LiveLink> */
@@ -66,7 +62,7 @@ class LivePageService
 		}
 		$this->acl->assertCanManageSite((int)$link->getSiteId());
 		$link->setRevokedAt($this->timeFactory->getDateTime());
-		$this->links->update($link);
+		$this->updateLink($link);
 	}
 
 	/** Resolve token → site payload (uniform failure: revoked/expired/unknown look alike). */
@@ -116,5 +112,45 @@ class LivePageService
 			'rounds' => $rows,
 		];
 		return ['link' => $link, 'site' => $site, 'payload' => $payload];
+	}
+
+	/**
+	 * Mint a live-link token row. token_hash collisions must mint a fresh
+	 * secret, never adopt another site's winner or leak the raw DB error.
+	 * @return array{0: LiveLink, 1: string}
+	 */
+	private function mintLink(int $siteId, string $label, ?\DateTimeInterface $expires): array
+	{
+		for ($attempt = 0; $attempt < 5; $attempt++) {
+			$token = rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
+			$link = new LiveLink();
+			$link->setSiteId($siteId);
+			$link->setTokenHash(hash('sha256', $token));
+			$link->setLabel(trim($label) !== '' ? mb_substr(trim($label), 0, 190) : null);
+			$link->setExpiresAt($expires);
+			$link->setCreatedAt($this->timeFactory->getDateTime());
+			try {
+				$link = $this->links->insert($link);
+				return [$link, $token];
+			} catch (\Throwable $e) {
+				if (!UniqueConflict::isUniqueConstraintViolation($e)) {
+					throw $e;
+				}
+			}
+		}
+		throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'Live-link generation collided repeatedly — retry.');
+	}
+
+	/** Live-link revocation never mutates token_hash; unique errors still become a friendly 409. */
+	private function updateLink(LiveLink $link): void
+	{
+		try {
+			$this->links->update($link);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
 	}
 }

@@ -9,7 +9,9 @@ use OCA\TourCheck\Db\Webhook;
 use OCA\TourCheck\Db\WebhookDelivery;
 use OCA\TourCheck\Db\WebhookDeliveryMapper;
 use OCA\TourCheck\Db\WebhookMapper;
+use OCA\TourCheck\Exception\ConflictException;
 use OCA\TourCheck\Exception\NotFoundException;
+use OCA\TourCheck\Support\UniqueConflict;
 use OCA\TourCheck\Exception\ValidationException;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\Http\Client\IClientService;
@@ -55,8 +57,8 @@ class WebhookService
 			$qb2->setCreatedAt($this->timeFactory->getDateTime());
 			try {
 				$this->deliveries->insert($qb2);
-			} catch (\OCP\DB\Exception $e) {
-				if ($e->getReason() !== \OCP\DB\Exception::REASON_UNIQUE_CONSTRAINT_VIOLATION) {
+			} catch (\Throwable $e) {
+				if (!UniqueConflict::isUniqueConstraintViolation($e)) {
 					throw $e;
 				}
 				// same event to same endpoint already queued — dedupe
@@ -73,7 +75,7 @@ class WebhookService
 			$wh = $this->webhooks->find((int)$d->getWebhookId());
 			if ($wh === null || (int)$wh->getActive() !== 1) {
 				$d->setStatus('cancelled');
-				$this->deliveries->update($d);
+				$this->updateDelivery($d);
 				continue;
 			}
 			$body = (string)$d->getPayloadJson();
@@ -110,7 +112,7 @@ class WebhookService
 				]);
 			}
 			$d->setAttempt((int)$d->getAttempt() + 1);
-			$this->deliveries->update($d);
+			$this->updateDelivery($d);
 			if ($d->getStatus() === 'failed') {
 				$failed++;
 			}
@@ -157,7 +159,7 @@ class WebhookService
 		$wh->setEventsJson(json_encode($events));
 		$wh->setActive(1);
 		$wh->setCreatedAt($this->timeFactory->getDateTime());
-		return $this->webhooks->insert($wh);
+		return $this->insertEndpoint($wh);
 	}
 
 	/** Rotate the HMAC secret — queued deliveries carry their own snapshot,
@@ -171,7 +173,7 @@ class WebhookService
 			throw new NotFoundException();
 		}
 		$wh->setSecret(bin2hex(random_bytes(24)));
-		$this->webhooks->update($wh);
+		$this->updateEndpoint($wh);
 		return $wh;
 	}
 
@@ -192,5 +194,44 @@ class WebhookService
 			throw new NotFoundException();
 		}
 		return $this->deliveries->findRecent($webhookId);
+	}
+
+	/** Delivery rows keep (webhook_id, event_key) immutable after the dedupe insert. */
+	private function updateDelivery(WebhookDelivery $delivery): void
+	{
+		try {
+			$this->deliveries->update($delivery);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
+	}
+
+	/** Endpoint rows are not natural-keyed; keep the unique boundary explicit for scanner-visible writes. */
+	private function insertEndpoint(Webhook $webhook): Webhook
+	{
+		try {
+			return $this->webhooks->insert($webhook);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
+	}
+
+	/** Endpoint secret rotation is primary-key scoped and cannot adopt another row. */
+	private function updateEndpoint(Webhook $webhook): void
+	{
+		try {
+			$this->webhooks->update($webhook);
+		} catch (\Throwable $e) {
+			if (UniqueConflict::isUniqueConstraintViolation($e)) {
+				throw new ConflictException(Constants::ERR_CONFLICT_STALE, 'The record changed. Reload and retry.');
+			}
+			throw $e;
+		}
 	}
 }

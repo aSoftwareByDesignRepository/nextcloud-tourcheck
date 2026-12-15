@@ -28,6 +28,20 @@ class SiteMemberMapper extends QBMapper
 		}
 	}
 
+	public function findFor(int $siteId, string $uid): ?SiteMember
+	{
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('*')->from($this->getTableName())
+			->where($qb->expr()->eq('site_id', $qb->createNamedParameter($siteId)))
+			->andWhere($qb->expr()->eq('uid', $qb->createNamedParameter($uid)))
+			->setMaxResults(1);
+		try {
+			return $this->findEntity($qb);
+		} catch (DoesNotExistException) {
+			return null;
+		}
+	}
+
 	public function roleFor(int $siteId, string $uid): ?string
 	{
 		$qb = $this->db->getQueryBuilder();
