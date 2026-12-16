@@ -24,13 +24,13 @@ $siteId = (int)($_['siteId'] ?? 0);
 			</div>
 		</header>
 		<main id="tck-main-content" tabindex="-1">
-			<section id="tck-portal-sites" aria-labelledby="tck-portal-sites-title"<?php if ($siteId > 0) { p(' class="tck-hidden"'); } ?>>
+			<section id="tck-portal-sites" aria-labelledby="tck-portal-sites-title" class="<?php p($siteId > 0 ? 'tck-hidden' : ''); ?>">
 				<h2 id="tck-portal-sites-title" class="tck-list-head__title"><?php p($l->t('Your sites')); ?></h2>
 				<ul class="tck-list" id="tck-portal-site-list"></ul>
 				<p class="tck-empty-state__text" id="tck-portal-empty" hidden><?php p($l->t('No sites assigned yet — your service provider will connect them.')); ?></p>
 			</section>
 
-			<div id="tck-portal-detail"<?php if ($siteId === 0) { p(' class="tck-hidden"'); } ?>>
+			<div id="tck-portal-detail" class="<?php p($siteId === 0 ? 'tck-hidden' : ''); ?>">
 				<nav class="tck-breadcrumb" aria-label="<?php p($l->t('Breadcrumb')); ?>">
 					<ol>
 						<li><a href="<?php p(\OCP\Server::get(\OCP\IURLGenerator::class)->linkToRoute('tourcheck.portal.index')); ?>"><?php p($l->t('Site report')); ?></a></li>
