@@ -13,6 +13,7 @@
 $isSystemAdmin = !empty($_['isSystemAdmin']);
 $lastReceipt = is_array($_['transferLastReceipt'] ?? null) ? $_['transferLastReceipt'] : null;
 ?>
+<div class="tck-page-stack">
 <section class="tck-card tck-section" aria-labelledby="tck-xfer-export-h" id="tck-transfer-export-card">
 	<header class="tck-section__header">
 		<div>
@@ -120,6 +121,7 @@ $lastReceipt = is_array($_['transferLastReceipt'] ?? null) ? $_['transferLastRec
 		<div id="tck-transfer-import-status" class="tck-form-row__hint" role="status" aria-live="polite"></div>
 	</form>
 </section>
+</div>
 
 <dialog id="tck-transfer-report" class="tck-dialog tck-transfer-report" aria-labelledby="tck-transfer-report-h">
 	<div class="tck-dialog__body">
