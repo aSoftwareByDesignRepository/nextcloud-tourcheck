@@ -483,7 +483,7 @@ class RoundService
 			throw new ValidationException(Constants::ERR_VALIDATION, 'Invalid ad-hoc round.', $fields);
 		}
 		$now = $this->timeFactory->getDateTime();
-		$start = \DateTime::createFromInterface($startsAt);
+		$start = \DateTime::createFromInterface($startsAt)->setTimezone(new \DateTimeZone('UTC'));
 		$end = (clone $start)->add(new \DateInterval('PT' . $durationMin . 'M'));
 		$this->db->beginTransaction();
 		try {

@@ -249,6 +249,27 @@ final class ImportantFlagMailDigestTest extends TestCase
 		self::assertSame(42, (int)$round->getId());
 	}
 
+	public function testAdhocStoresTimezoneAwareStartAsUtcInstant(): void
+	{
+		[$svc, $cps] = $this->roundService();
+		$cp = new Checkpoint();
+		$cp->setId(9);
+		$cp->setSiteId(1);
+		$cp->setName('Gate');
+		$cp->setActive(1);
+		$cps->method('getAny')->willReturn($cp);
+		$local = (new \DateTimeImmutable('now', new \DateTimeZone('UTC')))
+			->modify('+2 days')->setTime(23, 30)->setTimezone(new \DateTimeZone('America/New_York'));
+		$rounds = $this->mapperOf($svc, 'rounds');
+		$rounds->expects($this->once())->method('insert')->willReturnCallback(function (Round $r) use ($local) {
+			self::assertSame('UTC', $r->getScheduledStart()->getTimezone()->getName());
+			self::assertSame($local->getTimestamp(), $r->getScheduledStart()->getTimestamp());
+			$r->setId(43);
+			return $r;
+		});
+		$svc->createAdhoc(1, \DateTime::createFromImmutable($local), 60, [9]);
+	}
+
 	public function testAdhocClampsDurationToMax(): void
 	{
 		[$svc, $cps] = $this->roundService();

@@ -69,21 +69,33 @@ class ClientPortalService
 		}
 	}
 
-	/**
-	 * Portal overview for one site — aggregates only.
-	 * @return array<string,mixed>
-	 */
-	public function overview(string $clientUid, int $siteId): array
+	/** Granted, active site row for portal reads — ungranted/missing share the uniform 404. */
+	public function scopedSite(string $clientUid, int $siteId): \OCA\TourCheck\Db\Site
 	{
 		$this->assertSiteScope($clientUid, $siteId);
 		$site = $this->sites->find($siteId);
 		if ($site === null || (int)$site->getActive() !== 1) {
 			throw new NotFoundException();
 		}
+		return $site;
+	}
+
+	/**
+	 * Portal overview for one site — aggregates only.
+	 * @return array<string,mixed>
+	 */
+	public function overview(string $clientUid, int $siteId): array
+	{
+		$site = $this->scopedSite($clientUid, $siteId);
 
 		$qb = $this->db->getQueryBuilder();
-		$todayStart = (new \DateTime('today'))->format('Y-m-d H:i:s');
-		$tomorrow = (new \DateTime('tomorrow'))->format('Y-m-d H:i:s');
+		// "Today" is the site's civil day, not the server's — stored UTC bounds.
+		$tzId = trim((string)$site->getTz());
+		$tz = new \DateTimeZone(in_array($tzId, \DateTimeZone::listIdentifiers(), true) ? $tzId : 'Europe/Berlin');
+		$utc = new \DateTimeZone('UTC');
+		$todaySite = (new \DateTimeImmutable('now', $tz))->setTime(0, 0);
+		$todayStart = $todaySite->setTimezone($utc)->format('Y-m-d H:i:s');
+		$tomorrow = $todaySite->modify('+1 day')->setTimezone($utc)->format('Y-m-d H:i:s');
 
 		// rounds today — counts by status, NO worker columns selected
 		$rows = $qb->select('status', $qb->func()->count('id', 'cnt'))

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace OCA\TourCheck\Service;
 
 use OCA\TourCheck\Constants;
+use OCA\TourCheck\Exception\ValidationException;
 use OCP\AppFramework\Utility\ITimeFactory;
 use OCP\IDBConnection;
 
@@ -45,6 +46,72 @@ class KpiService
 	{
 		$this->acl->assertCanViewSite($siteId);
 		return $this->compute($siteId, $from, $to);
+	}
+
+	/**
+	 * Staff KPI date-picker contract: From/To are inclusive calendar dates in
+	 * the site's civil timezone. The query bound itself remains end-exclusive.
+	 * @return array<string,mixed>
+	 */
+	public function forSiteCivilDates(int $siteId, ?string $fromRaw, ?string $toRaw, string $tzId): array
+	{
+		$this->acl->assertCanViewSite($siteId);
+		return $this->computeCivilDates($siteId, $fromRaw, $toRaw, $tzId);
+	}
+
+	/** Portal variant after the client grant has already been proven. @return array<string,mixed> */
+	public function forSiteCivilDatesBypassingStaffAcl(int $siteId, ?string $fromRaw, ?string $toRaw, string $tzId): array
+	{
+		return $this->computeCivilDates($siteId, $fromRaw, $toRaw, $tzId);
+	}
+
+	/**
+	 * Convert inclusive UI calendar dates into UTC storage bounds.
+	 * Empty values keep the existing open-ended default: last 30 days through
+	 * today in the site's own civil timezone.
+	 *
+	 * @return array{from:\DateTimeImmutable,toExclusive:\DateTimeImmutable,periodFrom:string,periodTo:string}
+	 */
+	public function inclusiveCivilRange(?string $fromRaw, ?string $toRaw, string $tzId): array
+	{
+		$tzId = trim($tzId);
+		$tz = new \DateTimeZone(in_array($tzId, \DateTimeZone::listIdentifiers(), true) ? $tzId : 'Europe/Berlin');
+		$now = new \DateTimeImmutable('now', $tz);
+		$fromRaw = trim((string)$fromRaw);
+		$toRaw = trim((string)$toRaw);
+		$fromDate = $fromRaw === '' ? $now->sub(new \DateInterval('P30D')) : $this->parseCivilDate($fromRaw, $tz);
+		$toDate = $toRaw === '' ? $now : $this->parseCivilDate($toRaw, $tz);
+		$fromStart = $fromDate->setTime(0, 0);
+		$toStart = $toDate->setTime(0, 0);
+		if ($toStart < $fromStart || $fromStart->diff($toStart)->days > 400) {
+			throw new ValidationException(Constants::ERR_VALIDATION, 'Invalid date range.', ['range' => 'invalid']);
+		}
+		$toExclusive = $toStart->modify('+1 day');
+		$utc = new \DateTimeZone('UTC');
+		return [
+			'from' => $fromStart->setTimezone($utc),
+			'toExclusive' => $toExclusive->setTimezone($utc),
+			'periodFrom' => $fromStart->format('Y-m-d'),
+			'periodTo' => $toStart->format('Y-m-d'),
+		];
+	}
+
+	/** @return array<string,mixed> */
+	private function computeCivilDates(int $siteId, ?string $fromRaw, ?string $toRaw, string $tzId): array
+	{
+		$range = $this->inclusiveCivilRange($fromRaw, $toRaw, $tzId);
+		$out = $this->compute($siteId, $range['from'], $range['toExclusive']);
+		$out['period_from'] = $range['periodFrom'];
+		$out['period_to'] = $range['periodTo'];
+		return $out;
+	}
+
+	private function parseCivilDate(string $raw, \DateTimeZone $tz): \DateTimeImmutable
+	{
+		if (preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $raw, $m) !== 1 || !checkdate((int)$m[2], (int)$m[3], (int)$m[1])) {
+			throw new ValidationException(Constants::ERR_VALIDATION, 'Invalid date range.', ['range' => 'invalid']);
+		}
+		return new \DateTimeImmutable($raw . ' 00:00:00', $tz);
 	}
 
 	/**

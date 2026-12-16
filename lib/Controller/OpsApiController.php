@@ -462,12 +462,13 @@ class OpsApiController extends Controller
 	public function siteKpis(int $siteId): JSONResponse
 	{
 		try {
-			$from = \DateTime::createFromFormat('Y-m-d', (string)$this->request->getParam('from', '')) ?: new \DateTime('-30 days');
-			$to = \DateTime::createFromFormat('Y-m-d', (string)$this->request->getParam('to', '')) ?: new \DateTime('tomorrow');
-			if ($to < $from || $to->getTimestamp() - $from->getTimestamp() > 400 * 86400) {
-				throw new ValidationException(Constants::ERR_VALIDATION, 'Invalid date range.', ['range' => 'invalid']);
-			}
-			return $this->ok($this->kpis->forSite($siteId, $from, $to));
+			$site = $this->sites->getVisible($siteId);
+			return $this->ok($this->kpis->forSiteCivilDates(
+				$siteId,
+				$this->request->getParam('from', null),
+				$this->request->getParam('to', null),
+				$site->getTz(),
+			));
 		} catch (\Throwable $e) {
 			return $this->fromThrowable($e);
 		}

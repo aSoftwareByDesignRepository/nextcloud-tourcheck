@@ -170,9 +170,13 @@ class PortalController extends Controller
 			// KPIs are site-aggregate — safe for clients. Bypass the staff ACL
 			// by computing them directly (KpiService gates on view-site scope
 			// which a client lacks by design).
-			$from = \DateTime::createFromFormat('Y-m-d', (string)$this->request->getParam('from', '')) ?: new \DateTime('-30 days');
-			$to = \DateTime::createFromFormat('Y-m-d', (string)$this->request->getParam('to', '')) ?: new \DateTime('tomorrow');
-			return $this->ok($this->kpis->forSiteBypassingStaffAcl($siteId, $from, $to));
+			$site = $this->portal->scopedSite($uid, $siteId);
+			return $this->ok($this->kpis->forSiteCivilDatesBypassingStaffAcl(
+				$siteId,
+				$this->request->getParam('from', null),
+				$this->request->getParam('to', null),
+				$site->getTz(),
+			));
 		} catch (\Throwable $e) {
 			return $this->fromThrowable($e);
 		}
