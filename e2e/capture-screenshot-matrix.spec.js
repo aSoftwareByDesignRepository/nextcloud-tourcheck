@@ -130,7 +130,9 @@ function shotName(/** @type {string} */ sid, /** @type {string} */ state, /** @t
 }
 
 function* matrixCells(/** @type {string} */ theme) {
+	const only = new Set((process.env.TCK_MATRIX_SURFACES || '').split(',').map((x) => x.trim()).filter(Boolean))
 	for (const surface of MANIFEST.surfaces) {
+		if (only.size > 0 && !only.has(surface.id)) { continue }
 		for (const state of surface.states) {
 			for (const vp of MANIFEST.viewports) {
 				if (theme === 'dark' && (!surface.dark || vp.name !== 'desktop' || state !== surface.states[0])) { continue }
@@ -261,6 +263,13 @@ test.describe('SCREENSHOT_MATRIX capture', () => {
 					contentSel: surface.settle || '#tck-main-content',
 				})
 				if (state === 'empty') { await applyEmptyState(target, surface.id) }
+				if (surface.id === 'portal') {
+					await expect(target.locator('#tck-portal-sites')).toBeVisible()
+					await expect(target.locator('#tck-portal-detail')).toBeHidden()
+				} else if (surface.id === 'portal-site') {
+					await expect(target.locator('#tck-portal-sites')).toBeHidden()
+					await expect(target.locator('#tck-portal-detail')).toBeVisible()
+				}
 				await target.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))))
 				await shot(target, shotName(surface.id, state, vp.name, theme), vp.height)
 			}
@@ -357,13 +366,21 @@ test.describe('SCREENSHOT_MATRIX capture', () => {
 
 	test.afterAll(async () => {
 		if (!written.length) { return }
-		writeFileSync(join(OUT, '_manifest-ds-chrome.json'), JSON.stringify({
+		// Filtered runs (TCK_MATRIX_SURFACES) refresh their own cells only —
+		// merge over the previous manifest so a partial capture can never
+		// silently shrink recorded coverage. Full runs rewrite every id.
+		const manifestPath = join(OUT, '_manifest-ds-chrome.json')
+		let prior = []
+		try { prior = JSON.parse(readFileSync(manifestPath, 'utf8')).files || [] } catch { /* first run */ }
+		const freshIds = new Set(written.map((f) => f.id))
+		const files = [...prior.filter((f) => !freshIds.has(f.id)), ...written]
+		writeFileSync(manifestPath, JSON.stringify({
 			app: 'tourcheck',
 			lane: 'ds_chrome',
 			captured_at: new Date().toISOString(),
 			manifest: 'nextcloud/apps/tourcheck/e2e/screenshot-matrix.json',
 			spec: 'nextcloud/apps/tourcheck/e2e/capture-screenshot-matrix.spec.js',
-			files: written,
+			files,
 		}, null, 1) + '\n')
 	})
 })

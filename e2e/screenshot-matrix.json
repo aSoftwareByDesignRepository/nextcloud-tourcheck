@@ -25,6 +25,8 @@
 		{ "id": "settings-branding", "path": "/settings/branding", "states": ["current"] },
 		{ "id": "settings-stations", "path": "/settings/stations", "states": ["current"] },
 		{ "id": "settings-license", "path": "/settings/license", "states": ["current"] },
+		{ "id": "settings-transfer", "path": "/settings/transfer", "states": ["current"] },
+		{ "id": "settings-connected-apps", "path": "/settings/connected-apps", "states": ["current"] },
 		{ "id": "settings-feedback", "path": "/settings/feedback", "states": ["current"] },
 		{ "id": "capture", "path": "/capture", "states": ["current"] },
 		{ "id": "kiosk", "path": "/kiosk?station_token={stationToken}", "states": ["current"], "public": true },
