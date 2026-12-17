@@ -487,7 +487,7 @@ Quelque chose coince ou manque ? Ouvrez une GitHub Issue (https://github.com/aSo
 - MySQL ou PostgreSQL
 	]]></description>
 
-	<version>0.1.7</version>
+	<version>0.1.8</version>
 	<licence>agpl</licence>
 	<author mail="info@software-by-design.de" homepage="https://nextcloud.software-by-design.de/">Software by Design GbR</author>
 	<namespace>TourCheck</namespace>
