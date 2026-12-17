@@ -6,18 +6,18 @@
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
 	<id>tourcheck</id>
 	<name>TourCheck</name>
-	<summary>Document security rounds and inspections in your Nextcloud with QR/NFC and kiosk checkpoints, an append-only Wachbuch, and evidence-grade reports</summary>
+	<summary>Security rounds and inspections in Nextcloud: QR/NFC and kiosk checkpoints, append-only Wachbuch, evidence reports.</summary>
 	<summary lang="de">Dokumentieren Sie Rundgänge und Kontrollpunkte mit QR-, NFC- und Kiosk-Erfassung und revisionssicherem Wachbuch</summary>
-	<summary lang="fr">Documentez rondes de sécurité et inspections dans votre Nextcloud, avec points QR/NFC et kiosque, Wachbuch en ajout seulement et rapports à valeur probante.</summary>
-	<summary lang="es">Documente rondas de seguridad e inspecciones en su Nextcloud con puntos de control QR y NFC y de quiosco, un Wachbuch de solo adición y informes con valor probatorio.</summary>
+	<summary lang="fr">Rondes et inspections de sécurité : points QR/NFC et kiosque, Wachbuch en ajout seul, rapports probants.</summary>
+	<summary lang="es">Rondas e inspecciones de seguridad: puntos QR/NFC y quiosco, Wachbuch de solo adición, informes probatorios.</summary>
 	<summary lang="da">Dokumentér runder og kontrolpunkter med QR, NFC og kiosk registrering og en revisionssikker vagtbog</summary>
 	<summary lang="nl">Documenteer rondes en controlepunten met QR-, NFC- en kioskregistratie en een revisieveilig bewakersjournaal.</summary>
-	<summary lang="it">Ronde di sicurezza e ispezioni documentate in Nextcloud con checkpoint QR/NFC e chiosco, Wachbuch in sola aggiunta e rapporti probatori.</summary>
-	<summary lang="pl">Dokumentowanie obchodów ochrony i inspekcji w Nextcloud: punkty kontrolne QR/NFC i kioskowe, tylko dopisywalny Wachbuch oraz raporty o wadze dowodowej.</summary>
-	<summary lang="sv">Dokumentera säkerhetsronder och inspektioner i din Nextcloud, med QR/NFC- och kiosk-kontrollpunkter, en append-only Wachbuch och bevissäkra rapporter.</summary>
-	<summary lang="nb">Dokumenter sikkerhetsrunder og inspeksjoner i din Nextcloud, med QR- og NFC-kontrollpunkter, en Wachbuch som bare kan tilføyes, og bevisverdige rapporter.</summary>
-	<summary lang="pt">Documente rondas de segurança e inspeções no seu Nextcloud, com pontos de controlo QR/NFC e de quiosque, um Wachbuch apenas de adição e relatórios com valor probatório.</summary>
-	<summary lang="tr">Nextcloud'unuzda güvenlik turlarını ve denetimleri QR/NFC kiosk kontrol noktaları, yalnızca ekleme biçiminde Wachbuch ve kanıt düzeyinde raporlarla belgeleyin</summary>
+	<summary lang="it">Ronde e ispezioni di sicurezza: checkpoint QR/NFC e chiosco, Wachbuch in sola aggiunta, rapporti probatori.</summary>
+	<summary lang="pl">Obchody i inspekcje ochrony: punkty QR/NFC i kioskowe, dopisywalny Wachbuch, raporty o wadze dowodowej.</summary>
+	<summary lang="sv">Säkerhetsronder och inspektioner: QR/NFC- och kiosk-kontrollpunkter, append-only Wachbuch, bevissäkra rapporter.</summary>
+	<summary lang="nb">Sikkerhetsrunder og inspeksjoner: QR/NFC- og kiosk-kontrollpunkter, append-only Wachbuch, bevisverdige rapporter.</summary>
+	<summary lang="pt">Rondas e inspeções de segurança: pontos QR/NFC e quiosque, Wachbuch apenas de adição, relatórios probatórios.</summary>
+	<summary lang="tr">Güvenlik turları ve denetimler: QR/NFC kiosk kontrol noktaları, yalnızca ekleme Wachbuch, kanıt düzeyi raporlar.</summary>
 	<summary lang="ru">Документируйте обходы и контрольные точки с фиксацией по QR, NFC и киоску и защищённым от ревизии журналом Wachbuch</summary>
 	<summary lang="zh-hans">在您的 Nextcloud 中记录安保巡逻和检查，用二维码/NFC 和自助终端确认检查点，生成仅追加的值班日志和能当证据的报告</summary>
 	<summary lang="zh-hant">在您的 Nextcloud 以 QR／NFC 與資訊站檢查點記錄安全巡檢與巡查，包含僅附加的 Wachbuch 與證據等級報告。</summary>
