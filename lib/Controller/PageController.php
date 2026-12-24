@@ -566,6 +566,11 @@ class PageController extends Controller
 						'timeLabel' => $e->getServerTs() ? $this->fmt($e->getServerTs()) : '',
 						'what' => $e->getBody(),
 						'actor' => $this->actorName($e->getActorUid()) ?? ($e->getMemberId() !== null ? $this->l->t('member #%d', [(int)$e->getMemberId()]) : '—'),
+						// Raw uid stays searchable even when the display name differs
+						// from the account id ("Atlas Worker" vs tck_atlas) — the
+						// filter must not hide an entry from a manager who looks
+						// the account up by uid. Display column stays name-only.
+						'actorUid' => (string)($e->getActorUid() ?? ''),
 						'method' => $e->getKind(),
 						'flag' => '',
 					];

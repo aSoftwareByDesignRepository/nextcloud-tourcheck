@@ -65,6 +65,11 @@ test.describe('redteam: authorization boundary matrix', () => {
 		expect(scratch.status(), 'scratch site create as admin').toBe(201)
 		const siteId = (await scratch.json()).data.id
 		const scratchId = siteId
+		// Station seats are a licensed, instance-wide resource: a station
+		// left active by a failed run starves every later kiosk/station
+		// fixture on the box ("Station device limit reached"). Hoisted so
+		// the finally below can revoke it whatever the matrix outcome.
+		let stationId = 0
 		try {
 			const seed = async (method, p, data) => {
 				const r = await fire(req, method, api(p), ah, data)
@@ -85,7 +90,7 @@ test.describe('redteam: authorization boundary matrix', () => {
 				site_id: siteId, category: 'damage', severity: 'low', title: 'rt-inc', note: 'n',
 			})).id
 			const stationRes = await seed('POST', `/sites/${siteId}/stations`, { label: 'rt-station' })
-			const stationId = (stationRes.station ?? stationRes).id
+			stationId = (stationRes.station ?? stationRes).id
 			const keyId = (await seed('POST', `/sites/${siteId}/keys`, { label: 'rt-key' })).id
 			const rep = await seed('POST', `/sites/${siteId}/reports`, { period: new Date().toISOString().slice(0, 7), audience: 'internal' })
 			const reportId = (rep.delivery ?? rep).id
@@ -204,6 +209,9 @@ test.describe('redteam: authorization boundary matrix', () => {
 		} finally {
 			await login(page, ADMIN)
 			const ah2 = await hdr(page)
+			if (stationId) {
+				await req.post(api(`/stations/${stationId}/revoke`), { headers: ah2 }).catch(() => {})
+			}
 			await req.delete(api(`/sites/${scratchId}`), { headers: ah2 })
 		}
 	})
@@ -213,11 +221,24 @@ test.describe('redteam: authorization boundary matrix', () => {
 		const ah = await hdr(page)
 		const req = page.context().request
 		const sites = await req.get(api('/sites'), { headers: ah }).then(r => r.json())
-		const siteId = sites.data[0].id
-		const cps = await req.get(api(`/sites/${siteId}/checkpoints`), { headers: ah }).then(r => r.json())
-		const cpId = cps.data[0].id
-		const stations = await req.get(api(`/sites/${siteId}/stations`), { headers: ah }).then(r => r.json())
-		const stationId = stations.data[0].id
+		// Never assume the FIRST site carries checkpoints + a station: the
+		// shared box is mutable and sites[0] routinely has neither (a failed
+		// probe run may also have archived the one that used to). Pick the
+		// first site that satisfies the test's real preconditions instead.
+		let siteId = 0
+		let cpId = 0
+		let stationId = 0
+		for (const s of sites.data ?? []) {
+			const cps = await req.get(api(`/sites/${s.id}/checkpoints`), { headers: ah }).then(r => r.json())
+			const stations = await req.get(api(`/sites/${s.id}/stations`), { headers: ah }).then(r => r.json())
+			if ((cps.data ?? []).length > 0 && (stations.data ?? []).length > 0) {
+				siteId = s.id
+				cpId = cps.data[0].id
+				stationId = stations.data[0].id
+				break
+			}
+		}
+		expect(siteId, 'a visible site with a checkpoint and a station must exist').toBeTruthy()
 		// Seed evidence objects for the new-surface legs (F1/F3/F5).
 		const inc = await req.post(api('/incidents'), {
 			headers: ah, data: JSON.stringify({ title: 'rt-inc', site_id: siteId, category: 'other', severity: 'low', important: true }),

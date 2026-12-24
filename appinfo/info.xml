@@ -21,6 +21,7 @@
 	<summary lang="ru">Документируйте обходы и контрольные точки с фиксацией по QR, NFC и киоску и защищённым от ревизии журналом Wachbuch</summary>
 	<summary lang="zh-hans">在您的 Nextcloud 中记录安保巡逻和检查，用二维码/NFC 和自助终端确认检查点，生成仅追加的值班日志和能当证据的报告</summary>
 	<summary lang="zh-hant">在您的 Nextcloud 以 QR／NFC 與資訊站檢查點記錄安全巡檢與巡查，包含僅附加的 Wachbuch 與證據等級報告。</summary>
+	<summary lang="pt-br">Rondas e inspeções de segurança no Nextcloud: QR/NFC e quiosque, Wachbuch só de adição, relatórios com valor probatório</summary>
 	<description><![CDATA[
 # Document rounds, checkpoints and proof of service on your own Nextcloud
 
@@ -486,6 +487,35 @@ Quelque chose coince ou manque ? Ouvrez une GitHub Issue (https://github.com/aSo
 - PHP 8.2 à 8.5
 - MySQL ou PostgreSQL
 	]]></description>
+	<description lang="pt-br"><![CDATA[# Registre rondas, pontos de controle e prova de serviço no seu próprio Nextcloud
+
+Documente patrulhas de segurança, rondas em instalações e inspeções no seu próprio Nextcloud, com pontos de controle por QR/NFC, confirmação em quiosque para estações compartilhadas, atestação do supervisor, um Wachbuch somente de adição encadeado por hash com ancoragem externa de carimbo de tempo RFC 3161, relatórios de SLA e pacotes de evidência com um clique.
+
+## Destaques
+
+- **Pontos de controle que não dá para falsificar**: leituras de QR/NFC e a confirmação no quiosque fixam lugar e hora
+- **Planeje as rondas**: percorra os pontos de controle de cada local na ordem. Vencidos, ativos, perdidos e concluídos aparecem de relance.
+- **Mantenha um Wachbuch que aguenta**: um diário somente de adição, encadeado por hash, com ancoragem de carimbo de tempo RFC 3161
+- **Tenha o trabalho atestado por um supervisor**: dupla conferência onde o contrato exige
+- **Relate o serviço e monte as cobranças**: relatórios de SLA e pacotes de evidência com um clique para os clientes
+- **Proteja a privacidade desde o projeto**: o GPS só é usado por opção em cada local, de forma visível, com exclusão automática e sem rastreamento oculto
+
+## Limites claros
+
+- Não é uma ferramenta de escala nem de turnos. Cobre rondas, não turnos.
+- Não é um conjunto de controle de ponto. Registra prova de presença apenas nos pontos de controle.
+
+Use o aplicativo web gratuitamente. Não há taxa de licença (AGPL). Licencie os aplicativos nativos de celular e terminal à parte, nos modos de trabalhador e de estação. O aplicativo web nunca fica bloqueado.
+
+## Comentários são bem-vindos
+
+Algo áspero ou faltando? Abra uma Issue no GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-tourcheck/issues) ou escreva para info@software-by-design.de.
+
+## Requisitos
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL ou PostgreSQL]]></description>
 
 	<version>0.1.9</version>
 	<licence>agpl</licence>
@@ -503,20 +533,11 @@ Quelque chose coince ou manque ? Ouvrez une GitHub Issue (https://github.com/aSo
 	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-tourcheck/main/screenshots/appstore/05.png</screenshot>
 	<screenshot>https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-tourcheck/main/screenshots/appstore/06.png</screenshot>
 	<dependencies>
-		<nextcloud min-version="32" max-version="35"/>
 		<php min-version="8.2" max-version="8.5"/>
 		<database>pgsql</database>
 		<database>mysql</database>
-	</dependencies>
-	<commands>
-		<command>OCA\TourCheck\Command\UpgradeBackupCommand</command>
-		<command>OCA\TourCheck\Command\VerifyChainCommand</command>
-		<command>OCA\TourCheck\Command\ReanchorCommand</command>
-		<command>OCA\TourCheck\Command\PurgeCommand</command>
-		<command>OCA\TourCheck\Command\ConfigExportCommand</command>
-		<command>OCA\TourCheck\Command\ConfigImportCommand</command>
-		<command>OCA\TourCheck\Command\ConfigReconcileCommand</command>
-	</commands>
+	<nextcloud min-version="32" max-version="35"/>
+		</dependencies>
 	<background-jobs>
 		<job>OCA\TourCheck\Cron\GenerateOccurrencesJob</job>
 		<job>OCA\TourCheck\Cron\MissedDetectionJob</job>
@@ -531,12 +552,6 @@ Quelque chose coince ou manque ? Ouvrez une GitHub Issue (https://github.com/aSo
 		<job>OCA\TourCheck\Cron\ImportantDigestJob</job>
 	</background-jobs>
 	<repair-steps>
-		<install>
-			<step>OCA\TourCheck\Repair\EnsureTourCheckSchema</step>
-			<step>OCA\TourCheck\Repair\EnsureGroups</step>
-			<step>OCA\TourCheck\Repair\EnsureTemplates</step>
-			<step>OCA\TourCheck\Repair\EnsureCronJobs</step>
-		</install>
 		<pre-migration>
 			<step>OCA\TourCheck\Repair\VerifyDeployedTree</step>
 			<step>OCA\TourCheck\Repair\BackupBeforeUpdate</step>
@@ -547,17 +562,26 @@ Quelque chose coince ou manque ? Ouvrez une GitHub Issue (https://github.com/aSo
 			<step>OCA\TourCheck\Repair\EnsureGroups</step>
 			<step>OCA\TourCheck\Repair\EnsureCronJobs</step>
 		</post-migration>
+		<install>
+			<step>OCA\TourCheck\Repair\EnsureTourCheckSchema</step>
+			<step>OCA\TourCheck\Repair\EnsureGroups</step>
+			<step>OCA\TourCheck\Repair\EnsureTemplates</step>
+			<step>OCA\TourCheck\Repair\EnsureCronJobs</step>
+		</install>
 		<uninstall>
 			<step>OCA\TourCheck\Repair\UninstallDropTables</step>
 		</uninstall>
 	</repair-steps>
+	<commands>
+		<command>OCA\TourCheck\Command\UpgradeBackupCommand</command>
+		<command>OCA\TourCheck\Command\VerifyChainCommand</command>
+		<command>OCA\TourCheck\Command\ReanchorCommand</command>
+		<command>OCA\TourCheck\Command\PurgeCommand</command>
+		<command>OCA\TourCheck\Command\ConfigExportCommand</command>
+		<command>OCA\TourCheck\Command\ConfigImportCommand</command>
+		<command>OCA\TourCheck\Command\ConfigReconcileCommand</command>
+	</commands>
 	<!-- No <navigation> here: the menu entry is registered conditionally via
 	     NavGate (hasAppAccess) — a static entry would advertise the app to
 	     excluded users when access_mode=restricted. -->
-	<release>
-		<databases>
-			<database>mysql</database>
-			<database>pgsql</database>
-		</databases>
-	</release>
-</info>
+	</info>

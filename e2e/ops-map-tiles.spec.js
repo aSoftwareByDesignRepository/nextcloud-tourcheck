@@ -102,26 +102,51 @@ test.describe('ops map tiles', () => {
 			tile_url: 'https://tiles.example.com/{z}/{x}/{y}.png',
 		})
 		await page.route('https://tiles.example.com/**', (route) => route.abort('failed'))
+		// Geometry proof must not depend on whatever the shared box happens to
+		// contain: seed one perimeter geofence on the page's default site (the
+		// overlay pane only exists when something is drawn), remove it after.
 		await gotoApp(page, OPS)
-		// several failed tiles → layer dropped, schematic takes over, user told why
-		await expect(page.locator('#tck-map')).toHaveClass(/tck-map--schematic/, { timeout: 15_000 })
-		await expect(page.locator('#tck-map-schematic')).toBeVisible()
-		await expect(page.locator('img.leaflet-tile')).toHaveCount(0)
-		// geometry still renders on the grid — the surface is not dead
-		await expect(page.locator('.leaflet-overlay-pane svg')).toBeAttached()
+		const sel = page.locator('#tck-site-select')
+		const siteId = (await sel.count()) ? Number(await sel.inputValue()) : 0
+		let geofenceId = 0
+		if (siteId) {
+			const gf = await apiFetch(page, 'POST', `/api/sites/${siteId}/geofences`, {
+				kind: 'perimeter', shape: 'circle', center_lat: 52.52, center_lon: 13.405, radius_m: 50,
+			})
+			geofenceId = Number(gf?.data?.id ?? 0)
+		}
+		try {
+			await gotoApp(page, OPS)
+			// several failed tiles → layer dropped, schematic takes over, user told why
+			await expect(page.locator('#tck-map')).toHaveClass(/tck-map--schematic/, { timeout: 15_000 })
+			await expect(page.locator('#tck-map-schematic')).toBeVisible()
+			await expect(page.locator('img.leaflet-tile')).toHaveCount(0)
+			// geometry still renders on the grid — the surface is not dead
+			await expect(page.locator('.leaflet-overlay-pane svg')).toBeAttached()
+		} finally {
+			if (geofenceId) {
+				await apiFetch(page, 'DELETE', `/api/geofences/${geofenceId}`).catch(() => {})
+			}
+		}
 	})
 
 	test('tiles survive a site switch; deep link preselects the site', async ({ page }) => {
 		await setTiles(page, { tile_provider: 'osm' })
 		await stubTiles(page, 'https://tile.openstreetmap.org')
-		await gotoApp(page, `${OPS}/1408`)
+		// Never pin a hardcoded site id: the shared box is mutable and 1408
+		// may be gone. Read the real options the page offers.
+		await gotoApp(page, OPS)
 		const sel = page.locator('#tck-site-select')
-		if (await sel.count()) {
-			await expect(sel).toHaveValue('1408')
+		const values = (await sel.count())
+			? await sel.locator('option').evaluateAll((os) => os.map((o) => o.value))
+			: []
+		if (values.length) {
+			await gotoApp(page, `${OPS}/${values[0]}`)
+			await expect(sel).toHaveValue(values[0])
 		}
 		await expectTilesLoaded(page)
-		if (await sel.count()) {
-			await sel.selectOption('1')
+		if (values.length > 1) {
+			await sel.selectOption(values[1])
 			await expectTilesLoaded(page)
 			// same template → one layer reused, never stacked
 			await expect(page.locator('.leaflet-tile-pane .leaflet-layer')).toHaveCount(1)

@@ -34,31 +34,44 @@ async function seedKioskStation(page, apiHeaders, pin) {
 	})
 	expect(mkSite.ok(), 'seed kiosk site').toBeTruthy()
 	const siteId = (await mkSite.json()).data.id
-	const mkCp = await page.request.post(`/index.php/apps/tourcheck/api/sites/${siteId}/checkpoints`, {
-		headers: apiHeaders,
-		data: { name: `ux-cp-${mark}` },
-	})
-	expect(mkCp.ok(), 'seed kiosk checkpoint').toBeTruthy()
-	const cpId = (await mkCp.json()).data.checkpoint.id
-	const mk = await page.request.post(`/index.php/apps/tourcheck/api/sites/${siteId}/stations`, {
-		headers: apiHeaders,
-		data: { label: mark },
-	})
-	expect(mk.ok(), 'seed kiosk station').toBeTruthy()
-	const st = (await mk.json()).data
-	// kiosk/confirm counts against the station's BOUND checkpoint — an
-	// unbound station can never reach the confirm stage.
-	const bind = await page.request.post(`/index.php/apps/tourcheck/api/stations/${st.station.id}/checkpoint`, {
-		headers: apiHeaders,
-		data: { site_id: siteId, checkpoint_id: cpId },
-	})
-	expect(bind.ok(), 'bind station checkpoint').toBeTruthy()
-	const up = await page.request.put(`/index.php/apps/tourcheck/api/stations/${st.station.id}/members`, {
-		headers: apiHeaders,
-		data: { display_name: 'Atlas Wache', pin },
-	})
-	expect(up.ok(), 'seed member PIN').toBeTruthy()
-	return { siteId, stationId: st.station.id, secret: st.secret, memberId: (await up.json()).data.id }
+	let stationId = 0
+	try {
+		const mkCp = await page.request.post(`/index.php/apps/tourcheck/api/sites/${siteId}/checkpoints`, {
+			headers: apiHeaders,
+			data: { name: `ux-cp-${mark}` },
+		})
+		expect(mkCp.ok(), 'seed kiosk checkpoint').toBeTruthy()
+		const cpId = (await mkCp.json()).data.checkpoint.id
+		const mk = await page.request.post(`/index.php/apps/tourcheck/api/sites/${siteId}/stations`, {
+			headers: apiHeaders,
+			data: { label: mark },
+		})
+		expect(mk.ok(), 'seed kiosk station').toBeTruthy()
+		const st = (await mk.json()).data
+		stationId = st.station.id
+		// kiosk/confirm counts against the station's BOUND checkpoint — an
+		// unbound station can never reach the confirm stage.
+		const bind = await page.request.post(`/index.php/apps/tourcheck/api/stations/${stationId}/checkpoint`, {
+			headers: apiHeaders,
+			data: { site_id: siteId, checkpoint_id: cpId },
+		})
+		expect(bind.ok(), 'bind station checkpoint').toBeTruthy()
+		const up = await page.request.put(`/index.php/apps/tourcheck/api/stations/${stationId}/members`, {
+			headers: apiHeaders,
+			data: { display_name: 'Atlas Wache', pin },
+		})
+		expect(up.ok(), 'seed member PIN').toBeTruthy()
+		return { siteId, stationId, secret: st.secret, memberId: (await up.json()).data.id }
+	} catch (err) {
+		// A failed seed must not leak a licensed station seat or an active
+		// fixture site into the shared box (the 2026-12-23 full run left
+		// three kiosk sites behind). Best-effort cleanup, then surface it.
+		if (stationId) {
+			await page.request.post(`/index.php/apps/tourcheck/api/stations/${stationId}/revoke`, { headers: apiHeaders }).catch(() => {})
+		}
+		await page.request.delete(`/index.php/apps/tourcheck/api/sites/${siteId}`, { headers: apiHeaders }).catch(() => {})
+		throw err
+	}
 }
 
 async function revokeKioskStation(page, apiHeaders, stn) {
@@ -203,30 +216,43 @@ test('kiosk a11y: member grid + signature stage pass axe (public surface)', asyn
 })
 
 test('schedule toggle: a live schedule can be silenced — no orphan dead end', async ({ page }) => {
-	// Site 1 exists on the seeded box and tck_atlas manages it.
+	// Self-seed the site: "site 1 exists on the seeded box" is a shared-row
+	// race (a sibling lane's cleanup can hard-delete it), same rationale as
+	// seedKioskStation above. The fixture site is archived in `finally`.
 	await page.goto('/index.php/apps/tourcheck/dashboard', { waitUntil: 'domcontentloaded' })
 	const token = await page.evaluate(() => window.OC?.requestToken || '')
 	const apiHeaders = { requesttoken: token, 'OCS-APIREQUEST': 'true', 'Content-Type': 'application/json' }
 
-	const recipient = `e2e-sched-${Date.now()}@example.invalid`
-	const mk = await page.request.put('/index.php/apps/tourcheck/api/sites/1/report-schedules', {
+	const mkSite = await page.request.post('/index.php/apps/tourcheck/api/sites', {
 		headers: apiHeaders,
-		data: { cadence: 'weekly', recipient, audience: 'internal', active: true },
+		data: { name: `tck-atlas-sched-${Date.now()}`, tz: 'Europe/Berlin' },
 	})
-	expect(mk.ok(), 'seed schedule').toBeTruthy()
+	expect(mkSite.ok(), 'seed schedule site').toBeTruthy()
+	const siteId = (await mkSite.json()).data.id
 
-	await page.goto('/index.php/apps/tourcheck/reports?site=1', { waitUntil: 'domcontentloaded' })
-	const row = page.locator('li.tck-list__row', { hasText: recipient })
-	const toggle = row.locator('[data-tck-toggle-sched]')
-	// data-active carries the state — the label is locale-dependent.
-	await expect(toggle).toHaveAttribute('data-active', '1')
+	try {
+		const recipient = `e2e-sched-${Date.now()}@example.invalid`
+		const mk = await page.request.put(`/index.php/apps/tourcheck/api/sites/${siteId}/report-schedules`, {
+			headers: apiHeaders,
+			data: { cadence: 'weekly', recipient, audience: 'internal', active: true },
+		})
+		expect(mk.ok(), 'seed schedule').toBeTruthy()
 
-	await Promise.all([
-		page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
-		toggle.click(),
-	])
-	const rowAfter = page.locator('li.tck-list__row', { hasText: recipient })
-	await expect(rowAfter.locator('[data-tck-toggle-sched]')).toHaveAttribute('data-active', '0')
+		await page.goto(`/index.php/apps/tourcheck/reports?site=${siteId}`, { waitUntil: 'domcontentloaded' })
+		const row = page.locator('li.tck-list__row', { hasText: recipient })
+		const toggle = row.locator('[data-tck-toggle-sched]')
+		// data-active carries the state — the label is locale-dependent.
+		await expect(toggle).toHaveAttribute('data-active', '1')
+
+		await Promise.all([
+			page.waitForNavigation({ waitUntil: 'domcontentloaded' }),
+			toggle.click(),
+		])
+		const rowAfter = page.locator('li.tck-list__row', { hasText: recipient })
+		await expect(rowAfter.locator('[data-tck-toggle-sched]')).toHaveAttribute('data-active', '0')
+	} finally {
+		await page.request.delete(`/index.php/apps/tourcheck/api/sites/${siteId}`, { headers: apiHeaders }).catch(() => {})
+	}
 })
 
 test('cron banner: healthy cron shows no false warning, and the surface exists', async ({ page }) => {

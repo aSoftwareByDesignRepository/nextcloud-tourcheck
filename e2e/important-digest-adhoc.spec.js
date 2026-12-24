@@ -234,8 +234,14 @@ test('F5: naive datetime-local is interpreted in the site timezone', async ({ pa
 	})
 	expect(res.success, `naive-tz create failed: ${JSON.stringify(res)}`).toBe(true)
 	const stored = String(res.data.scheduledStart ?? res.data.scheduled_start ?? '')
-	expect(stored).toContain('2030-01-15T09:00')
-	expect(stored).toMatch(/\+01:00/)
+	// API timestamps serialize as UTC (Round::jsonSerialize ATOM on the
+	// UTC-normalised value, 957e564) — asserting the offset string would pin
+	// a representation, not the behaviour. The contract is the INSTANT:
+	// naive 09:00 site-local (Europe/Berlin, CET) == 08:00Z, and rendering it
+	// back in the site timezone must read 09:00.
+	const instant = new Date(stored)
+	expect(instant.toISOString()).toBe('2030-01-15T08:00:00.000Z')
+	expect(instant.toLocaleString('sv-SE', { timeZone: 'Europe/Berlin' })).toContain('2030-01-15 09:00')
 })
 
 test('F5: site page exposes the one-off round composer', async ({ page }) => {

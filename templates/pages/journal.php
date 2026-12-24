@@ -91,7 +91,7 @@ foreach ($entries as $e) {
 					<?php foreach ($entries as $e): ?>
 						<tr<?php if (!empty($e['flag'])) p(' class="tck-row--flag"'); ?>
 							data-method="<?php p((string)$e['method']); ?>"
-							data-search="<?php p(strtolower((string)$e['what'] . ' ' . (string)$e['actor'] . ' ' . (string)$e['timeLabel'])); ?>">
+							data-search="<?php p(strtolower((string)$e['what'] . ' ' . (string)$e['actor'] . ' ' . (string)$e['actorUid'] . ' ' . (string)$e['timeLabel'])); ?>">
 							<td data-cell="<?php p($l->t('Time')); ?>"><?php p((string)$e['timeLabel']); ?></td>
 							<td data-cell="<?php p($l->t('What')); ?>"><?php p((string)$e['what']); ?></td>
 							<td data-cell="<?php p($l->t('Who')); ?>"><?php p((string)$e['actor']); ?></td>
