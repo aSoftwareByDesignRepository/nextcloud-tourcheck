@@ -1,0 +1,5653 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Call to an undefined method Psr\\Container\\ContainerInterface\:\:query\(\)\.$#'
+			identifier: method.notFound
+			count: 42
+			path: lib/AppInfo/Application.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Anchor\:\:getSeq\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Command/ReanchorCommand.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\ConfigTransfer\\TransferHooks\:\:decodeDoor\(\) has parameter \$kv with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/ConfigTransfer/TransferHooks.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<string\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/ConfigTransfer/TransferHooks.php
+
+		-
+			message: '#^Call to method getTable\(\) on an unknown class Doctrine\\DBAL\\Schema\\Schema\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Call to method hasTable\(\) on an unknown class Doctrine\\DBAL\\Schema\\Schema\.$#'
+			identifier: class.notFound
+			count: 2
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\ConfigTransfer\\TransferService\:\:planRow\(\) has parameter \$bundleTables with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Property OCA\\TourCheck\\ConfigTransfer\\TransferService\:\:\$schemaCache has unknown class Doctrine\\DBAL\\Schema\\Schema as its type\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:getPeriod\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getTz\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteMember\:\:getUid\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\ApiController\:\:bodyBool\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\ApiController\:\:fail\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\ApiController\:\:fail\(\) has parameter \$headers with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\ApiController\:\:optionalString\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\ApiController\:\:revisionPrecondition\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\ApiController\:\:wireFields\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\ApiController\:\:withNames\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#1 \$filePath of class OCP\\AppFramework\\Http\\StreamResponse constructor expects resource\|string, resource\|false given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#1 \$stream of function fwrite expects resource, resource\|false given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Parameter \#1 \$stream of function rewind expects resource, resource\|false given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Controller/ApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getRoundId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CaptureController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CaptureController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/CaptureController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Controller/CaptureController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CaptureController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/CaptureController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Controller/CaptureController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\CaptureController\:\:bodyBool\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/CaptureController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\CaptureController\:\:fail\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/CaptureController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\CaptureController\:\:fail\(\) has parameter \$headers with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/CaptureController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\CaptureController\:\:optionalString\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/CaptureController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\CaptureController\:\:revisionPrecondition\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/CaptureController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\CaptureController\:\:signalSiteId\(\) has parameter \$active with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/CaptureController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\CaptureController\:\:wireFields\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/CaptureController.php
+
+		-
+			message: '#^Offset ''mismatch'' on array\{event\: OCA\\TourCheck\\Db\\CheckEvent, replayed\: bool, attached\: bool, progress\: array\{done\: int, total\: int\}\|null\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/CaptureController.php
+
+		-
+			message: '#^Parameter \#5 \$site of method OCA\\TourCheck\\Service\\NotificationService\:\:notifySite\(\) expects OCA\\TourCheck\\Db\\Site, OCA\\TourCheck\\Db\\Site\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/CaptureController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getCpKind\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getGeoLat\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getGeoLon\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getGeoRadius\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getMinDwellS\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getProfileJson\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckpointToken\:\:getKind\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getAdhoc\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getCompletedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getPlanId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getScheduledStart\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 9
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getStartedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getWindowEnd\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getCheckpointId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getDue\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getEarliest\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getLatest\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getNameSnap\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getProfileJson\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getAddress\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getBriefing\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getLivePosition\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:getLabel\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\StationMember\:\:getDisplayName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:getCheckinIntervalMin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\CompanionController\:\:bodyBool\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\CompanionController\:\:fail\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\CompanionController\:\:fail\(\) has parameter \$headers with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\CompanionController\:\:optionalString\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\CompanionController\:\:revisionPrecondition\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\CompanionController\:\:wireFields\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Offset ''mismatch'' on array\{event\: OCA\\TourCheck\\Db\\CheckEvent, replayed\: bool, attached\: bool, progress\: array\{done\: int, total\: int\}\|null\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 3
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Parameter \#1 \$in of method OCA\\TourCheck\\Service\\EventService\:\:ingest\(\) expects array\{token\: string, client_event_id\: string, client_ts\?\: string\|null, values\?\: array\|null, photo_fileid\?\: int\|null, note\?\: string\|null, round_id\?\: int\|null, auto_incident\?\: bool\|null, \.\.\.\}, array\{_checkpoint\: OCA\\TourCheck\\Db\\Checkpoint, client_event_id\: non\-empty\-string, client_ts\: mixed, method\: ''station'', actor_uid\: null, station_member_id\: int, station_id\: int, round_id\: int\|null, \.\.\.\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Parameter \#1 \$in of method OCA\\TourCheck\\Service\\EventService\:\:ingest\(\) expects array\{token\: string, client_event_id\: string, client_ts\?\: string\|null, values\?\: array\|null, photo_fileid\?\: int\|null, note\?\: string\|null, round_id\?\: int\|null, auto_incident\?\: bool\|null, \.\.\.\}, array\{_checkpoint\: OCA\\TourCheck\\Db\\Checkpoint, client_event_id\: string, client_ts\: mixed, method\: ''attested''\|''ble''\|''gps'', attestation_reason\: ''geo_nofix_photo…''\|null, actor_uid\: string, geo\: mixed, beacon_uuid\: mixed, \.\.\.\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/CompanionController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/KioskController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:getLabel\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/KioskController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\StationMember\:\:getDisplayName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/KioskController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\KioskController\:\:bodyBool\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/KioskController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\KioskController\:\:fail\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/KioskController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\KioskController\:\:fail\(\) has parameter \$headers with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/KioskController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\KioskController\:\:optionalString\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/KioskController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\KioskController\:\:revisionPrecondition\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/KioskController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\KioskController\:\:wireFields\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/KioskController.php
+
+		-
+			message: '#^Parameter \#1 \$in of method OCA\\TourCheck\\Service\\EventService\:\:ingest\(\) expects array\{token\: string, client_event_id\: string, client_ts\?\: string\|null, values\?\: array\|null, photo_fileid\?\: int\|null, note\?\: string\|null, round_id\?\: int\|null, auto_incident\?\: bool\|null, \.\.\.\}, array\{client_event_id\: non\-falsy\-string, method\: ''station'', actor_uid\: null, station_member_id\: int, station_id\: int, _checkpoint\: OCA\\TourCheck\\Db\\Checkpoint, round_id\: int\|null, signature_fileid\: int\|null\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/KioskController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionEvent\:\:getAccuracyM\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/OpsApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionEvent\:\:getClientTs\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/OpsApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionEvent\:\:getLat\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/OpsApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionEvent\:\:getLon\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/OpsApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionEvent\:\:getServerReceivedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/OpsApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/OpsApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getTz\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/OpsApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Webhook\:\:getSecret\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/OpsApiController.php
+
+		-
+			message: '#^Cannot call method getLivePosition\(\) on OCA\\TourCheck\\Db\\Site\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/OpsApiController.php
+
+		-
+			message: '#^Cannot call method getName\(\) on OCA\\TourCheck\\Db\\Site\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/OpsApiController.php
+
+		-
+			message: '#^Cannot call method getTz\(\) on OCA\\TourCheck\\Db\\Site\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/OpsApiController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\OpsApiController\:\:bodyBool\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/OpsApiController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\OpsApiController\:\:fail\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/OpsApiController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\OpsApiController\:\:fail\(\) has parameter \$headers with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/OpsApiController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\OpsApiController\:\:optionalString\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/OpsApiController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\OpsApiController\:\:revisionPrecondition\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/OpsApiController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\OpsApiController\:\:wireFields\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/OpsApiController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\OpsApiController\:\:withNames\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/OpsApiController.php
+
+		-
+			message: '#^Parameter \#7 \$polygon of method OCA\\TourCheck\\Service\\GeofenceService\:\:create\(\) expects list\<array\{float, float\}\>\|null, array\<mixed, mixed\>\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/OpsApiController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getInstructions\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getImportant\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getNote\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getRevision\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getSeverity\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getTitle\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getWoRef\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:getActorUid\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:getBody\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:getKind\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:getMemberId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:getServerTs\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LiveLink\:\:getCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LiveLink\:\:getExpiresAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LiveLink\:\:getLabel\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LiveLink\:\:getRevokedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionEvent\:\:getAccuracyM\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionEvent\:\:getActorUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionEvent\:\:getLat\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionEvent\:\:getLon\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionEvent\:\:getServerReceivedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:getAudience\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:getClientVisible\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:getCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:getKind\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:getPeriod\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportSched\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportSched\:\:getCadence\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportSched\:\:getRecipient\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getScheduledStart\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getSkipReason\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getWindowEnd\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getCheckpointId\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getEventId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteMember\:\:getRole\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteMember\:\:getUid\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:getCheckinIntervalMin\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:getRecurrenceJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:getRevision\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Cannot call method addAllowedImageDomain\(\) on OCP\\AppFramework\\Http\\EmptyContentSecurityPolicy\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\PageController\:\:fmt\(\) should return string but returns int\|string\|false\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\PageController\:\:shell\(\) has parameter \$params with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Parameter \#1 \$siteIds of method OCA\\TourCheck\\Service\\RoundService\:\:inWindow\(\) expects list\<int\>, array\<int\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Parameter \#2 \$parameters of method OCP\\IL10N\:\:t\(\) expects array\|string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Parameter \#2 \$parameters of method OCP\\IL10N\:\:t\(\) expects array\|string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Variable \$stationRows on left side of \?\? always exists and is not nullable\.$#'
+			identifier: nullCoalesce.variable
+			count: 1
+			path: lib/Controller/PageController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:getPeriod\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PortalController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getTz\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Controller/PortalController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\PortalController\:\:bodyBool\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/PortalController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\PortalController\:\:fail\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/PortalController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\PortalController\:\:fail\(\) has parameter \$headers with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/PortalController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\PortalController\:\:optionalString\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/PortalController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\PortalController\:\:revisionPrecondition\(\) has parameter \$body with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/PortalController.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Controller\\PortalController\:\:wireFields\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Controller/PortalController.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Cron/AnchorSenderJob.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getCategory\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Cron/ImportantDigestJob.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Cron/ImportantDigestJob.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getCreatedBy\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Cron/ImportantDigestJob.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getSeverity\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Cron/ImportantDigestJob.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getTitle\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Cron/ImportantDigestJob.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Cron/ImportantDigestJob.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Cron/ImportantDigestJob.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Cron\\ImportantDigestJob\:\:mailDigest\(\) has parameter \$entries with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Cron/ImportantDigestJob.php
+
+		-
+			message: '#^Parameter \#2 \$incidents of method OCA\\TourCheck\\Cron\\ImportantDigestJob\:\:mailDigest\(\) expects list\<OCA\\TourCheck\\Db\\Incident\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Cron/ImportantDigestJob.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Cron/ReportScheduleJob.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportSched\:\:getCadence\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Cron/ReportScheduleJob.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportSched\:\:getLastPeriod\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Cron/ReportScheduleJob.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportSched\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Cron/ReportScheduleJob.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportSched\:\:setLastPeriod\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Cron/ReportScheduleJob.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getSeverity\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Dashboard/TourCheckWidget.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getTitle\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Dashboard/TourCheckWidget.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Dashboard/TourCheckWidget.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Dashboard/TourCheckWidget.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getWindowEnd\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Dashboard/TourCheckWidget.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Dashboard/TourCheckWidget.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Db\\CheckpointTokenMapper\:\:findActiveForCheckpoints\(\) has parameter \$checkpointIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/CheckpointTokenMapper.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Db\\Logbook\:\:setAckedBy\(\) has parameter \$uids with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/Logbook.php
+
+		-
+			message: '#^Property OCA\\TourCheck\\Db\\Logbook\:\:\$ackedBy \(list\<string\>\) does not accept array\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: lib/Db/Logbook.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Db\\RoundMapper\:\:countFinishedSince\(\) has parameter \$siteIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/RoundMapper.php
+
+		-
+			message: '#^Call to an undefined method object\:\:getTable\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Db/SchemaProbe.php
+
+		-
+			message: '#^Call to an undefined method object\:\:hasTable\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Db/SchemaProbe.php
+
+		-
+			message: '#^Instantiated class OC\\DB\\SchemaWrapper not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Db/SchemaProbe.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getActorUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Integration/ArbeitszeitStampPushService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getClientTs\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Integration/ArbeitszeitStampPushService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getRoundId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Integration/ArbeitszeitStampPushService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getServerReceivedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Integration/ArbeitszeitStampPushService.php
+
+		-
+			message: '#^Call to method shiftsForRound\(\) on an unknown class OCA\\DutyCheck\\Public\\ShiftRoundLinkReadFacade\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Integration/DutyShiftLinkService.php
+
+		-
+			message: '#^Class OCA\\DutyCheck\\Public\\ShiftRoundLinkReadFacade not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Integration/DutyShiftLinkService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Integration\\DutyShiftLinkService\:\:shiftsForRound\(\) should return list\<array\{assignmentId\: int, periodId\: int, employeeId\: int, workDate\: string, startTime\: string, endTime\: string\}\> but returns array\<mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Integration/DutyShiftLinkService.php
+
+		-
+			message: '#^Call to method todayBookingFor\(\) on an unknown class OCA\\MobilityCheck\\Public\\TodayBookingReadFacade\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Integration/PoolVehicleService.php
+
+		-
+			message: '#^Class OCA\\MobilityCheck\\Public\\TodayBookingReadFacade not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Integration/PoolVehicleService.php
+
+		-
+			message: '#^Parameter \#1 \$payload of static method OCA\\TourCheck\\License\\Tck2Codec\:\:canonicalJson\(\) expects array\<string, mixed\>, array\<string, mixed\>\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/License/Tck2Codec.php
+
+		-
+			message: '#^Parameter \#1 \$payload of static method OCA\\TourCheck\\License\\Tck2Codec\:\:isExpired\(\) expects array\<string, mixed\>, array\<string, mixed\>\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/License/Tck2Codec.php
+
+		-
+			message: '#^Parameter \#1 \$payload of static method OCA\\TourCheck\\License\\Tck2Codec\:\:validatePayloadFields\(\) expects array\<string, mixed\>, array\<string, mixed\>\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/License/Tck2Codec.php
+
+		-
+			message: '#^Parameter \#3 \$public_key of function sodium_crypto_sign_verify_detached expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/License/Tck2Codec.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getScheduledStart\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Public/RoundLinkReadFacade.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Public/RoundLinkReadFacade.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Public/RoundLinkReadFacade.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getWindowEnd\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Public/RoundLinkReadFacade.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Public/RoundLinkReadFacade.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteMember\:\:getRole\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AccessControlService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteMember\:\:getUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AccessControlService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Alert\:\:getAckedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Alert\:\:getFiredAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Alert\:\:getSeverity\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Alert\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 9
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Alert\:\:getState\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Alert\:\:getType\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Alert\:\:getWorkerUid\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Alert\:\:setAckedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Alert\:\:setAckedBy\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Alert\:\:setClientEventId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Alert\:\:setEscalatedLeg\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Alert\:\:setFiredAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Alert\:\:setPayloadJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Alert\:\:setResolutionNote\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Alert\:\:setResolvedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Alert\:\:setResolvedBy\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Alert\:\:setRoundId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Alert\:\:setSeverity\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Alert\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Alert\:\:setState\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Alert\:\:setType\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Alert\:\:setWorkerUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\EscalationLeg\:\:getChannel\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\EscalationLeg\:\:getDelayMin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\EscalationLeg\:\:getLegNo\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\EscalationLeg\:\:getTargetJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\EscalationLeg\:\:setChannel\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\EscalationLeg\:\:setDelayMin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\EscalationLeg\:\:setLegNo\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\EscalationLeg\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\EscalationLeg\:\:setTargetJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCP\\Mail\\IMessage\:\:setBodyPlain\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\AlertService\:\:fire\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\AlertService\:\:mailTargets\(\) has parameter \$target with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\AlertService\:\:openFor\(\) has parameter \$siteIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Parameter \#5 \$site of method OCA\\TourCheck\\Service\\NotificationService\:\:notifySite\(\) expects OCA\\TourCheck\\Db\\Site, OCA\\TourCheck\\Db\\Site\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/AlertService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Anchor\:\:getAttempts\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AnchorService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Anchor\:\:getHeadHash\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/AnchorService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Anchor\:\:getSeq\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AnchorService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Anchor\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/AnchorService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Anchor\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AnchorService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Anchor\:\:setAnchoredAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AnchorService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Anchor\:\:setAttempts\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/AnchorService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Anchor\:\:setError\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/AnchorService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Anchor\:\:setHeadHash\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AnchorService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Anchor\:\:setRequestedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AnchorService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Anchor\:\:setSeq\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AnchorService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Anchor\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AnchorService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Anchor\:\:setStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/AnchorService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Anchor\:\:setTriggerKind\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AnchorService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Anchor\:\:setTsaToken\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AnchorService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:getEntryHash\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AnchorService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:getSeq\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/AnchorService.php
+
+		-
+			message: '#^Call to an undefined method DateTimeInterface\:\:setTimezone\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getTombstoned\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:getActorUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:getBody\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:getEntryHash\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:getKind\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:getMemberId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:getPayloadHash\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:getPayloadRef\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:getPrevHash\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:getRoundId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:getSeq\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:getServerTs\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:setActorUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:setBody\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:setEntryHash\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:setKind\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:setMemberId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:setPayloadHash\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:setPayloadRef\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:setPrevHash\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:setRoundId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:setSeq\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:setServerTs\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\ChainService\:\:append\(\) has parameter \$args with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Parameter \#2 \$args of method OCA\\TourCheck\\Service\\ChainService\:\:appendLocked\(\) expects array\{roundId\?\: int\|null, kind\: string, actorUid\?\: string\|null, memberId\?\: int\|null, body\?\: string\|null, payloadRef\?\: string\|null, payloadFields\: array\<string, int\|string\|null\>\}, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ChainService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getGeoLat\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getGeoLon\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getGeoRadius\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getRevision\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:setActive\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:setBeaconUuid\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:setCpKind\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:setGeoLat\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:setGeoLon\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:setGeoRadius\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:setInstructions\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:setMinDwellS\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:setName\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:setOrderHint\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:setProfileJson\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:setRequiredQual\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:setRevision\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:setUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\CheckpointService\:\:create\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\CheckpointService\:\:update\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Parameter \#1 \$num of function abs expects float\|int, float\|null given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/CheckpointService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getPhotoFileid\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ClaimBundleService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ClaimBundleService.php
+
+		-
+			message: '#^Call to an undefined method OCP\\Files\\Node\:\:get\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ClaimBundleService.php
+
+		-
+			message: '#^Call to an undefined method OCP\\Files\\Node\:\:newFolder\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ClaimBundleService.php
+
+		-
+			message: '#^Call to an undefined method OCP\\Files\\Node\:\:nodeExists\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ClaimBundleService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\ClaimBundleService\:\:readme\(\) has parameter \$site with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: lib/Service/ClaimBundleService.php
+
+		-
+			message: '#^Parameter \#2 \$content of closure expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ClaimBundleService.php
+
+		-
+			message: '#^Parameter \#2 \$secret_key of function sodium_crypto_sign_detached expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ClaimBundleService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ClientGrant\:\:getClientUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ClientPortalService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ClientGrant\:\:getRevokedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/ClientPortalService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ClientGrant\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ClientPortalService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ClientGrant\:\:setClientUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ClientPortalService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ClientGrant\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ClientPortalService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ClientGrant\:\:setCreatedBy\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ClientPortalService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ClientGrant\:\:setRevokedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/ClientPortalService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ClientGrant\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ClientPortalService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:getAudience\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ClientPortalService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:getClientVisible\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ClientPortalService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ClientPortalService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ClientPortalService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getAddress\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ClientPortalService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ClientPortalService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getTz\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ClientPortalService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getScheduledStart\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/DashboardService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/DashboardService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/DashboardService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getWindowEnd\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/DashboardService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/DashboardService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getCategory\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EntryMailService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/EntryMailService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getNote\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EntryMailService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getPhotoFileid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EntryMailService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getSeverity\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EntryMailService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 6
+			path: lib/Service/EntryMailService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getTitle\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EntryMailService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Logbook\:\:getAuthorUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EntryMailService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Logbook\:\:getBody\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EntryMailService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Logbook\:\:getCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/EntryMailService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Logbook\:\:getKind\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EntryMailService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Logbook\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/EntryMailService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getClientContact\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EntryMailService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/EntryMailService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\EntryMailService\:\:sendIncident\(\) should return array\{sent\: bool, sent_to\: string\|null\} but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/EntryMailService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\EntryMailService\:\:sendLogbook\(\) should return array\{sent\: bool, sent_to\: string\|null\} but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/EntryMailService.php
+
+		-
+			message: '#^Cannot access offset 0 on list\<mixed\>\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: lib/Service/ErasureService.php
+
+		-
+			message: '#^Cannot access offset 1 on list\<mixed\>\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: lib/Service/ErasureService.php
+
+		-
+			message: '#^Call to an undefined method DateTimeInterface\:\:setTimezone\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getActorUid\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getAttestationReason\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getCheckpointId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getClientEventId\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getClientTs\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getFlaggedEarly\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getGeoAcc\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getGeoLat\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getGeoLon\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getLateSync\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getMethod\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getNote\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getPhotoFileid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getRoundCpId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getRoundId\(\)\.$#'
+			identifier: method.notFound
+			count: 8
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getServerReceivedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getStationId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getStationMemberId\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:getValuesJson\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setActorUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setAttestationReason\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setAttesterUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setCheckpointId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setClientEventId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setClientTs\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setFlaggedEarly\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setGeoAcc\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setGeoLat\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setGeoLon\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setLateSync\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setMethod\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setNote\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setOfflineResolved\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setOrphan\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setPhotoFileid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setRoundCpId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setRoundId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setServerReceivedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setSignatureFileid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setStationId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setStationMemberId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setTombstoned\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckEvent\:\:setValuesJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getBeaconUuid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getCpKind\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getGeoLat\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getRequiredQual\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckpointToken\:\:getKind\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getWindowEnd\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getEarliest\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getEventId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getProfileJson\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:setEventId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:setStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to function is_array\(\) with null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Cannot call method getId\(\) on OCA\\TourCheck\\Db\\Round\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\EventService\:\:ingest\(\) has parameter \$in with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\EventService\:\:journalSignal\(\) has parameter \$context with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\EventService\:\:replayMatches\(\) has parameter \$in with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\EventService\:\:thresholdCheck\(\) has parameter \$values with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Offset ''_checkpoint'' on array\{token\: string, client_event_id\: string, client_ts\?\: string\|null, values\?\: array\|null, photo_fileid\?\: int\|null, note\?\: string\|null, round_id\?\: int\|null, auto_incident\?\: bool\|null, \.\.\.\} in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Offset ''attestation_reason'' on array\{token\: string, client_event_id\: string, client_ts\?\: string\|null, values\?\: array\|null, photo_fileid\?\: int\|null, note\?\: string\|null, round_id\?\: int\|null, auto_incident\?\: bool\|null, \.\.\.\} in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Offset ''attestation_reason'' on array\{token\: string, client_event_id\: string, client_ts\?\: string\|null, values\?\: array\|null, photo_fileid\?\: int\|null, note\?\: string\|null, round_id\?\: int\|null, auto_incident\?\: bool\|null, \.\.\.\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Offset ''beacon_uuid'' on array\{token\: string, client_event_id\: string, client_ts\?\: string\|null, values\?\: array\|null, photo_fileid\?\: int\|null, note\?\: string\|null, round_id\?\: int\|null, auto_incident\?\: bool\|null, \.\.\.\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Offset ''geo'' on array\{token\: string, client_event_id\: string, client_ts\?\: string\|null, values\?\: array\|null, photo_fileid\?\: int\|null, note\?\: string\|null, round_id\?\: int\|null, auto_incident\?\: bool\|null, \.\.\.\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Offset ''ip'' on array\{token\: string, client_event_id\: string, client_ts\?\: string\|null, values\?\: array\|null, photo_fileid\?\: int\|null, note\?\: string\|null, round_id\?\: int\|null, auto_incident\?\: bool\|null, \.\.\.\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Offset ''offline_resolved'' on array\{token\: string, client_event_id\: string, client_ts\?\: string\|null, values\?\: array\|null, photo_fileid\?\: int\|null, note\?\: string\|null, round_id\?\: int\|null, auto_incident\?\: bool\|null, \.\.\.\} in empty\(\) does not exist\.$#'
+			identifier: empty.offset
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Offset ''signature_fileid'' on array\{token\: string, client_event_id\: string, client_ts\?\: string\|null, values\?\: array\|null, photo_fileid\?\: int\|null, note\?\: string\|null, round_id\?\: int\|null, auto_incident\?\: bool\|null, \.\.\.\} in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Offset ''tag_uid'' on array\{token\: string, client_event_id\: string, client_ts\?\: string\|null, values\?\: array\|null, photo_fileid\?\: int\|null, note\?\: string\|null, round_id\?\: int\|null, auto_incident\?\: bool\|null, \.\.\.\} in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^PHPDoc tag @return with type list\<OCA\\TourCheck\\Db\\CheckEvent\> is incompatible with native type OCA\\TourCheck\\Db\\CheckEvent\|null\.$#'
+			identifier: return.phpDocType
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Parameter \#1 \$json of static method OCA\\TourCheck\\Service\\EventService\:\:canonicalValues\(\) expects string\|null, string\|false\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Parameter \#1 \$string of function mb_substr expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 5
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: lib/Service/EventService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Geofence\:\:getCenterLat\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Geofence\:\:getCenterLon\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Geofence\:\:getKind\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Geofence\:\:getPolygonJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Geofence\:\:getRadiusM\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Geofence\:\:getShape\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Geofence\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Geofence\:\:setCenterLat\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Geofence\:\:setCenterLon\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Geofence\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Geofence\:\:setKind\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Geofence\:\:setPolygonJson\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Geofence\:\:setRadiusM\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Geofence\:\:setShape\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Geofence\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Geofence\:\:setUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\GeofenceState\:\:getInside\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\GeofenceState\:\:getPendingSince\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\GeofenceState\:\:setChangedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\GeofenceState\:\:setGeofenceId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\GeofenceState\:\:setInside\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\GeofenceState\:\:setPendingSince\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\GeofenceState\:\:setWorkerUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\GeofenceService\:\:update\(\) has parameter \$polygon with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Parameter \#6 \$polygon of method OCA\\TourCheck\\Service\\GeofenceService\:\:validateShape\(\) expects list\<array\{float, float\}\>\|null, array\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Result of \|\| is always false\.$#'
+			identifier: booleanOr.alwaysFalse
+			count: 3
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between 2 and 2 will always evaluate to false\.$#'
+			identifier: notIdentical.alwaysFalse
+			count: 1
+			path: lib/Service/GeofenceService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Corrective\:\:getAssigneeUid\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Corrective\:\:getIncidentId\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Corrective\:\:getRevision\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Corrective\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Corrective\:\:setAssigneeUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Corrective\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Corrective\:\:setDueAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Corrective\:\:setIncidentId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Corrective\:\:setResolution\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Corrective\:\:setRevision\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Corrective\:\:setStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Corrective\:\:setText\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Corrective\:\:setUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Corrective\:\:setVerifiedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Corrective\:\:setVerifiedBy\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getImportant\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getRevision\(\)\.$#'
+			identifier: method.notFound
+			count: 6
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getRoundId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 6
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getTitle\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:setAudioFileid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:setCategory\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:setCheckpointId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:setClientIncidentId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:setCreatedBy\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:setEventId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:setImportant\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:setMemberId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:setNote\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:setPhotoFileid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:setRevision\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:setRoundId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:setSeverity\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:setStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:setTitle\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:setUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\IncidentService\:\:create\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\IncidentService\:\:createSystem\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\IncidentService\:\:doCreate\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\IncidentService\:\:listVisible\(\) should return list\<OCA\\TourCheck\\Db\\Incident\> but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\IncidentService\:\:parseImportant\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\IncidentService\:\:update\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\IncidentService\:\:updateCorrective\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/IncidentService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 7
+			path: lib/Service/KeyService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\StationMember\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/KeyService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\StationMember\:\:getStationId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/KeyService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\KeyService\:\:return\(\) should return OCA\\TourCheck\\Db\\TckKey but returns OCA\\TourCheck\\Db\\TckKey\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/KeyService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\KeyService\:\:returnForStation\(\) should return OCA\\TourCheck\\Db\\TckKey but returns OCA\\TourCheck\\Db\\TckKey\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/KeyService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\KeyService\:\:take\(\) should return OCA\\TourCheck\\Db\\TckKey but returns OCA\\TourCheck\\Db\\TckKey\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/KeyService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\KeyService\:\:takeForStation\(\) should return OCA\\TourCheck\\Db\\TckKey but returns OCA\\TourCheck\\Db\\TckKey\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/KeyService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\KpiService\:\:forSite\(\) should return array\{period_from\: string, period_to\: string, rounds_total\: int, insufficient\: bool, hit_rate_pct\: float\|null, punctuality_pct\: float\|null, coverage_pct\: float\|null, open_incidents\: int, \.\.\.\} but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/KpiService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LicenseState\:\:getBoundInstanceId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LicenseState\:\:getBundle\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LicenseState\:\:getCustomerId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LicenseState\:\:getKeyAppliedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LicenseState\:\:getLicenseFingerprint\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LicenseState\:\:getMobileSeats\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LicenseState\:\:getPayloadB64\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LicenseState\:\:getSignatureB64\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LicenseState\:\:getStations\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LicenseState\:\:getValidUntil\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LicenseState\:\:setBoundInstanceId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LicenseState\:\:setBundle\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LicenseState\:\:setCustomerId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LicenseState\:\:setKeyAppliedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LicenseState\:\:setLicenseFingerprint\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LicenseState\:\:setMobileSeats\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LicenseState\:\:setPayloadB64\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LicenseState\:\:setSignatureB64\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LicenseState\:\:setStations\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LicenseState\:\:setValidUntil\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Parameter \#3 \$public_key of function sodium_crypto_sign_verify_detached expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/LicenseService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LiveLink\:\:getExpiresAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/LivePageService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LiveLink\:\:getRevokedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LivePageService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LiveLink\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/LivePageService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LiveLink\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LivePageService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LiveLink\:\:setExpiresAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LivePageService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LiveLink\:\:setLabel\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LivePageService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LiveLink\:\:setRevokedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LivePageService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LiveLink\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LivePageService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\LiveLink\:\:setTokenHash\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LivePageService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getCompletedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LivePageService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getScheduledStart\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LivePageService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LivePageService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getWindowEnd\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LivePageService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LivePageService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LivePageService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Logbook\:\:getAuthorUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LogbookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Logbook\:\:getBody\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LogbookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Logbook\:\:getImportant\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/LogbookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Logbook\:\:getPinned\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LogbookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Logbook\:\:getRevision\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/LogbookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Logbook\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 6
+			path: lib/Service/LogbookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Logbook\:\:setAuthorUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LogbookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Logbook\:\:setBody\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/LogbookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Logbook\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LogbookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Logbook\:\:setImportant\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/LogbookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Logbook\:\:setKind\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LogbookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Logbook\:\:setPinned\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/LogbookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Logbook\:\:setRevision\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/LogbookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Logbook\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/LogbookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/MaintenanceHandoffService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getCheckpointId\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/MaintenanceHandoffService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getNote\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/MaintenanceHandoffService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getPhotoFileid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/MaintenanceHandoffService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getRoundId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/MaintenanceHandoffService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/MaintenanceHandoffService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getTitle\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/MaintenanceHandoffService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getWoRef\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/MaintenanceHandoffService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:setWoRef\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/MaintenanceHandoffService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/MaintenanceHandoffService.php
+
+		-
+			message: '#^Call to function method_exists\(\) with ''OCA…'' and ''createDraft'' will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: lib/Service/MaintenanceHandoffService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\MaintenanceHandoffService\:\:createMnDraft\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/MaintenanceHandoffService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ManDownState\:\:getLastActivityAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ManDownService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ManDownState\:\:getPhase\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/ManDownService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ManDownState\:\:getRoundId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ManDownService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ManDownState\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ManDownService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ManDownState\:\:getWorkerUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ManDownService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ManDownState\:\:setLastActivityAt\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/ManDownService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ManDownState\:\:setPhase\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/ManDownService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ManDownState\:\:setPrealarmAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ManDownService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ManDownState\:\:setRoundId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ManDownService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ManDownState\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ManDownService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ManDownState\:\:setUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: lib/Service/ManDownService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ManDownState\:\:setWorkerUid\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ManDownService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ManDownService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getStartedBy\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ManDownService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ManDownService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getMandownMin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ManDownService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getMandownPreS\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ManDownService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/MissedService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/MissedService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getLatest\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/MissedService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/MissedService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:setStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/MissedService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/MissedService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:getCheckinIntervalMin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/MissedService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Notif\:\:setDedupeKey\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/NotificationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Notif\:\:setSentAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/NotificationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/NotificationService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\NotificationService\:\:notifySite\(\) has parameter \$subjectParams with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/NotificationService.php
+
+		-
+			message: '#^Offset 0 on array\{0\: int\<0, max\>, 1\: int\<0, max\>, 2\: int, 3\: string, mime\: string, channels\?\: int, bits\?\: int\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: lib/Service/PhotoService.php
+
+		-
+			message: '#^Offset 1 on array\{0\: int\<0, max\>, 1\: int\<0, max\>, 2\: int, 3\: string, mime\: string, channels\?\: int, bits\?\: int\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: lib/Service/PhotoService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:getCpsJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:getRecurrenceJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:getRevision\(\)\.$#'
+			identifier: method.notFound
+			count: 6
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:getToleranceMin\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:setActive\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:setAssignee\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:setCheckinIntervalMin\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:setCpsJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:setName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:setRecurrenceJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:setRevision\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:setToleranceMin\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:setUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\PlanService\:\:create\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\PlanService\:\:fill\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\PlanService\:\:journal\(\) has parameter \$extra with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\PlanService\:\:update\(\) has parameter \$data with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/PlanService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionConsent\:\:getGrantedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PositionService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionConsent\:\:getRevokedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/PositionService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionConsent\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PositionService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionConsent\:\:getUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PositionService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionConsent\:\:setGrantedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/PositionService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionConsent\:\:setRevokedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/PositionService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionConsent\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PositionService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionConsent\:\:setUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PositionService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionEvent\:\:setAccuracyM\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PositionService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionEvent\:\:setActorUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PositionService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionEvent\:\:setClientTs\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PositionService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionEvent\:\:setExpiresAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PositionService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionEvent\:\:setLat\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PositionService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionEvent\:\:setLon\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PositionService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionEvent\:\:setRoundId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PositionService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\PositionEvent\:\:setServerReceivedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PositionService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 6
+			path: lib/Service/PositionService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getStartedBy\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PositionService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PositionService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getLivePosition\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/PositionService.php
+
+		-
+			message: '#^Parameter \#3 \$payloadJson of method OCA\\TourCheck\\Db\\PushOutboxMapper\:\:insertPending\(\) expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/PushOutboxService.php
+
+		-
+			message: '#^Call to static method svg\(\) on an unknown class splitbrain\\phpQRCode\\QRCode\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Service/QrSheetService.php
+
+		-
+			message: '#^Property OCA\\TourCheck\\Service\\RateLimitService\:\:\$cache \(OCP\\IMemcache\) does not accept OCP\\ICache\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: lib/Service/RateLimitService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Anchor\:\:getAnchoredAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Anchor\:\:getSeq\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Anchor\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getCategory\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getSeverity\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Incident\:\:getTitle\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:getEntryHash\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\JournalEntry\:\:getSeq\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:getAudience\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:getFileId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:getPeriod\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:getSchedId\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:setAudience\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:setClientVisible\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:setFileId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:setKind\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:setPeriod\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:setSchedId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportDelivery\:\:setStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportSched\:\:getRecipient\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportSched\:\:getRevision\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportSched\:\:getSharePolicyJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportSched\:\:setActive\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportSched\:\:setCadence\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportSched\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportSched\:\:setRecipient\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportSched\:\:setRevision\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportSched\:\:setSharePolicyJson\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportSched\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\ReportSched\:\:setUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getDue\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getLatest\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getNameSnap\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getTz\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\ReportService\:\:listDeliveries\(\) should return list\<OCA\\TourCheck\\Db\\ReportDelivery\> but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Parameter \#1 \$sheets of method OCA\\TourCheck\\Service\\OdsBuilder\:\:build\(\) expects list\<array\{name\: string, columns\: list\<string\>, rows\: list\<list\<mixed\>\>\}\>, array\{array\{name\: ''Summary'', columns\: array\{''metric'', ''value''\}, rows\: array\{array\{mixed, mixed\}, array\{mixed, mixed\}, array\{mixed, mixed\}, array\{mixed, mixed\}, array\{mixed, mixed\}, array\{mixed, mixed\}, array\{mixed, mixed\}, array\{mixed, mixed\}, \.\.\.\}\}, array\{name\: ''Rounds'', columns\: array\{''round_start'', ''round_status'', ''checkpoint'', ''due'', ''grade'', ''method'', ''checked_at'', ''actor''\}, rows\: list\<array\{mixed, mixed, mixed, mixed, mixed, mixed, mixed, mixed\}\>\}, array\{name\: ''Incidents'', columns\: array\{''id'', ''created'', ''category'', ''severity'', ''status'', ''title''\}, rows\: array\<array\{mixed, mixed, mixed, mixed, mixed, mixed\}\>\}\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ReportService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getProfileJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getCompletedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getScheduledStart\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 7
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getSkipReason\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 17
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getWindowEnd\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:setAdhoc\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:setCompletedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:setPlanId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:setScheduledStart\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:setSkipReason\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:setSnapshotJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:setStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:setUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:setWindowEnd\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getEarliest\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getLatest\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 10
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:setCheckpointId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:setDue\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:setEarliest\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:setLatest\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:setNameSnap\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:setProfileJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:setRoundId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:setSort\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:setStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Cannot call method getCompletedBy\(\) on OCA\\TourCheck\\Db\\Round\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Cannot call method getSiteId\(\) on OCA\\TourCheck\\Db\\Round\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Cannot call method getStatus\(\) on OCA\\TourCheck\\Db\\Round\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Cannot call method setCompletedBy\(\) on OCA\\TourCheck\\Db\\Round\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\RoundService\:\:closeEarly\(\) should return OCA\\TourCheck\\Db\\Round but returns OCA\\TourCheck\\Db\\Round\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\RoundService\:\:countFinishedSince\(\) has parameter \$siteIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\RoundService\:\:createAdhoc\(\) has parameter \$checkpointIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\RoundService\:\:listForSite\(\) should return list\<OCA\\TourCheck\\Db\\Round\> but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\RoundService\:\:todayFor\(\) has parameter \$siteIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Parameter \#1 \$round of method OCA\\TourCheck\\Service\\RoundService\:\:updateRoundRow\(\) expects OCA\\TourCheck\\Db\\Round, OCA\\TourCheck\\Db\\Round\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Parameter \#1 \$siteIds of method OCA\\TourCheck\\Db\\RoundMapper\:\:findOpen\(\) expects list\<int\>, array given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Parameter \#1 \$siteIds of method OCA\\TourCheck\\Db\\RoundMapper\:\:findRecentlyCompleted\(\) expects list\<int\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/RoundService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getProfileJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getStartedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:setPlanId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:setScheduledStart\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:setSnapshotJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:setStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:setUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Round\:\:setWindowEnd\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:setCheckpointId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:setDue\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:setEarliest\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:setLatest\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:setNameSnap\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:setProfileJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:setRoundId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:setSort\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\RoundCheckpoint\:\:setStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getTz\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:getCpsJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:getRecurrenceJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:getRevision\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\TourPlan\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\SchedulingService\:\:computeStarts\(\) has parameter \$rec with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\SchedulingService\:\:createOccurrence\(\) has parameter \$cps with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\SchedulingService\:\:createOccurrence\(\) has parameter \$rec with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SchedulingService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\SettingsService\:\:setAccess\(\) has parameter \$groups with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SettingsService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\SettingsService\:\:setAccess\(\) has parameter \$users with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SettingsService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\SettingsService\:\:setAppAdmins\(\) has parameter \$uids with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SettingsService.php
+
+		-
+			message: '#^Parameter \#3 \$offset of function strpos expects int, int\<0, max\>\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/SettingsService.php
+
+		-
+			message: '#^Parameter \#3 \$value of method OCP\\IConfig\:\:setAppValue\(\) expects float\|int\|string, string\|false given\.$#'
+			identifier: argument.type
+			count: 3
+			path: lib/Service/SettingsService.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{label\: string, value\: string, strong\?\: bool\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 2
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{label\: string, value\: string\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{string, string\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<float\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<list\<string\>\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<string\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$pageContents of static method OCA\\TourCheck\\Service\\SimplePdfBuilder\:\:assemble\(\) expects list\<string\>, non\-empty\-array\<int\<0, max\>, string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 2
+			path: lib/Service/SimplePdfBuilder.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteMember\:\:getRole\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/SiteMemberService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteMember\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SiteMemberService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteMember\:\:getUid\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/SiteMemberService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteMember\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SiteMemberService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteMember\:\:setRole\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/SiteMemberService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteMember\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SiteMemberService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteMember\:\:setUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SiteMemberService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getRevision\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:setActive\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:setAddress\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:setBriefing\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:setClientContact\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:setLivePosition\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:setName\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:setRevision\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:setTz\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:setUpdatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteMember\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteMember\:\:setRole\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteMember\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteMember\:\:setUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:setActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:setRevokedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\SiteService\:\:update\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/SiteService.php
+
+		-
+			message: '#^Call to an undefined method DateTimeInterface\:\:modify\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Site\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:getCheckpointId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:getExpiresAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:getFailCount\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:getLockoutUntil\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:getPairingExpires\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:getRevokedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 16
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:setActive\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:setCheckpointId\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:setFailCount\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:setLabel\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:setLastSeenAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:setLockoutUntil\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:setPairingCodeHash\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:setPairingExpires\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:setRevokedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:setSecretHash\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Station\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\StationMember\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\StationMember\:\:getFailCount\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\StationMember\:\:getLockoutUntil\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\StationMember\:\:getPinHash\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\StationMember\:\:getStationId\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\StationMember\:\:setActive\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\StationMember\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\StationMember\:\:setDisplayName\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\StationMember\:\:setFailCount\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\StationMember\:\:setLockoutUntil\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\StationMember\:\:setPinHash\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\StationMember\:\:setStationId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\StationService\:\:journalAdmin\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/StationService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Task\:\:getAssigneeUid\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TaskService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Task\:\:getRevision\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/TaskService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Task\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: lib/Service/TaskService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Task\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/TaskService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Task\:\:setAssigneeUid\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/TaskService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Task\:\:setBody\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/TaskService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Task\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TaskService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Task\:\:setCreatedBy\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TaskService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Task\:\:setDueAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/TaskService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Task\:\:setEvidenceJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TaskService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Task\:\:setRevision\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/TaskService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Task\:\:setSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TaskService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Task\:\:setStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/TaskService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Task\:\:setTitle\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/TaskService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\TaskService\:\:update\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TaskService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteTemplate\:\:getName\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TemplateService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteTemplate\:\:getPayloadJson\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/TemplateService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteTemplate\:\:getTkey\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TemplateService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteTemplate\:\:getVertical\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TemplateService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteTemplate\:\:setName\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/TemplateService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteTemplate\:\:setPayloadJson\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/TemplateService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteTemplate\:\:setTkey\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TemplateService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\SiteTemplate\:\:setVertical\(\)\.$#'
+			identifier: method.notFound
+			count: 3
+			path: lib/Service/TemplateService.php
+
+		-
+			message: '#^Parameter \#3 \$subject of function str_replace expects array\<string\>\|string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/TokenAnomalyService.php
+
+		-
+			message: '#^Property OCA\\TourCheck\\Service\\TokenAnomalyService\:\:\$cache \(OCP\\IMemcache\) does not accept OCP\\ICache\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: lib/Service/TokenAnomalyService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TokenService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Checkpoint\:\:getSiteId\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/TokenService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckpointToken\:\:getCheckpointId\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/TokenService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckpointToken\:\:getKind\(\)\.$#'
+			identifier: method.notFound
+			count: 5
+			path: lib/Service/TokenService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckpointToken\:\:getRevokedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TokenService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckpointToken\:\:setCheckpointId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TokenService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckpointToken\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TokenService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckpointToken\:\:setKind\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TokenService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckpointToken\:\:setRevokedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/TokenService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\CheckpointToken\:\:setTokenHash\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/TokenService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\TokenService\:\:activeKindMap\(\) has parameter \$checkpointIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TokenService.php
+
+		-
+			message: '#^Parameter \#1 \$seed of function sodium_crypto_sign_seed_keypair expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/TokenService.php
+
+		-
+			message: '#^Parameter \#1 \$string of function strtolower expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/TokenService.php
+
+		-
+			message: '#^Call to function in_array\(\) with arguments string, array\{\} and true will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\UpgradeBackupService\:\:copyFolderTree\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\UpgradeBackupService\:\:restoreAppDataFolders\(\) returns void but does not have any side effects\.$#'
+			identifier: void.pure
+			count: 1
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Webhook\:\:getActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Webhook\:\:getEventsJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Webhook\:\:getSecret\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Webhook\:\:getUrl\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Webhook\:\:setActive\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Webhook\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Webhook\:\:setEventsJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Webhook\:\:setSecret\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\Webhook\:\:setUrl\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\WebhookDelivery\:\:getAttempt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\WebhookDelivery\:\:getEventKey\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\WebhookDelivery\:\:getPayloadJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\WebhookDelivery\:\:getSecret\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\WebhookDelivery\:\:getStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\WebhookDelivery\:\:getWebhookId\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\WebhookDelivery\:\:setAttempt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\WebhookDelivery\:\:setCreatedAt\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\WebhookDelivery\:\:setEventKey\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\WebhookDelivery\:\:setNextRetryAt\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\WebhookDelivery\:\:setPayloadJson\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\WebhookDelivery\:\:setResponseCode\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\WebhookDelivery\:\:setSecret\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\WebhookDelivery\:\:setStatus\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Call to an undefined method OCA\\TourCheck\\Db\\WebhookDelivery\:\:setWebhookId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\WebhookService\:\:createEndpoint\(\) has parameter \$events with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Service\\WebhookService\:\:emit\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/WebhookService.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Support\\GeoMath\:\:pointInPolygon\(\) has parameter \$polygon with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Support/GeoMath.php
+
+		-
+			message: '#^Method OCA\\TourCheck\\Support\\GeoMath\:\:polygonContains\(\) has parameter \$polygon with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Support/GeoMath.php
