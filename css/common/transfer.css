@@ -4,6 +4,7 @@
    self-contained even in apps whose own CSS names them differently. */
 .tck-section__header { margin: 0 0 var(--tck-space-4, 16px); }
 .tck-section__sub { color: var(--color-text-maxcontrast, #6b6b6b); margin: var(--tck-space-1, 4px) 0 0; }
+.tck-callout .tck-section__sub { color: var(--tck-muted-on-tint, color-mix(in srgb, var(--color-text-maxcontrast) 55%, var(--color-main-text))); }
 .tck-form-row { margin: 0 0 var(--tck-space-4, 16px); }
 /* The transfer forms are wrap-flex containers at ≥1024 and column stacks
    below (.tck-form is app css). Direct children are flex items — and a
